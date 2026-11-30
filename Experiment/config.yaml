@@ -26,9 +26,16 @@ runs_per_condition: 3
 # variable; never write the key in this file.
 llm:
   provider: "openai_compatible"     # or "mock" for a smoke test without any API
-  base_url: "https://api.openai.com/v1"
-  api_key_env: "OPENAI_API_KEY"
-  model: "gpt-4o-mini"
+  # --- DeepSeek (current setting) ---
+  base_url: "https://api.deepseek.com"
+  api_key_env: "DEEPSEEK_API_KEY"   # name of the environment variable that holds the key
+  model: "deepseek-flash"
+  extra_body:                       # extra fields sent to the API
+    thinking: {type: "disabled"}    # no thinking mode: faster, cheaper, temperature works
+  # --- OpenAI (example, not used now) ---
+  #   base_url: "https://api.openai.com/v1"
+  #   api_key_env: "OPENAI_API_KEY"
+  #   model: "gpt-4o-mini"
   temperature: 0.8
   max_tokens: 4000
   max_tokens_field: "max_tokens"   # use "max_completion_tokens" for OpenAI o-series models

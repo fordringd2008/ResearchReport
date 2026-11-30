@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "tests": {
+    "CalculatorTest.test_calculator": "pass",
+    "CalculatorTestApplyOperator.test_apply_operator_1": "pass",
+    "CalculatorTestApplyOperator.test_apply_operator_2": "pass",
+    "CalculatorTestApplyOperator.test_apply_operator_3": "pass",
+    "CalculatorTestApplyOperator.test_apply_operator_4": "pass",
+    "CalculatorTestApplyOperator.test_apply_operator_5": "pass",
+    "CalculatorTestCalculate.test_calculate_1": "pass",
+    "CalculatorTestCalculate.test_calculate_2": "pass",
+    "CalculatorTestCalculate.test_calculate_3": "pass",
+    "CalculatorTestCalculate.test_calculate_4": "pass",
+    "CalculatorTestCalculate.test_calculate_5": "pass",
+    "CalculatorTestCalculate.test_calculate_6": "pass",
+    "CalculatorTestCalculate.test_calculate_7": "pass",
+    "CalculatorTestCalculate.test_calculate_8": "fail",
+    "CalculatorTestPrecedence.test_precedence_1": "pass",
+    "CalculatorTestPrecedence.test_precedence_2": "pass",
+    "CalculatorTestPrecedence.test_precedence_3": "pass",
+    "CalculatorTestPrecedence.test_precedence_4": "pass",
+    "CalculatorTestPrecedence.test_precedence_5": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_16",
+  "condition": "B",
+  "run": 3
+}

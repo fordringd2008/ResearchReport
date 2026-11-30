@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "tests": {
+    "BoyerMooreSearchTestBadCharacterHeuristic.test_bad_character_heuristic": "pass",
+    "BoyerMooreSearchTestBadCharacterHeuristic.test_bad_character_heuristic_2": "pass",
+    "BoyerMooreSearchTestBadCharacterHeuristic.test_bad_character_heuristic_3": "pass",
+    "BoyerMooreSearchTestBadCharacterHeuristic.test_bad_character_heuristic_4": "pass",
+    "BoyerMooreSearchTestBadCharacterHeuristic.test_bad_character_heuristic_5": "pass",
+    "BoyerMooreSearchTestMain.test_main": "pass",
+    "BoyerMooreSearchTestMatchInPattern.test_match_in_pattern": "pass",
+    "BoyerMooreSearchTestMatchInPattern.test_match_in_pattern_2": "pass",
+    "BoyerMooreSearchTestMatchInPattern.test_match_in_pattern_3": "pass",
+    "BoyerMooreSearchTestMatchInPattern.test_match_in_pattern_4": "pass",
+    "BoyerMooreSearchTestMatchInPattern.test_match_in_pattern_5": "pass",
+    "BoyerMooreSearchTestMismatchInText.test_mismatch_in_text": "pass",
+    "BoyerMooreSearchTestMismatchInText.test_mismatch_in_text_2": "pass",
+    "BoyerMooreSearchTestMismatchInText.test_mismatch_in_text_3": "pass",
+    "BoyerMooreSearchTestMismatchInText.test_mismatch_in_text_4": "pass",
+    "BoyerMooreSearchTestMismatchInText.test_mismatch_in_text_5": "fail"
+  },
+  "error": null,
+  "task_id": "ClassEval_15",
+  "condition": "A",
+  "run": 1
+}

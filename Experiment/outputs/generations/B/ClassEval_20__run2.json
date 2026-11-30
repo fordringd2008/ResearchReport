@@ -1,0 +1,33 @@
+{
+  "task_id": "ClassEval_20",
+  "class_name": "Chat",
+  "condition": "B",
+  "run": 2,
+  "model": "deepseek-flash",
+  "provider": "openai_compatible",
+  "temperature": 0.8,
+  "started_utc": "2026-11-30T16:39:49.444179+00:00",
+  "calls": [
+    {
+      "step": "input_to_code",
+      "prompt": "Write a complete Python class that meets the specification below.\n\nRules:\n- Use exactly the class name, method names and parameters given in the specification.\n- Put any needed import statements at the top.\n- Implement every method fully. Do not leave placeholders.\n- Do not write tests, example usage or a main block.\n- Answer with one ```python code block and nothing else.\n\nSpecification:\n@startuml\nclass Chat {\n  + users = {}\n  --\n  + <<create>> Chat()\n  + add_user(username)\n  + remove_user(username)\n  + send_message(sender, receiver, message)\n  + get_messages(username)\n}\nnote top of Chat\n  Purpose: This is a chat class with the functions of adding users, removing users, sending messages, and obtaining messages.\n  Imports: from datetime import datetime\n  Constructor: Initialize the Chat with an attribute users, which is an empty dictionary.\nend note\nnote right of Chat::add_user\n  username: The user's name, str.\n  returns: If the user is already in the Chat, returns False, otherwise, returns True.\n  behaviour: Add a new user to the Chat.\n  examples:\n    >>> chat = Chat()\n    >>> chat.add_user('John')\n    True\n    self.users = {'John': []}\n    >>> chat.add_user('John')\n    False\nend note\nnote right of Chat::remove_user\n  username: The user's name, str.\n  returns: If the user is already in the Chat, returns True, otherwise, returns False.\n  behaviour: Remove a user from the Chat.\n  examples:\n    >>> chat = Chat()\n    >>> chat.users = {'John': []}\n    >>> chat.remove_user('John')\n    True\n    >>> chat.remove_user('John')\n    False\nend note\nnote right of Chat::send_message\n  sender: The sender's name, str.\n  receiver: The receiver's name, str.\n  message: The message, str.\n  returns: If the sender or the receiver is not in the Chat, returns False, otherwise, returns True.\n  behaviour: Send a message from a user to another user.\n  examples:\n    >>> chat = Chat()\n    >>> chat.users = {'John': [], 'Mary': []}\n    >>> chat.send_message('John', 'Mary', 'Hello')\n    True\n    >>> chat.send_message('John', 'Tom', 'Hello')\n    False\nend note\nnote right of Chat::get_messages\n  username: The user's name, str.\n  returns: A list of messages, each message is a dictionary with keys 'sender', 'receiver', 'message', 'timestamp'.\n  behaviour: Get all the messages of a user from the Chat.\n  examples:\n    >>> chat = Chat()\n    >>> chat.users = {'John': [{'sender': 'John', 'receiver': 'Mary', 'message': 'Hello', 'timestamp': '2023-01-01 00:00:00'}]}\n    >>> chat.get_messages('John')\n    [{'sender': 'John', 'receiver': 'Mary', 'message': 'Hello', 'timestamp': '2023-01-01 00:00:00'}]\n    >>> chat.get_messages('Mary')\n    []\nend note\n@enduml\n\n",
+      "text": "```python\nfrom datetime import datetime\n\n\nclass Chat:\n    def __init__(self):\n        self.users = {}\n\n    def add_user(self, username):\n        if username in self.users:\n            return False\n        self.users[username] = []\n        return True\n\n    def remove_user(self, username):\n        if username not in self.users:\n            return False\n        del self.users[username]\n        return True\n\n    def send_message(self, sender, receiver, message):\n        if sender not in self.users or receiver not in self.users:\n            return False\n        timestamp = datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\")\n        entry = {\n            'sender': sender,\n            'receiver': receiver,\n            'message': message,\n            'timestamp': timestamp,\n        }\n        self.users[sender].append(entry)\n        self.users[receiver].append(entry)\n        return True\n\n    def get_messages(self, username):\n        if username not in self.users:\n            return []\n        return self.users[username]\n```",
+      "usage": {
+        "prompt_tokens": 714,
+        "completion_tokens": 220,
+        "total_tokens": 934,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 714
+      },
+      "model_reported": "deepseek-flash",
+      "latency_s": 1.74
+    }
+  ],
+  "code": "from datetime import datetime\n\n\nclass Chat:\n    def __init__(self):\n        self.users = {}\n\n    def add_user(self, username):\n        if username in self.users:\n            return False\n        self.users[username] = []\n        return True\n\n    def remove_user(self, username):\n        if username not in self.users:\n            return False\n        del self.users[username]\n        return True\n\n    def send_message(self, sender, receiver, message):\n        if sender not in self.users or receiver not in self.users:\n            return False\n        timestamp = datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\")\n        entry = {\n            'sender': sender,\n            'receiver': receiver,\n            'message': message,\n            'timestamp': timestamp,\n        }\n        self.users[sender].append(entry)\n        self.users[receiver].append(entry)\n        return True\n\n    def get_messages(self, username):\n        if username not in self.users:\n            return []\n        return self.users[username]",
+  "generated_model": null,
+  "error": null,
+  "finished_utc": "2026-11-30T16:39:51.182094+00:00"
+}

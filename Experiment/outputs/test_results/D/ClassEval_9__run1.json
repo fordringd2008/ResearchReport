@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "tests": {
+    "BigNumCalculatorTestAdd.test_add": "pass",
+    "BigNumCalculatorTestAdd.test_add_2": "pass",
+    "BigNumCalculatorTestAdd.test_add_3": "pass",
+    "BigNumCalculatorTestAdd.test_add_4": "pass",
+    "BigNumCalculatorTestAdd.test_add_5": "pass",
+    "BigNumCalculatorTestMain.test_main": "pass",
+    "BigNumCalculatorTestMultiply.test_multiply": "pass",
+    "BigNumCalculatorTestMultiply.test_multiply_2": "pass",
+    "BigNumCalculatorTestMultiply.test_multiply_3": "pass",
+    "BigNumCalculatorTestMultiply.test_multiply_4": "pass",
+    "BigNumCalculatorTestMultiply.test_multiply_5": "pass",
+    "BigNumCalculatorTestMultiply.test_multiply_6": "pass",
+    "BigNumCalculatorTestSubtract.test_subtract": "pass",
+    "BigNumCalculatorTestSubtract.test_subtract_2": "pass",
+    "BigNumCalculatorTestSubtract.test_subtract_3": "pass",
+    "BigNumCalculatorTestSubtract.test_subtract_4": "pass",
+    "BigNumCalculatorTestSubtract.test_subtract_5": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_9",
+  "condition": "D",
+  "run": 1
+}

@@ -1,0 +1,33 @@
+{
+  "task_id": "ClassEval_46",
+  "class_name": "Interpolation",
+  "condition": "B",
+  "run": 2,
+  "model": "deepseek-flash",
+  "provider": "openai_compatible",
+  "temperature": 0.8,
+  "started_utc": "2026-11-30T16:41:43.253537+00:00",
+  "calls": [
+    {
+      "step": "input_to_code",
+      "prompt": "Write a complete Python class that meets the specification below.\n\nRules:\n- Use exactly the class name, method names and parameters given in the specification.\n- Put any needed import statements at the top.\n- Implement every method fully. Do not leave placeholders.\n- Do not write tests, example usage or a main block.\n- Answer with one ```python code block and nothing else.\n\nSpecification:\n@startuml\nclass Interpolation {\n  --\n  + <<create>> Interpolation()\n  + interpolate_1d(x, y, x_interp)\n  + interpolate_2d()\n}\nnote top of Interpolation\n  Purpose: This is a class that implements the Linear interpolation operation of one-dimensional and two-dimensional data\n  Imports: none\nend note\nnote right of Interpolation::interpolate_1d\n  x: The x-coordinate of the data point, list.\n  y: The y-coordinate of the data point, list.\n  x_interp: The x-coordinate of the interpolation point, list.\n  returns: The y-coordinate of the interpolation point, list.\n  behaviour: Linear interpolation of one-dimensional data\n  examples:\n    >>> interpolation = Interpolation()\n    >>> interpolation.interpolate_1d([1, 2, 3], [1, 2, 3], [1.5, 2.5])\n    [1.5, 2.5]\nend note\nnote right of Interpolation::interpolate_2d\n  returns: nothing stated\n  behaviour: @staticmethod\n    def interpolate_2d(x, y, z, x_interp, y_interp):\n        ”“”\n        Linear interpolation of two-dimensional data\n        :param x: The x-coordinate of the data point, list.\n        :param y: The y-coordinate of the data point, list.\n        :param z: The z-coordinate of the data point, list.\n        :param x_interp: The x-coordinate of the interpolation point, list.\n        :param y_interp: The y-coordinate of the interpolation point, list.\n        :return: The z-coordinate of the interpolation point, list.\n        >>> interpolation = Interpolation()\n        >>> interpolation.interpolate_2d([1, 2, 3], [1, 2, 3], [[1, 2, 3], [4, 5, 6], [7, 8, 9]], [1.5, 2.5], [1.5, 2.5])\n        [3.0, 7.0]\n\n        ”“”\nend note\n@enduml\n\n",
+      "text": "```python\nclass Interpolation:\n    def __init__(self):\n        pass\n\n    def interpolate_1d(self, x, y, x_interp):\n        result = []\n        for xi in x_interp:\n            if xi <= x[0]:\n                result.append(float(y[0]))\n                continue\n            if xi >= x[-1]:\n                result.append(float(y[-1]))\n                continue\n            for i in range(len(x) - 1):\n                if x[i] <= xi <= x[i + 1]:\n                    x0, x1 = x[i], x[i + 1]\n                    y0, y1 = y[i], y[i + 1]\n                    if x1 == x0:\n                        result.append(float(y0))\n                    else:\n                        t = (xi - x0) / (x1 - x0)\n                        result.append(y0 + t * (y1 - y0))\n                    break\n        return result\n\n    @staticmethod\n    def interpolate_2d(x, y, z, x_interp, y_interp):\n        def interp_1d(xs, vals, xi):\n            if xi <= xs[0]:\n                return float(vals[0])\n            if xi >= xs[-1]:\n                return float(vals[-1])\n            for i in range(len(xs) - 1):\n                if xs[i] <= xi <= xs[i + 1]:\n                    x0, x1 = xs[i], xs[i + 1]\n                    y0, y1 = vals[i], vals[i + 1]\n                    if x1 == x0:\n                        return float(y0)\n                    t = (xi - x0) / (x1 - x0)\n                    return y0 + t * (y1 - y0)\n            return float(vals[-1])\n\n        result = []\n        for xi, yi in zip(x_interp, y_interp):\n            column_values = []\n            for j in range(len(y)):\n                column_values.append(interp_1d(x, z[j], xi))\n            result.append(interp_1d(y, column_values, yi))\n        return result\n```",
+      "usage": {
+        "prompt_tokens": 584,
+        "completion_tokens": 452,
+        "total_tokens": 1036,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 584
+      },
+      "model_reported": "deepseek-flash",
+      "latency_s": 2.89
+    }
+  ],
+  "code": "class Interpolation:\n    def __init__(self):\n        pass\n\n    def interpolate_1d(self, x, y, x_interp):\n        result = []\n        for xi in x_interp:\n            if xi <= x[0]:\n                result.append(float(y[0]))\n                continue\n            if xi >= x[-1]:\n                result.append(float(y[-1]))\n                continue\n            for i in range(len(x) - 1):\n                if x[i] <= xi <= x[i + 1]:\n                    x0, x1 = x[i], x[i + 1]\n                    y0, y1 = y[i], y[i + 1]\n                    if x1 == x0:\n                        result.append(float(y0))\n                    else:\n                        t = (xi - x0) / (x1 - x0)\n                        result.append(y0 + t * (y1 - y0))\n                    break\n        return result\n\n    @staticmethod\n    def interpolate_2d(x, y, z, x_interp, y_interp):\n        def interp_1d(xs, vals, xi):\n            if xi <= xs[0]:\n                return float(vals[0])\n            if xi >= xs[-1]:\n                return float(vals[-1])\n            for i in range(len(xs) - 1):\n                if xs[i] <= xi <= xs[i + 1]:\n                    x0, x1 = xs[i], xs[i + 1]\n                    y0, y1 = vals[i], vals[i + 1]\n                    if x1 == x0:\n                        return float(y0)\n                    t = (xi - x0) / (x1 - x0)\n                    return y0 + t * (y1 - y0)\n            return float(vals[-1])\n\n        result = []\n        for xi, yi in zip(x_interp, y_interp):\n            column_values = []\n            for j in range(len(y)):\n                column_values.append(interp_1d(x, z[j], xi))\n            result.append(interp_1d(y, column_values, yi))\n        return result",
+  "generated_model": null,
+  "error": null,
+  "finished_utc": "2026-11-30T16:41:46.144001+00:00"
+}

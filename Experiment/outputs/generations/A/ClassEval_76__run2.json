@@ -1,0 +1,33 @@
+{
+  "task_id": "ClassEval_76",
+  "class_name": "SignInSystem",
+  "condition": "A",
+  "run": 2,
+  "model": "deepseek-flash",
+  "provider": "openai_compatible",
+  "temperature": 0.8,
+  "started_utc": "2026-11-30T16:43:35.205254+00:00",
+  "calls": [
+    {
+      "step": "input_to_code",
+      "prompt": "Write a complete Python class that meets the specification below.\n\nRules:\n- Use exactly the class name, method names and parameters given in the specification.\n- Put any needed import statements at the top.\n- Implement every method fully. Do not leave placeholders.\n- Do not write tests, example usage or a main block.\n- Answer with one ```python code block and nothing else.\n\nSpecification:\nRequirements for the Python class `SignInSystem`\n\n1. Purpose\nThis is a class as sigin in system, including adding users, signing in/out, checking sign-in status, and retrieving signed-in/not signed-in users.\n\n2. Imports the code may use\n- none\n\n3. Creating an object\nThe constructor takes no parameters.\nInitialize the sign-in system.\nWhen an object is created, it sets up these attributes:\n- `users`, starting value: {}\n\n4. Methods\n\n4.1 Method `add_user`\nParameters:\n- `username`: str, the username to be added.\nReturns: bool, True if the user is added successfully, False if the user already exists.\nBehaviour: Add a user to the sign-in system if the user wasn't in the self.users. And the initial state is False.\nExamples:\n    >>> signInSystem.add_user(\"mike\")\n    True\n    >>> signInSystem.add_user(\"mike\")\n    False\n\n4.2 Method `sign_in`\nParameters:\n- `username`: str, the username to be signed in.\nReturns: bool, True if the user is signed in successfully, False if the user does not exist.\nBehaviour: Sign in a user if the user was in the self.users and change the state to True.\nExamples:\n    >>> signInSystem.sign_in(\"mike\")\n    True\n    >>> signInSystem.sign_in(\"mik\")\n    False\n\n4.3 Method `check_sign_in`\nParameters:\n- `username`: str, the username to be checked.\nReturns: bool, True if the user is signed in, False if the user does not exist or is not signed in.\nBehaviour: Check if a user is signed in.\nExamples:\n    >>> signInSystem.check_sign_in(\"jack\")\n    False\n    >>> signInSystem.add_user(\"jack\")\n    >>> signInSystem.check_sign_in(\"jack\")\n    >>> signInSystem.sign_in(\"jack\")\n    >>> signInSystem.check_sign_in(\"jack\")\n    True\n\n4.4 Method `all_signed_in`\nParameters: none\nReturns: bool, True if all users are signed in, False otherwise.\nBehaviour: Check if all users are signed in.\nExamples:\n    >>> signInSystem.add_user(\"jack\")\n    True\n    >>> signInSystem.sign_in(\"jack\")\n    >>> signInSystem.all_signed_in()\n    True\n\n4.5 Method `all_not_signed_in`\nParameters: none\nReturns: list[str], a list of usernames that are not signed in.\nBehaviour: Get a list of usernames that are not signed in.\nExamples:\n    >>> signInSystem = SignInSystem()\n    >>> signInSystem.add_user(\"a\")\n    True\n    >>> signInSystem.add_user(\"b\")\n    True\n    >>> signInSystem.all_not_signed_in()\n    ['a', 'b']\n\n",
+      "text": "```python\nclass SignInSystem:\n    def __init__(self):\n        self.users = {}\n\n    def add_user(self, username):\n        if username in self.users:\n            return False\n        self.users[username] = False\n        return True\n\n    def sign_in(self, username):\n        if username not in self.users:\n            return False\n        self.users[username] = True\n        return True\n\n    def check_sign_in(self, username):\n        if username not in self.users:\n            return False\n        return self.users[username]\n\n    def all_signed_in(self):\n        for status in self.users.values():\n            if not status:\n                return False\n        return True\n\n    def all_not_signed_in(self):\n        return [username for username, status in self.users.items() if not status]\n```",
+      "usage": {
+        "prompt_tokens": 697,
+        "completion_tokens": 169,
+        "total_tokens": 866,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 185
+      },
+      "model_reported": "deepseek-flash",
+      "latency_s": 1.38
+    }
+  ],
+  "code": "class SignInSystem:\n    def __init__(self):\n        self.users = {}\n\n    def add_user(self, username):\n        if username in self.users:\n            return False\n        self.users[username] = False\n        return True\n\n    def sign_in(self, username):\n        if username not in self.users:\n            return False\n        self.users[username] = True\n        return True\n\n    def check_sign_in(self, username):\n        if username not in self.users:\n            return False\n        return self.users[username]\n\n    def all_signed_in(self):\n        for status in self.users.values():\n            if not status:\n                return False\n        return True\n\n    def all_not_signed_in(self):\n        return [username for username, status in self.users.items() if not status]",
+  "generated_model": null,
+  "error": null,
+  "finished_utc": "2026-11-30T16:43:36.582498+00:00"
+}

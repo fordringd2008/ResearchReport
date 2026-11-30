@@ -1,0 +1,33 @@
+{
+  "task_id": "ClassEval_46",
+  "class_name": "Interpolation",
+  "condition": "A",
+  "run": 3,
+  "model": "deepseek-flash",
+  "provider": "openai_compatible",
+  "temperature": 0.8,
+  "started_utc": "2026-11-30T16:41:43.079254+00:00",
+  "calls": [
+    {
+      "step": "input_to_code",
+      "prompt": "Write a complete Python class that meets the specification below.\n\nRules:\n- Use exactly the class name, method names and parameters given in the specification.\n- Put any needed import statements at the top.\n- Implement every method fully. Do not leave placeholders.\n- Do not write tests, example usage or a main block.\n- Answer with one ```python code block and nothing else.\n\nSpecification:\nRequirements for the Python class `Interpolation`\n\n1. Purpose\nThis is a class that implements the Linear interpolation operation of one-dimensional and two-dimensional data\n\n2. Imports the code may use\n- none\n\n3. Creating an object\nThe constructor takes no parameters.\n\n4. Methods\n\n4.1 Method `interpolate_1d`\nParameters:\n- `x`: The x-coordinate of the data point, list.\n- `y`: The y-coordinate of the data point, list.\n- `x_interp`: The x-coordinate of the interpolation point, list.\nReturns: The y-coordinate of the interpolation point, list.\nBehaviour: Linear interpolation of one-dimensional data\nExamples:\n    >>> interpolation = Interpolation()\n    >>> interpolation.interpolate_1d([1, 2, 3], [1, 2, 3], [1.5, 2.5])\n    [1.5, 2.5]\n\n4.2 Method `interpolate_2d`\nParameters: none\nReturns: nothing stated\nBehaviour: @staticmethod\n    def interpolate_2d(x, y, z, x_interp, y_interp):\n        ”“”\n        Linear interpolation of two-dimensional data\n        :param x: The x-coordinate of the data point, list.\n        :param y: The y-coordinate of the data point, list.\n        :param z: The z-coordinate of the data point, list.\n        :param x_interp: The x-coordinate of the interpolation point, list.\n        :param y_interp: The y-coordinate of the interpolation point, list.\n        :return: The z-coordinate of the interpolation point, list.\n        >>> interpolation = Interpolation()\n        >>> interpolation.interpolate_2d([1, 2, 3], [1, 2, 3], [[1, 2, 3], [4, 5, 6], [7, 8, 9]], [1.5, 2.5], [1.5, 2.5])\n        [3.0, 7.0]\n\n        ”“”\n\n",
+      "text": "```python\nclass Interpolation:\n    def interpolate_1d(self, x, y, x_interp):\n        result = []\n        for xi in x_interp:\n            if xi in x:\n                idx = x.index(xi)\n                result.append(y[idx])\n                continue\n            if xi <= x[0]:\n                result.append(y[0])\n                continue\n            if xi >= x[-1]:\n                result.append(y[-1])\n                continue\n            for i in range(len(x) - 1):\n                if x[i] <= xi <= x[i + 1]:\n                    x0, x1 = x[i], x[i + 1]\n                    y0, y1 = y[i], y[i + 1]\n                    yi = y0 + (y1 - y0) * (xi - x0) / (x1 - x0)\n                    result.append(yi)\n                    break\n        return result\n\n    @staticmethod\n    def interpolate_2d(x, y, z, x_interp, y_interp):\n        def interp_1d(axis, values, target):\n            if target in axis:\n                return values[axis.index(target)]\n            if target <= axis[0]:\n                return values[0]\n            if target >= axis[-1]:\n                return values[-1]\n            for i in range(len(axis) - 1):\n                if axis[i] <= target <= axis[i + 1]:\n                    a0, a1 = axis[i], axis[i + 1]\n                    v0, v1 = values[i], values[i + 1]\n                    return v0 + (v1 - v0) * (target - a0) / (a1 - a0)\n            return values[-1]\n\n        result = []\n        for xi, yi in zip(x_interp, y_interp):\n            column_values = [interp_1d(y, [z[r][c] for r in range(len(y))], yi)\n                             for c in range(len(x))]\n            zi = interp_1d(x, column_values, xi)\n            result.append(zi)\n        return result\n```",
+      "usage": {
+        "prompt_tokens": 556,
+        "completion_tokens": 448,
+        "total_tokens": 1004,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 172
+      },
+      "model_reported": "deepseek-flash",
+      "latency_s": 2.25
+    }
+  ],
+  "code": "class Interpolation:\n    def interpolate_1d(self, x, y, x_interp):\n        result = []\n        for xi in x_interp:\n            if xi in x:\n                idx = x.index(xi)\n                result.append(y[idx])\n                continue\n            if xi <= x[0]:\n                result.append(y[0])\n                continue\n            if xi >= x[-1]:\n                result.append(y[-1])\n                continue\n            for i in range(len(x) - 1):\n                if x[i] <= xi <= x[i + 1]:\n                    x0, x1 = x[i], x[i + 1]\n                    y0, y1 = y[i], y[i + 1]\n                    yi = y0 + (y1 - y0) * (xi - x0) / (x1 - x0)\n                    result.append(yi)\n                    break\n        return result\n\n    @staticmethod\n    def interpolate_2d(x, y, z, x_interp, y_interp):\n        def interp_1d(axis, values, target):\n            if target in axis:\n                return values[axis.index(target)]\n            if target <= axis[0]:\n                return values[0]\n            if target >= axis[-1]:\n                return values[-1]\n            for i in range(len(axis) - 1):\n                if axis[i] <= target <= axis[i + 1]:\n                    a0, a1 = axis[i], axis[i + 1]\n                    v0, v1 = values[i], values[i + 1]\n                    return v0 + (v1 - v0) * (target - a0) / (a1 - a0)\n            return values[-1]\n\n        result = []\n        for xi, yi in zip(x_interp, y_interp):\n            column_values = [interp_1d(y, [z[r][c] for r in range(len(y))], yi)\n                             for c in range(len(x))]\n            zi = interp_1d(x, column_values, xi)\n            result.append(zi)\n        return result",
+  "generated_model": null,
+  "error": null,
+  "finished_utc": "2026-11-30T16:41:45.329263+00:00"
+}

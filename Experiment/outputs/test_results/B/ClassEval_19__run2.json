@@ -1,0 +1,20 @@
+{
+  "status": "ok",
+  "tests": {
+    "ChandrasekharSieveTest.test_chandrasekharsieve": "pass",
+    "ChandrasekharSieveTestGeneratePrimes.test_generate_primes_1": "pass",
+    "ChandrasekharSieveTestGeneratePrimes.test_generate_primes_2": "pass",
+    "ChandrasekharSieveTestGeneratePrimes.test_generate_primes_3": "pass",
+    "ChandrasekharSieveTestGeneratePrimes.test_generate_primes_4": "pass",
+    "ChandrasekharSieveTestGeneratePrimes.test_generate_primes_5": "pass",
+    "ChandrasekharSieveTestGetPrimes.test_get_primes_1": "pass",
+    "ChandrasekharSieveTestGetPrimes.test_get_primes_2": "pass",
+    "ChandrasekharSieveTestGetPrimes.test_get_primes_3": "pass",
+    "ChandrasekharSieveTestGetPrimes.test_get_primes_4": "pass",
+    "ChandrasekharSieveTestGetPrimes.test_get_primes_5": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_19",
+  "condition": "B",
+  "run": 2
+}

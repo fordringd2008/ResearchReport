@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "tests": {
+    "BookManagementTestAddBook.test_add_book_1": "pass",
+    "BookManagementTestAddBook.test_add_book_2": "pass",
+    "BookManagementTestAddBook.test_add_book_3": "pass",
+    "BookManagementTestAddBook.test_add_book_4": "pass",
+    "BookManagementTestAddBook.test_add_book_5": "pass",
+    "BookManagementTestMain.test_main": "pass",
+    "BookManagementTestRemoveBook.test_remove_book_1": "pass",
+    "BookManagementTestRemoveBook.test_remove_book_2": "pass",
+    "BookManagementTestRemoveBook.test_remove_book_3": "fail",
+    "BookManagementTestRemoveBook.test_remove_book_4": "fail",
+    "BookManagementTestRemoveBook.test_remove_book_5": "fail",
+    "BookManagementTestViewBookQuantity.test_view_book_quantity_1": "pass",
+    "BookManagementTestViewBookQuantity.test_view_book_quantity_2": "pass",
+    "BookManagementTestViewBookQuantity.test_view_book_quantity_3": "pass",
+    "BookManagementTestViewBookQuantity.test_view_book_quantity_4": "pass",
+    "BookManagementTestViewBookQuantity.test_view_book_quantity_5": "pass",
+    "BookManagementTestViewInventory.test_view_inventory_1": "pass",
+    "BookManagementTestViewInventory.test_view_inventory_2": "pass",
+    "BookManagementTestViewInventory.test_view_inventory_3": "pass",
+    "BookManagementTestViewInventory.test_view_inventory_4": "pass",
+    "BookManagementTestViewInventory.test_view_inventory_5": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_13",
+  "condition": "B",
+  "run": 1
+}

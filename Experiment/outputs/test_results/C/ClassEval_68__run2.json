@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "tests": {
+    "PageUtilTest.test_pageutil": "pass",
+    "PageUtilTestGetPage.test_get_page_1": "pass",
+    "PageUtilTestGetPage.test_get_page_2": "pass",
+    "PageUtilTestGetPage.test_get_page_3": "pass",
+    "PageUtilTestGetPage.test_get_page_4": "pass",
+    "PageUtilTestGetPage.test_get_page_5": "pass",
+    "PageUtilTestGetPageInfo.test_get_page_info_1": "pass",
+    "PageUtilTestGetPageInfo.test_get_page_info_2": "pass",
+    "PageUtilTestGetPageInfo.test_get_page_info_3": "pass",
+    "PageUtilTestGetPageInfo.test_get_page_info_4": "pass",
+    "PageUtilTestGetPageInfo.test_get_page_info_5": "fail",
+    "PageUtilTestSearch.test_search_1": "pass",
+    "PageUtilTestSearch.test_search_2": "pass",
+    "PageUtilTestSearch.test_search_3": "pass",
+    "PageUtilTestSearch.test_search_4": "pass",
+    "PageUtilTestSearch.test_search_5": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_68",
+  "condition": "C",
+  "run": 2
+}

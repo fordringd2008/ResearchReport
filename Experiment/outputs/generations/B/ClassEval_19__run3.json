@@ -1,0 +1,33 @@
+{
+  "task_id": "ClassEval_19",
+  "class_name": "ChandrasekharSieve",
+  "condition": "B",
+  "run": 3,
+  "model": "deepseek-flash",
+  "provider": "openai_compatible",
+  "temperature": 0.8,
+  "started_utc": "2026-11-30T16:39:44.297651+00:00",
+  "calls": [
+    {
+      "step": "input_to_code",
+      "prompt": "Write a complete Python class that meets the specification below.\n\nRules:\n- Use exactly the class name, method names and parameters given in the specification.\n- Put any needed import statements at the top.\n- Implement every method fully. Do not leave placeholders.\n- Do not write tests, example usage or a main block.\n- Answer with one ```python code block and nothing else.\n\nSpecification:\n@startuml\nclass ChandrasekharSieve {\n  + n = n\n  + primes = self.generate_primes()\n  --\n  + <<create>> ChandrasekharSieve(n)\n  + generate_primes()\n  + get_primes()\n}\nnote top of ChandrasekharSieve\n  Purpose: This is a class that uses the Chandrasekhar's Sieve method to find all prime numbers within the range\n  Imports: none\n  Constructor: Initialize the ChandrasekharSieve class with the given limit.\n  constructor n: int, the upper limit for generating prime numbers\nend note\nnote right of ChandrasekharSieve::generate_primes\n  returns: list, a list of prime numbers\n  behaviour: Generate prime numbers up to the specified limit using the Chandrasekhar sieve algorithm.\n  examples:\n    >>> cs = ChandrasekharSieve(20)\n    >>> cs.generate_primes()\n    [2, 3, 5, 7, 11, 13, 17, 19]\nend note\nnote right of ChandrasekharSieve::get_primes\n  returns: list, a list of prime numbers\n  behaviour: Get the list of generated prime numbers.\n  examples:\n    >>> cs = ChandrasekharSieve(20)\n    >>> cs.get_primes()\n    [2, 3, 5, 7, 11, 13, 17, 19]\nend note\n@enduml\n\n",
+      "text": "```python\nclass ChandrasekharSieve:\n    def __init__(self, n):\n        self.n = n\n        self.primes = self.generate_primes()\n\n    def generate_primes(self):\n        if self.n < 2:\n            return []\n        sieve = [True] * (self.n + 1)\n        sieve[0] = False\n        sieve[1] = False\n        for i in range(2, int(self.n ** 0.5) + 1):\n            if sieve[i]:\n                for j in range(i * i, self.n + 1, i):\n                    sieve[j] = False\n        return [i for i in range(2, self.n + 1) if sieve[i]]\n\n    def get_primes(self):\n        return self.primes\n```",
+      "usage": {
+        "prompt_tokens": 423,
+        "completion_tokens": 169,
+        "total_tokens": 592,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 423
+      },
+      "model_reported": "deepseek-flash",
+      "latency_s": 1.33
+    }
+  ],
+  "code": "class ChandrasekharSieve:\n    def __init__(self, n):\n        self.n = n\n        self.primes = self.generate_primes()\n\n    def generate_primes(self):\n        if self.n < 2:\n            return []\n        sieve = [True] * (self.n + 1)\n        sieve[0] = False\n        sieve[1] = False\n        for i in range(2, int(self.n ** 0.5) + 1):\n            if sieve[i]:\n                for j in range(i * i, self.n + 1, i):\n                    sieve[j] = False\n        return [i for i in range(2, self.n + 1) if sieve[i]]\n\n    def get_primes(self):\n        return self.primes",
+  "generated_model": null,
+  "error": null,
+  "finished_utc": "2026-11-30T16:39:45.623300+00:00"
+}

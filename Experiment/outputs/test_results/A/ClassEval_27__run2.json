@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "tests": {
+    "CurrencyConverterTest.test_currencyconverter": "pass",
+    "CurrencyConverterTestAddCurrencyRate.test_add_currency_rate_1": "pass",
+    "CurrencyConverterTestAddCurrencyRate.test_add_currency_rate_2": "pass",
+    "CurrencyConverterTestAddCurrencyRate.test_add_currency_rate_3": "pass",
+    "CurrencyConverterTestAddCurrencyRate.test_add_currency_rate_4": "pass",
+    "CurrencyConverterTestAddCurrencyRate.test_add_currency_rate_5": "pass",
+    "CurrencyConverterTestAddCurrencyRate.test_add_currency_rate_6": "pass",
+    "CurrencyConverterTestConvert.test_convert_1": "pass",
+    "CurrencyConverterTestConvert.test_convert_2": "pass",
+    "CurrencyConverterTestConvert.test_convert_3": "pass",
+    "CurrencyConverterTestConvert.test_convert_4": "pass",
+    "CurrencyConverterTestConvert.test_convert_5": "pass",
+    "CurrencyConverterTestConvert.test_convert_6": "error",
+    "CurrencyConverterTestGetSupportedCurrencies.test_get_supported_currencies_1": "pass",
+    "CurrencyConverterTestGetSupportedCurrencies.test_get_supported_currencies_2": "pass",
+    "CurrencyConverterTestGetSupportedCurrencies.test_get_supported_currencies_3": "pass",
+    "CurrencyConverterTestGetSupportedCurrencies.test_get_supported_currencies_4": "pass",
+    "CurrencyConverterTestGetSupportedCurrencies.test_get_supported_currencies_5": "pass",
+    "CurrencyConverterTestUpdateCurrencyRate.test_update_currency_rate_1": "pass",
+    "CurrencyConverterTestUpdateCurrencyRate.test_update_currency_rate_2": "pass",
+    "CurrencyConverterTestUpdateCurrencyRate.test_update_currency_rate_3": "pass",
+    "CurrencyConverterTestUpdateCurrencyRate.test_update_currency_rate_4": "pass",
+    "CurrencyConverterTestUpdateCurrencyRate.test_update_currency_rate_5": "pass",
+    "CurrencyConverterTestUpdateCurrencyRate.test_update_currency_rate_6": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_27",
+  "condition": "A",
+  "run": 2
+}

@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "tests": {
+    "EncryptionUtilsTestCaesarCipher.test_caesar_cipher": "pass",
+    "EncryptionUtilsTestCaesarCipher.test_caesar_cipher_2": "pass",
+    "EncryptionUtilsTestCaesarCipher.test_caesar_cipher_3": "pass",
+    "EncryptionUtilsTestCaesarCipher.test_caesar_cipher_4": "pass",
+    "EncryptionUtilsTestCaesarCipher.test_caesar_cipher_5": "pass",
+    "EncryptionUtilsTestCaesarCipher.test_caesar_cipher_6": "pass",
+    "EncryptionUtilsTestMain.test_main": "pass",
+    "EncryptionUtilsTestRailFenceCipher.test_rail_fence_cipher": "pass",
+    "EncryptionUtilsTestRailFenceCipher.test_rail_fence_cipher_2": "pass",
+    "EncryptionUtilsTestRailFenceCipher.test_rail_fence_cipher_3": "pass",
+    "EncryptionUtilsTestRailFenceCipher.test_rail_fence_cipher_4": "pass",
+    "EncryptionUtilsTestRailFenceCipher.test_rail_fence_cipher_5": "pass",
+    "EncryptionUtilsTestRailFenceCipher.test_rail_fence_cipher_6": "pass",
+    "EncryptionUtilsTestVigenereCipher.test_vigenere_cipher": "pass",
+    "EncryptionUtilsTestVigenereCipher.test_vigenere_cipher_2": "pass",
+    "EncryptionUtilsTestVigenereCipher.test_vigenere_cipher_3": "pass",
+    "EncryptionUtilsTestVigenereCipher.test_vigenere_cipher_4": "pass",
+    "EncryptionUtilsTestVigenereCipher.test_vigenere_cipher_5": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_37",
+  "condition": "B",
+  "run": 3
+}

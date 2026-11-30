@@ -1,0 +1,33 @@
+{
+  "task_id": "ClassEval_73",
+  "class_name": "RPGCharacter",
+  "condition": "A",
+  "run": 1,
+  "model": "deepseek-flash",
+  "provider": "openai_compatible",
+  "temperature": 0.8,
+  "started_utc": "2026-11-30T16:43:19.120687+00:00",
+  "calls": [
+    {
+      "step": "input_to_code",
+      "prompt": "Write a complete Python class that meets the specification below.\n\nRules:\n- Use exactly the class name, method names and parameters given in the specification.\n- Put any needed import statements at the top.\n- Implement every method fully. Do not leave placeholders.\n- Do not write tests, example usage or a main block.\n- Answer with one ```python code block and nothing else.\n\nSpecification:\nRequirements for the Python class `RPGCharacter`\n\n1. Purpose\nThe class represents a role-playing game character, which allows to attack other characters, heal, gain experience, level up, and check if the character is alive.\n\n2. Imports the code may use\n- none\n\n3. Creating an object\nThe constructor takes these parameters:\n- `name`: strm, the name of the character.\n- `hp`: int, The health points of the character.\n- `attack_power`: int, the attack power of the character.\n- `defense`: int, the defense points of the character.\n- `level`: int, the level of the character. Default is 1. (default value 1)\nInitialize an RPG character object.\nWhen an object is created, it sets up these attributes:\n- `name`, starting value: name\n- `hp`, starting value: hp\n- `attack_power`, starting value: attack_power\n- `defense`, starting value: defense\n- `level`, starting value: level\n- `exp`, starting value: 0\n\n4. Methods\n\n4.1 Method `attack`\nParameters:\n- `other_character`: str, The character being attacked.\nReturns: nothing stated\nBehaviour: Attack another character. The damage caused needs to offset the defense value.\nExamples:\n    >>> player_1 = RPGCharacter('player 1', 100, 10, 3)\n    >>> player_2 = RPGCharacter('player 2', 100, 7, 2)\n    >>> player_1.attack(player_2)\n    >>> player_2.hp\n    92\n\n4.2 Method `heal`\nParameters: none\nReturns: int, the current health points after healing.\nBehaviour: Heal the character with 10 hp and the max hp is 100.\nExamples:\n    >>> player_1 = RPGCharacter('player 1', 93, 10, 3)\n    >>> player_1.heal()\n    100\n\n4.3 Method `gain_exp`\nParameters:\n- `amount`: int, the amount of experience points to gain.\nReturns: nothing stated\nBehaviour: Gain experience points for the character and level_up when the exp has reached the values that is 100 times the current level The experience that overflows should be used to calculate the next leve up untill exhausts\nExamples:\n    >>> player_1 = RPGCharacter('player 1', 100, 10, 3)\n    >>> player_1.gain_exp(1100)\n    >>> player_1.exp\n    100\n    >>> player_1.level\n    5\n\n4.4 Method `level_up`\nParameters: none\nReturns: tuple[int, int, int, int], the new level, health points, attack power, and defense points after leveling up.\nBehaviour: Level up the character and return to zero experience points, increase hp by 20 points, attack power and defense points by 5 points. max level is 100\nExamples:\n    >>> player_1 = RPGCharacter('player 1', 100, 10, 3)\n    >>> player_1.level_up()\n    (2, 120, 15, 8)\n\n4.5 Method `is_alive`\nParameters: none\nReturns: True if the hp is larger than 0, or False otherwise.\nBehaviour: Check if player is alive.\nExamples:\n    >>> player_1 = RPGCharacter('player 1', 100, 10, 3)\n    >>> player_1.is_alive()\n    True\n\n",
+      "text": "```python\nclass RPGCharacter:\n    def __init__(self, name, hp, attack_power, defense, level=1):\n        self.name = name\n        self.hp = hp\n        self.attack_power = attack_power\n        self.defense = defense\n        self.level = level\n        self.exp = 0\n\n    def attack(self, other_character):\n        damage = self.attack_power - other_character.defense\n        if damage < 0:\n            damage = 0\n        other_character.hp -= damage\n\n    def heal(self):\n        self.hp += 10\n        if self.hp > 100:\n            self.hp = 100\n        return self.hp\n\n    def gain_exp(self, amount):\n        self.exp += amount\n        while self.level < 100 and self.exp >= 100 * self.level:\n            self.exp -= 100 * self.level\n            self.level_up()\n        if self.level >= 100:\n            self.exp = 0\n\n    def level_up(self):\n        if self.level < 100:\n            self.level += 1\n            self.hp += 20\n            self.attack_power += 5\n            self.defense += 5\n            self.exp = 0\n        return (self.level, self.hp, self.attack_power, self.defense)\n\n    def is_alive(self):\n        return self.hp > 0\n```",
+      "usage": {
+        "prompt_tokens": 845,
+        "completion_tokens": 310,
+        "total_tokens": 1155,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 845
+      },
+      "model_reported": "deepseek-flash",
+      "latency_s": 1.69
+    }
+  ],
+  "code": "class RPGCharacter:\n    def __init__(self, name, hp, attack_power, defense, level=1):\n        self.name = name\n        self.hp = hp\n        self.attack_power = attack_power\n        self.defense = defense\n        self.level = level\n        self.exp = 0\n\n    def attack(self, other_character):\n        damage = self.attack_power - other_character.defense\n        if damage < 0:\n            damage = 0\n        other_character.hp -= damage\n\n    def heal(self):\n        self.hp += 10\n        if self.hp > 100:\n            self.hp = 100\n        return self.hp\n\n    def gain_exp(self, amount):\n        self.exp += amount\n        while self.level < 100 and self.exp >= 100 * self.level:\n            self.exp -= 100 * self.level\n            self.level_up()\n        if self.level >= 100:\n            self.exp = 0\n\n    def level_up(self):\n        if self.level < 100:\n            self.level += 1\n            self.hp += 20\n            self.attack_power += 5\n            self.defense += 5\n            self.exp = 0\n        return (self.level, self.hp, self.attack_power, self.defense)\n\n    def is_alive(self):\n        return self.hp > 0",
+  "generated_model": null,
+  "error": null,
+  "finished_utc": "2026-11-30T16:43:20.809596+00:00"
+}

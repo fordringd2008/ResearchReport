@@ -1,0 +1,33 @@
+{
+  "task_id": "ClassEval_98",
+  "class_name": "XMLProcessor",
+  "condition": "A",
+  "run": 3,
+  "model": "deepseek-flash",
+  "provider": "openai_compatible",
+  "temperature": 0.8,
+  "started_utc": "2026-11-30T16:45:10.948553+00:00",
+  "calls": [
+    {
+      "step": "input_to_code",
+      "prompt": "Write a complete Python class that meets the specification below.\n\nRules:\n- Use exactly the class name, method names and parameters given in the specification.\n- Put any needed import statements at the top.\n- Implement every method fully. Do not leave placeholders.\n- Do not write tests, example usage or a main block.\n- Answer with one ```python code block and nothing else.\n\nSpecification:\nRequirements for the Python class `XMLProcessor`\n\n1. Purpose\nThis is a class as XML files handler, including reading, writing, processing as well as finding elements in a XML file.\n\n2. Imports the code may use\n- import xml.etree.ElementTree as ET\n\n3. Creating an object\nThe constructor takes these parameters:\n- `file_name`: string, the name of the XML file to be processed.\nInitialize the XMLProcessor object with the given file name.\nWhen an object is created, it sets up these attributes:\n- `file_name`, starting value: file_name\n- `root`, starting value: None\n\n4. Methods\n\n4.1 Method `read_xml`\nParameters: none\nReturns: Element, the root element of the XML file.\nBehaviour: Reads the XML file and returns the root element.\nExamples:\n    >>> xml_processor = XMLProcessor('test.xml')\n    >>> root_element = xml_processor.read_xml()\n    >>> print(root_element)\n    <Element 'root' at 0x7f8e3b7eb180>\n\n4.2 Method `write_xml`\nParameters:\n- `file_name`: string, the name of the file to write the XML data.\nReturns: bool, True if the write operation is successful, False otherwise.\nBehaviour: Writes the XML data to the specified file.\nExamples:\n    >>> xml_processor = XMLProcessor('test.xml')\n    >>> root = xml_processor.read_xml()\n    >>> success = xml_processor.write_xml('output.xml')\n    >>> print(success)\n    True\n\n4.3 Method `process_xml_data`\nParameters:\n- `file_name`: string, the name of the file to write the modified XML data.\nReturns: bool, True if the write operation is successful, False otherwise.\nBehaviour: Modifies the data in XML elements and writes the updated XML data to a new file.\nExamples:\n    >>> xml_processor = XMLProcessor('test.xml')\n    >>> root = xml_processor.read_xml()\n    >>> success = xml_processor.process_xml_data('processed.xml')\n    >>> print(success)\n    True\n\n4.4 Method `find_element`\nParameters:\n- `element_name`: string, the name of the elements to find.\nReturns: list, a list of found elements with the specified name.\nBehaviour: Finds the XML elements with the specified name.\nExamples:\n    >>> xml_processor = XMLProcessor('test.xml')\n    >>> root = xml_processor.read_xml()\n    >>> items = xml_processor.find_element('item')\n    >>> for item in items:\n    >>>     print(item.text)\n    apple\n    banana\n    orange\n\n",
+      "text": "```python\nimport xml.etree.ElementTree as ET\n\n\nclass XMLProcessor:\n    def __init__(self, file_name):\n        self.file_name = file_name\n        self.root = None\n\n    def read_xml(self):\n        tree = ET.parse(self.file_name)\n        self.root = tree.getroot()\n        return self.root\n\n    def write_xml(self, file_name):\n        try:\n            if self.root is None:\n                self.read_xml()\n            tree = ET.ElementTree(self.root)\n            tree.write(file_name, encoding='utf-8', xml_declaration=True)\n            return True\n        except Exception:\n            return False\n\n    def process_xml_data(self, file_name):\n        try:\n            if self.root is None:\n                self.read_xml()\n            for element in self.root.iter():\n                if element.text is not None and element.text.strip():\n                    element.text = element.text.upper()\n            tree = ET.ElementTree(self.root)\n            tree.write(file_name, encoding='utf-8', xml_declaration=True)\n            return True\n        except Exception:\n            return False\n\n    def find_element(self, element_name):\n        if self.root is None:\n            self.read_xml()\n        return self.root.findall('.//' + element_name)\n```",
+      "usage": {
+        "prompt_tokens": 655,
+        "completion_tokens": 266,
+        "total_tokens": 921,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 143
+      },
+      "model_reported": "deepseek-flash",
+      "latency_s": 1.94
+    }
+  ],
+  "code": "import xml.etree.ElementTree as ET\n\n\nclass XMLProcessor:\n    def __init__(self, file_name):\n        self.file_name = file_name\n        self.root = None\n\n    def read_xml(self):\n        tree = ET.parse(self.file_name)\n        self.root = tree.getroot()\n        return self.root\n\n    def write_xml(self, file_name):\n        try:\n            if self.root is None:\n                self.read_xml()\n            tree = ET.ElementTree(self.root)\n            tree.write(file_name, encoding='utf-8', xml_declaration=True)\n            return True\n        except Exception:\n            return False\n\n    def process_xml_data(self, file_name):\n        try:\n            if self.root is None:\n                self.read_xml()\n            for element in self.root.iter():\n                if element.text is not None and element.text.strip():\n                    element.text = element.text.upper()\n            tree = ET.ElementTree(self.root)\n            tree.write(file_name, encoding='utf-8', xml_declaration=True)\n            return True\n        except Exception:\n            return False\n\n    def find_element(self, element_name):\n        if self.root is None:\n            self.read_xml()\n        return self.root.findall('.//' + element_name)",
+  "generated_model": null,
+  "error": null,
+  "finished_utc": "2026-11-30T16:45:12.887935+00:00"
+}

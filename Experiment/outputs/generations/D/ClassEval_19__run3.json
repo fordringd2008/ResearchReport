@@ -1,0 +1,50 @@
+{
+  "task_id": "ClassEval_19",
+  "class_name": "ChandrasekharSieve",
+  "condition": "D",
+  "run": 3,
+  "model": "deepseek-flash",
+  "provider": "openai_compatible",
+  "temperature": 0.8,
+  "started_utc": "2026-11-30T16:39:46.411841+00:00",
+  "calls": [
+    {
+      "step": "requirements_to_model",
+      "prompt": "Turn the requirements below into a UML class model written in PlantUML.\n\nRules:\n- Show the class with all its attributes (with starting values) and all its methods with their parameters and default values.\n- Add the constructor as \"<<create>>\" with its parameters.\n- Add a note on top of the class with its purpose, the imports and any constructor details.\n- Add one note for each method (\"note right of Class::method\") with each parameter's meaning, what it returns, its behaviour and the examples.\n- Keep all information from the requirements. Do not add new information.\n- Answer with one ```plantuml code block that starts with @startuml and ends with @enduml, and nothing else.\n\nRequirements:\nRequirements for the Python class `ChandrasekharSieve`\n\n1. Purpose\nThis is a class that uses the Chandrasekhar's Sieve method to find all prime numbers within the range\n\n2. Imports the code may use\n- none\n\n3. Creating an object\nThe constructor takes these parameters:\n- `n`: int, the upper limit for generating prime numbers\nInitialize the ChandrasekharSieve class with the given limit.\nWhen an object is created, it sets up these attributes:\n- `n`, starting value: n\n- `primes`, starting value: self.generate_primes()\n\n4. Methods\n\n4.1 Method `generate_primes`\nParameters: none\nReturns: list, a list of prime numbers\nBehaviour: Generate prime numbers up to the specified limit using the Chandrasekhar sieve algorithm.\nExamples:\n    >>> cs = ChandrasekharSieve(20)\n    >>> cs.generate_primes()\n    [2, 3, 5, 7, 11, 13, 17, 19]\n\n4.2 Method `get_primes`\nParameters: none\nReturns: list, a list of prime numbers\nBehaviour: Get the list of generated prime numbers.\nExamples:\n    >>> cs = ChandrasekharSieve(20)\n    >>> cs.get_primes()\n    [2, 3, 5, 7, 11, 13, 17, 19]\n\n",
+      "text": "```plantuml\n@startuml\nclass ChandrasekharSieve {\n  n : int\n  primes : list = self.generate_primes()\n  <<create>> ChandrasekharSieve(n: int)\n  generate_primes() : list\n  get_primes() : list\n}\n\nnote top of ChandrasekharSieve\n  Purpose: A class that uses the Chandrasekhar's Sieve method\n  to find all prime numbers within the range.\n  Imports: none\n  Constructor details: Initialize the ChandrasekharSieve class\n  with the given limit. Parameter `n`: int, the upper limit for\n  generating prime numbers. On creation sets:\n  - `n`, starting value: n\n  - `primes`, starting value: self.generate_primes()\nend note\n\nnote right of ChandrasekharSieve::generate_primes\n  Parameters: none\n  Returns: list, a list of prime numbers\n  Behaviour: Generate prime numbers up to the specified limit\n  using the Chandrasekhar sieve algorithm.\n  Examples:\n  >>> cs = ChandrasekharSieve(20)\n  >>> cs.generate_primes()\n  [2, 3, 5, 7, 11, 13, 17, 19]\nend note\n\nnote right of ChandrasekharSieve::get_primes\n  Parameters: none\n  Returns: list, a list of prime numbers\n  Behaviour: Get the list of generated prime numbers.\n  Examples:\n  >>> cs = ChandrasekharSieve(20)\n  >>> cs.get_primes()\n  [2, 3, 5, 7, 11, 13, 17, 19]\nend note\n@enduml\n```",
+      "usage": {
+        "prompt_tokens": 474,
+        "completion_tokens": 374,
+        "total_tokens": 848,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 218
+      },
+      "model_reported": "deepseek-flash",
+      "latency_s": 2.01
+    },
+    {
+      "step": "input_to_code",
+      "prompt": "Write a complete Python class that meets the specification below.\n\nRules:\n- Use exactly the class name, method names and parameters given in the specification.\n- Put any needed import statements at the top.\n- Implement every method fully. Do not leave placeholders.\n- Do not write tests, example usage or a main block.\n- Answer with one ```python code block and nothing else.\n\nSpecification:\n@startuml\nclass ChandrasekharSieve {\n  n : int\n  primes : list = self.generate_primes()\n  <<create>> ChandrasekharSieve(n: int)\n  generate_primes() : list\n  get_primes() : list\n}\n\nnote top of ChandrasekharSieve\n  Purpose: A class that uses the Chandrasekhar's Sieve method\n  to find all prime numbers within the range.\n  Imports: none\n  Constructor details: Initialize the ChandrasekharSieve class\n  with the given limit. Parameter `n`: int, the upper limit for\n  generating prime numbers. On creation sets:\n  - `n`, starting value: n\n  - `primes`, starting value: self.generate_primes()\nend note\n\nnote right of ChandrasekharSieve::generate_primes\n  Parameters: none\n  Returns: list, a list of prime numbers\n  Behaviour: Generate prime numbers up to the specified limit\n  using the Chandrasekhar sieve algorithm.\n  Examples:\n  >>> cs = ChandrasekharSieve(20)\n  >>> cs.generate_primes()\n  [2, 3, 5, 7, 11, 13, 17, 19]\nend note\n\nnote right of ChandrasekharSieve::get_primes\n  Parameters: none\n  Returns: list, a list of prime numbers\n  Behaviour: Get the list of generated prime numbers.\n  Examples:\n  >>> cs = ChandrasekharSieve(20)\n  >>> cs.get_primes()\n  [2, 3, 5, 7, 11, 13, 17, 19]\nend note\n@enduml\n",
+      "text": "```python\nclass ChandrasekharSieve:\n    def __init__(self, n):\n        self.n = n\n        self.primes = self.generate_primes()\n\n    def generate_primes(self):\n        if self.n < 2:\n            return []\n        is_prime = [True] * (self.n + 1)\n        is_prime[0] = False\n        is_prime[1] = False\n        i = 2\n        while i * i <= self.n:\n            if is_prime[i]:\n                for j in range(i * i, self.n + 1, i):\n                    is_prime[j] = False\n            i += 1\n        return [num for num in range(2, self.n + 1) if is_prime[num]]\n\n    def get_primes(self):\n        return self.primes\n```",
+      "usage": {
+        "prompt_tokens": 471,
+        "completion_tokens": 175,
+        "total_tokens": 646,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 471
+      },
+      "model_reported": "deepseek-flash",
+      "latency_s": 1.13
+    }
+  ],
+  "code": "class ChandrasekharSieve:\n    def __init__(self, n):\n        self.n = n\n        self.primes = self.generate_primes()\n\n    def generate_primes(self):\n        if self.n < 2:\n            return []\n        is_prime = [True] * (self.n + 1)\n        is_prime[0] = False\n        is_prime[1] = False\n        i = 2\n        while i * i <= self.n:\n            if is_prime[i]:\n                for j in range(i * i, self.n + 1, i):\n                    is_prime[j] = False\n            i += 1\n        return [num for num in range(2, self.n + 1) if is_prime[num]]\n\n    def get_primes(self):\n        return self.primes",
+  "generated_model": "@startuml\nclass ChandrasekharSieve {\n  n : int\n  primes : list = self.generate_primes()\n  <<create>> ChandrasekharSieve(n: int)\n  generate_primes() : list\n  get_primes() : list\n}\n\nnote top of ChandrasekharSieve\n  Purpose: A class that uses the Chandrasekhar's Sieve method\n  to find all prime numbers within the range.\n  Imports: none\n  Constructor details: Initialize the ChandrasekharSieve class\n  with the given limit. Parameter `n`: int, the upper limit for\n  generating prime numbers. On creation sets:\n  - `n`, starting value: n\n  - `primes`, starting value: self.generate_primes()\nend note\n\nnote right of ChandrasekharSieve::generate_primes\n  Parameters: none\n  Returns: list, a list of prime numbers\n  Behaviour: Generate prime numbers up to the specified limit\n  using the Chandrasekhar sieve algorithm.\n  Examples:\n  >>> cs = ChandrasekharSieve(20)\n  >>> cs.generate_primes()\n  [2, 3, 5, 7, 11, 13, 17, 19]\nend note\n\nnote right of ChandrasekharSieve::get_primes\n  Parameters: none\n  Returns: list, a list of prime numbers\n  Behaviour: Get the list of generated prime numbers.\n  Examples:\n  >>> cs = ChandrasekharSieve(20)\n  >>> cs.get_primes()\n  [2, 3, 5, 7, 11, 13, 17, 19]\nend note\n@enduml",
+  "error": null,
+  "finished_utc": "2026-11-30T16:39:49.547536+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "tests": {
+    "OrderTest.test_order": "fail",
+    "OrderTestAddDish.test_add_dish_1": "pass",
+    "OrderTestAddDish.test_add_dish_2": "pass",
+    "OrderTestAddDish.test_add_dish_3": "pass",
+    "OrderTestAddDish.test_add_dish_4": "pass",
+    "OrderTestAddDish.test_add_dish_5": "pass",
+    "OrderTestAddDish.test_add_dish_6": "fail",
+    "OrderTestCalculateTotal.test_calculate_total_1": "pass",
+    "OrderTestCalculateTotal.test_calculate_total_2": "pass",
+    "OrderTestCalculateTotal.test_calculate_total_3": "pass",
+    "OrderTestCalculateTotal.test_calculate_total_4": "pass",
+    "OrderTestCalculateTotal.test_calculate_total_5": "pass",
+    "OrderTestCheckout.test_checkout_1": "fail",
+    "OrderTestCheckout.test_checkout_2": "pass",
+    "OrderTestCheckout.test_checkout_3": "fail",
+    "OrderTestCheckout.test_checkout_4": "fail",
+    "OrderTestCheckout.test_checkout_5": "fail"
+  },
+  "error": null,
+  "task_id": "ClassEval_67",
+  "condition": "C",
+  "run": 1
+}

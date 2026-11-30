@@ -1,0 +1,33 @@
+{
+  "task_id": "ClassEval_74",
+  "class_name": "Server",
+  "condition": "A",
+  "run": 1,
+  "model": "deepseek-flash",
+  "provider": "openai_compatible",
+  "temperature": 0.8,
+  "started_utc": "2026-11-30T16:43:26.525444+00:00",
+  "calls": [
+    {
+      "step": "input_to_code",
+      "prompt": "Write a complete Python class that meets the specification below.\n\nRules:\n- Use exactly the class name, method names and parameters given in the specification.\n- Put any needed import statements at the top.\n- Implement every method fully. Do not leave placeholders.\n- Do not write tests, example usage or a main block.\n- Answer with one ```python code block and nothing else.\n\nSpecification:\nRequirements for the Python class `Server`\n\n1. Purpose\nThis is a class as a server, which handles a white list, message sending and receiving, and information display.\n\n2. Imports the code may use\n- none\n\n3. Creating an object\nThe constructor takes no parameters.\nInitialize the whitelist as an empty list, and initialize the sending and receiving information as an empty dictionary\nWhen an object is created, it sets up these attributes:\n- `white_list`, starting value: []\n- `send_struct`, starting value: {}\n- `receive_struct`, starting value: {}\n\n4. Methods\n\n4.1 Method `add_white_list`\nParameters:\n- `addr`: int, address to be added\nReturns: new whitelist, return False if the address already exists\nBehaviour: Add an address to the whitelist and do nothing if it already exists\nExamples:\n    >>> server = Server()\n    >>> server.add_white_list(88)\n    [88]\n\n4.2 Method `del_white_list`\nParameters:\n- `addr`: int, address to be deleted\nReturns: new whitelist, return False if the address does not exist\nBehaviour: Remove an address from the whitelist and do nothing if it does not exist\nExamples:\n    >>> server.add_white_list(88)\n    >>> server.del_white_list(88)\n    []\n\n4.3 Method `recv`\nParameters:\n- `info`: dict, information dictionary containing address and content\nReturns: if successfully received, return the content of the infomation; otherwise, return False\nBehaviour: Receive information containing address and content. If the address is on the whitelist, receive the content; otherwise, do not receive it\nExamples:\n    >>> server.recv({\"addr\":88,\"content\":\"abc\"})\n    abc\n\n4.4 Method `send`\nParameters:\n- `info`: dict, information dictionary containing address and content\nReturns: if successfully sent, return nothing; otherwise, return a string indicating an error message\nBehaviour: Send information containing address and content\nExamples:\n    >>> server.send({\"addr\":66,\"content\":\"ABC\"})\n    self.send_struct = {\"addr\":66,\"content\":\"ABC\"}\n\n4.5 Method `show`\nParameters:\n- `type`: string, the type of struct to be returned, which can be 'send' or 'receive'\nReturns: if type is equal to 'send' or 'receive', return the corresponding struct; otherwise, return False\nBehaviour: Returns struct of the specified type\nExamples:\n    >>> server.recv({\"addr\":88,\"content\":\"abc\"})\n    >>> server.send({\"addr\":66,\"content\":\"ABC\"})\n    >>> server.show(\"send\")\n    {\"addr\":66,\"content\":\"ABC\"}\n\n",
+      "text": "```python\nclass Server:\n    def __init__(self):\n        self.white_list = []\n        self.send_struct = {}\n        self.receive_struct = {}\n\n    def add_white_list(self, addr):\n        if addr in self.white_list:\n            return False\n        self.white_list.append(addr)\n        return self.white_list\n\n    def del_white_list(self, addr):\n        if addr not in self.white_list:\n            return False\n        self.white_list.remove(addr)\n        return self.white_list\n\n    def recv(self, info):\n        if not isinstance(info, dict) or \"addr\" not in info or \"content\" not in info:\n            return False\n        if info[\"addr\"] not in self.white_list:\n            return False\n        self.receive_struct = info\n        return info[\"content\"]\n\n    def send(self, info):\n        if not isinstance(info, dict) or \"addr\" not in info or \"content\" not in info:\n            return \"address and content are required\"\n        self.send_struct = info\n        return None\n\n    def show(self, type):\n        if type == \"send\":\n            return self.send_struct\n        if type == \"receive\":\n            return self.receive_struct\n        return False\n```",
+      "usage": {
+        "prompt_tokens": 682,
+        "completion_tokens": 260,
+        "total_tokens": 942,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 682
+      },
+      "model_reported": "deepseek-flash",
+      "latency_s": 1.55
+    }
+  ],
+  "code": "class Server:\n    def __init__(self):\n        self.white_list = []\n        self.send_struct = {}\n        self.receive_struct = {}\n\n    def add_white_list(self, addr):\n        if addr in self.white_list:\n            return False\n        self.white_list.append(addr)\n        return self.white_list\n\n    def del_white_list(self, addr):\n        if addr not in self.white_list:\n            return False\n        self.white_list.remove(addr)\n        return self.white_list\n\n    def recv(self, info):\n        if not isinstance(info, dict) or \"addr\" not in info or \"content\" not in info:\n            return False\n        if info[\"addr\"] not in self.white_list:\n            return False\n        self.receive_struct = info\n        return info[\"content\"]\n\n    def send(self, info):\n        if not isinstance(info, dict) or \"addr\" not in info or \"content\" not in info:\n            return \"address and content are required\"\n        self.send_struct = info\n        return None\n\n    def show(self, type):\n        if type == \"send\":\n            return self.send_struct\n        if type == \"receive\":\n            return self.receive_struct\n        return False",
+  "generated_model": null,
+  "error": null,
+  "finished_utc": "2026-11-30T16:43:28.077207+00:00"
+}

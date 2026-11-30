@@ -1,0 +1,33 @@
+{
+  "task_id": "ClassEval_88",
+  "class_name": "TriCalculator",
+  "condition": "A",
+  "run": 2,
+  "model": "deepseek-flash",
+  "provider": "openai_compatible",
+  "temperature": 0.8,
+  "started_utc": "2026-11-30T16:44:24.922675+00:00",
+  "calls": [
+    {
+      "step": "input_to_code",
+      "prompt": "Write a complete Python class that meets the specification below.\n\nRules:\n- Use exactly the class name, method names and parameters given in the specification.\n- Put any needed import statements at the top.\n- Implement every method fully. Do not leave placeholders.\n- Do not write tests, example usage or a main block.\n- Answer with one ```python code block and nothing else.\n\nSpecification:\nRequirements for the Python class `TriCalculator`\n\n1. Purpose\nThe class allows to calculate trigonometric values, including cosine, sine, and tangent, using Taylor series approximations.\n\n2. Imports the code may use\n- from math import pi, fabs\n\n3. Creating an object\nThe constructor takes no parameters.\n\n4. Methods\n\n4.1 Method `cos`\nParameters:\n- `x`: float\nReturns: float\nBehaviour: Calculate the cos value of the x-degree angle\nExamples:\n    >>> tricalculator = TriCalculator()\n    >>> tricalculator.cos(60)\n    0.5\n\n4.2 Method `factorial`\nParameters:\n- `a`: int\nReturns: int\nBehaviour: Calculate the factorial of a\nExamples:\n    >>> tricalculator.factorial(5)\n    120\n\n4.3 Method `taylor`\nParameters:\n- `x`: int\n- `n`: int\nReturns: float\nBehaviour: Finding the n-order Taylor expansion value of cos (x/180 * pi)\nExamples:\n    >>> tricalculator.taylor(60, 50)\n    0.5000000000000001\n\n4.4 Method `sin`\nParameters:\n- `x`: float\nReturns: float\nBehaviour: Calculate the sin value of the x-degree angle\nExamples:\n    >>> tricalculator.sin(30)\n    0.5\n\n4.5 Method `tan`\nParameters:\n- `x`: float\nReturns: float\nBehaviour: Calculate the tan value of the x-degree angle\nExamples:\n    >>> tricalculator.tan(45)\n    1.0\n\n",
+      "text": "```python\nfrom math import pi, fabs\n\nclass TriCalculator:\n    def __init__(self):\n        pass\n\n    def cos(self, x):\n        return self.taylor(x, 50)\n\n    def factorial(self, a):\n        result = 1\n        for i in range(2, a + 1):\n            result *= i\n        return result\n\n    def taylor(self, x, n):\n        rad = x / 180 * pi\n        total = 0.0\n        sign = 1\n        for i in range(n):\n            power = 2 * i\n            term = (rad ** power) / self.factorial(power)\n            total += sign * term\n            sign = -sign\n        return total\n\n    def sin(self, x):\n        rad = x / 180 * pi\n        total = 0.0\n        sign = 1\n        n = 50\n        for i in range(n):\n            power = 2 * i + 1\n            term = (rad ** power) / self.factorial(power)\n            total += sign * term\n            sign = -sign\n        return total\n\n    def tan(self, x):\n        c = self.cos(x)\n        s = self.sin(x)\n        return s / c\n```",
+      "usage": {
+        "prompt_tokens": 440,
+        "completion_tokens": 273,
+        "total_tokens": 713,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 184
+      },
+      "model_reported": "deepseek-flash",
+      "latency_s": 1.74
+    }
+  ],
+  "code": "from math import pi, fabs\n\nclass TriCalculator:\n    def __init__(self):\n        pass\n\n    def cos(self, x):\n        return self.taylor(x, 50)\n\n    def factorial(self, a):\n        result = 1\n        for i in range(2, a + 1):\n            result *= i\n        return result\n\n    def taylor(self, x, n):\n        rad = x / 180 * pi\n        total = 0.0\n        sign = 1\n        for i in range(n):\n            power = 2 * i\n            term = (rad ** power) / self.factorial(power)\n            total += sign * term\n            sign = -sign\n        return total\n\n    def sin(self, x):\n        rad = x / 180 * pi\n        total = 0.0\n        sign = 1\n        n = 50\n        for i in range(n):\n            power = 2 * i + 1\n            term = (rad ** power) / self.factorial(power)\n            total += sign * term\n            sign = -sign\n        return total\n\n    def tan(self, x):\n        c = self.cos(x)\n        s = self.sin(x)\n        return s / c",
+  "generated_model": null,
+  "error": null,
+  "finished_utc": "2026-11-30T16:44:26.662941+00:00"
+}

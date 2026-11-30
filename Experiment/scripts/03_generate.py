@@ -53,6 +53,8 @@ class OpenAICompatible:
                              {"role": "user", "content": user}],
                 "temperature": self.llm["temperature"],
                 self.llm.get("max_tokens_field", "max_tokens"): self.llm["max_tokens"]}
+        # Extra provider-specific fields from config.yaml (llm.extra_body), e.g. DeepSeek "thinking"
+        body.update(self.llm.get("extra_body") or {})
         data = json.dumps(body).encode()
         headers = {"Content-Type": "application/json"}
         if self.key:

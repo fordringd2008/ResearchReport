@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "tests": {
+    "Words2NumbersTestIsValidInput.test_is_valid_input": "pass",
+    "Words2NumbersTestIsValidInput.test_is_valid_input2": "pass",
+    "Words2NumbersTestIsValidInput.test_is_valid_input3": "pass",
+    "Words2NumbersTestIsValidInput.test_is_valid_input4": "pass",
+    "Words2NumbersTestIsValidInput.test_is_valid_input5": "pass",
+    "Words2NumbersTestIsValidInput.test_is_valid_input6": "pass",
+    "Words2NumbersTestMain.test_main": "fail",
+    "Words2NumbersTestText2Int.test_text2int": "pass",
+    "Words2NumbersTestText2Int.test_text2int2": "pass",
+    "Words2NumbersTestText2Int.test_text2int3": "pass",
+    "Words2NumbersTestText2Int.test_text2int4": "pass",
+    "Words2NumbersTestText2Int.test_text2int5": "pass",
+    "Words2NumbersTestText2Int.test_text2int6": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_97",
+  "condition": "C",
+  "run": 2
+}

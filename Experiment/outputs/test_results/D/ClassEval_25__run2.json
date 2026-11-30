@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "tests": {
+    "CookiesUtilTestGetCookies.test_get_cookies": "pass",
+    "CookiesUtilTestGetCookies.test_get_cookies_2": "pass",
+    "CookiesUtilTestGetCookies.test_get_cookies_3": "pass",
+    "CookiesUtilTestGetCookies.test_get_cookies_4": "pass",
+    "CookiesUtilTestGetCookies.test_get_cookies_5": "pass",
+    "CookiesUtilTestLoadCookies.test_load_cookies": "pass",
+    "CookiesUtilTestLoadCookies.test_load_cookies_2": "pass",
+    "CookiesUtilTestLoadCookies.test_load_cookies_3": "pass",
+    "CookiesUtilTestLoadCookies.test_load_cookies_4": "pass",
+    "CookiesUtilTestLoadCookies.test_load_cookies_5": "pass",
+    "CookiesUtilTestLoadCookies.test_load_cookies_6": "pass",
+    "CookiesUtilTestMain.test_main": "pass",
+    "CookiesUtilTestSaveCookies.test_save_cookies": "pass",
+    "CookiesUtilTestSaveCookies.test_save_cookies_2": "pass",
+    "CookiesUtilTestSaveCookies.test_save_cookies_3": "pass",
+    "CookiesUtilTestSaveCookies.test_save_cookies_4": "pass",
+    "CookiesUtilTestSaveCookies.test_save_cookies_5": "pass",
+    "CookiesUtilTestSaveCookies.test_save_cookies_6": "pass",
+    "CookiesUtilTestSetCookies.test_set_cookies": "error"
+  },
+  "error": null,
+  "task_id": "ClassEval_25",
+  "condition": "D",
+  "run": 2
+}

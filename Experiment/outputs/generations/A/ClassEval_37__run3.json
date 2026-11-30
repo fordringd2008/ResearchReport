@@ -1,0 +1,33 @@
+{
+  "task_id": "ClassEval_37",
+  "class_name": "EncryptionUtils",
+  "condition": "A",
+  "run": 3,
+  "model": "deepseek-flash",
+  "provider": "openai_compatible",
+  "temperature": 0.8,
+  "started_utc": "2026-11-30T16:41:02.188851+00:00",
+  "calls": [
+    {
+      "step": "input_to_code",
+      "prompt": "Write a complete Python class that meets the specification below.\n\nRules:\n- Use exactly the class name, method names and parameters given in the specification.\n- Put any needed import statements at the top.\n- Implement every method fully. Do not leave placeholders.\n- Do not write tests, example usage or a main block.\n- Answer with one ```python code block and nothing else.\n\nSpecification:\nRequirements for the Python class `EncryptionUtils`\n\n1. Purpose\nThis is a class that provides methods for encryption, including the Caesar cipher, Vigenere cipher, and Rail Fence cipher.\n\n2. Imports the code may use\n- none\n\n3. Creating an object\nThe constructor takes these parameters:\n- `key`: The key to use for encryption, str.\nInitializes the class with a key.\nWhen an object is created, it sets up these attributes:\n- `key`, starting value: key\n\n4. Methods\n\n4.1 Method `caesar_cipher`\nParameters:\n- `plaintext`: The plaintext to encrypt, str.\n- `shift`: The number of characters to shift each character in the plaintext, int.\nReturns: The ciphertext, str.\nBehaviour: Encrypts the plaintext using the Caesar cipher.\nExamples:\n    >>> e = EncryptionUtils(\"key\")\n    >>> e.caesar_cipher(\"abc\", 1)\n    'bcd'\n\n4.2 Method `vigenere_cipher`\nParameters:\n- `plaintext`: The plaintext to encrypt, str.\nReturns: The ciphertext, str.\nBehaviour: Encrypts the plaintext using the Vigenere cipher.\nExamples:\n    >>> e = EncryptionUtils(\"key\")\n    >>> e.vigenere_cipher(\"abc\")\n    'kfa'\n\n4.3 Method `rail_fence_cipher`\nParameters:\n- `plain_text`\n- `rails`\nReturns: The ciphertext, str.\nBehaviour: Encrypts the plaintext using the Rail Fence cipher.\nExamples:\n    >>> e = EncryptionUtils(\"key\")\n    >>> e.rail_fence_cipher(\"abc\", 2)\n    'acb'\n\n",
+      "text": "```python\nclass EncryptionUtils:\n    def __init__(self, key):\n        self.key = key\n\n    def caesar_cipher(self, plaintext, shift):\n        result = \"\"\n        for char in plaintext:\n            if char.isupper():\n                result += chr((ord(char) - ord('A') + shift) % 26 + ord('A'))\n            elif char.islower():\n                result += chr((ord(char) - ord('a') + shift) % 26 + ord('a'))\n            else:\n                result += char\n        return result\n\n    def vigenere_cipher(self, plaintext):\n        result = \"\"\n        key = self.key\n        key_index = 0\n        for char in plaintext:\n            if char.isalpha():\n                shift = ord(key[key_index % len(key)].lower()) - ord('a')\n                if char.isupper():\n                    result += chr((ord(char) - ord('A') + shift) % 26 + ord('A'))\n                else:\n                    result += chr((ord(char) - ord('a') + shift) % 26 + ord('a'))\n                key_index += 1\n            else:\n                result += char\n        return result\n\n    def rail_fence_cipher(self, plain_text, rails):\n        if rails <= 1:\n            return plain_text\n        fence = [[] for _ in range(rails)]\n        rail = 0\n        direction = 1\n        for char in plain_text:\n            fence[rail].append(char)\n            if rail == 0:\n                direction = 1\n            elif rail == rails - 1:\n                direction = -1\n            rail += direction\n        result = \"\"\n        for row in fence:\n            result += \"\".join(row)\n        return result\n```",
+      "usage": {
+        "prompt_tokens": 459,
+        "completion_tokens": 374,
+        "total_tokens": 833,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 203
+      },
+      "model_reported": "deepseek-flash",
+      "latency_s": 1.9
+    }
+  ],
+  "code": "class EncryptionUtils:\n    def __init__(self, key):\n        self.key = key\n\n    def caesar_cipher(self, plaintext, shift):\n        result = \"\"\n        for char in plaintext:\n            if char.isupper():\n                result += chr((ord(char) - ord('A') + shift) % 26 + ord('A'))\n            elif char.islower():\n                result += chr((ord(char) - ord('a') + shift) % 26 + ord('a'))\n            else:\n                result += char\n        return result\n\n    def vigenere_cipher(self, plaintext):\n        result = \"\"\n        key = self.key\n        key_index = 0\n        for char in plaintext:\n            if char.isalpha():\n                shift = ord(key[key_index % len(key)].lower()) - ord('a')\n                if char.isupper():\n                    result += chr((ord(char) - ord('A') + shift) % 26 + ord('A'))\n                else:\n                    result += chr((ord(char) - ord('a') + shift) % 26 + ord('a'))\n                key_index += 1\n            else:\n                result += char\n        return result\n\n    def rail_fence_cipher(self, plain_text, rails):\n        if rails <= 1:\n            return plain_text\n        fence = [[] for _ in range(rails)]\n        rail = 0\n        direction = 1\n        for char in plain_text:\n            fence[rail].append(char)\n            if rail == 0:\n                direction = 1\n            elif rail == rails - 1:\n                direction = -1\n            rail += direction\n        result = \"\"\n        for row in fence:\n            result += \"\".join(row)\n        return result",
+  "generated_model": null,
+  "error": null,
+  "finished_utc": "2026-11-30T16:41:04.089008+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "task_id": "ClassEval_88",
+  "class_name": "TriCalculator",
+  "condition": "B",
+  "run": 1,
+  "model": "deepseek-flash",
+  "provider": "openai_compatible",
+  "temperature": 0.8,
+  "started_utc": "2026-11-30T16:44:28.261534+00:00",
+  "calls": [
+    {
+      "step": "input_to_code",
+      "prompt": "Write a complete Python class that meets the specification below.\n\nRules:\n- Use exactly the class name, method names and parameters given in the specification.\n- Put any needed import statements at the top.\n- Implement every method fully. Do not leave placeholders.\n- Do not write tests, example usage or a main block.\n- Answer with one ```python code block and nothing else.\n\nSpecification:\n@startuml\nclass TriCalculator {\n  --\n  + <<create>> TriCalculator()\n  + cos(x)\n  + factorial(a)\n  + taylor(x, n)\n  + sin(x)\n  + tan(x)\n}\nnote top of TriCalculator\n  Purpose: The class allows to calculate trigonometric values, including cosine, sine, and tangent, using Taylor series approximations.\n  Imports: from math import pi, fabs\nend note\nnote right of TriCalculator::cos\n  x: float\n  returns: float\n  behaviour: Calculate the cos value of the x-degree angle\n  examples:\n    >>> tricalculator = TriCalculator()\n    >>> tricalculator.cos(60)\n    0.5\nend note\nnote right of TriCalculator::factorial\n  a: int\n  returns: int\n  behaviour: Calculate the factorial of a\n  examples:\n    >>> tricalculator.factorial(5)\n    120\nend note\nnote right of TriCalculator::taylor\n  x: int\n  n: int\n  returns: float\n  behaviour: Finding the n-order Taylor expansion value of cos (x/180 * pi)\n  examples:\n    >>> tricalculator.taylor(60, 50)\n    0.5000000000000001\nend note\nnote right of TriCalculator::sin\n  x: float\n  returns: float\n  behaviour: Calculate the sin value of the x-degree angle\n  examples:\n    >>> tricalculator.sin(30)\n    0.5\nend note\nnote right of TriCalculator::tan\n  x: float\n  returns: float\n  behaviour: Calculate the tan value of the x-degree angle\n  examples:\n    >>> tricalculator.tan(45)\n    1.0\nend note\n@enduml\n\n",
+      "text": "```python\nfrom math import pi, fabs\n\n\nclass TriCalculator:\n    def __init__(self):\n        pass\n\n    def cos(self, x):\n        return self.taylor(x, 50)\n\n    def factorial(self, a):\n        result = 1\n        for i in range(1, a + 1):\n            result *= i\n        return result\n\n    def taylor(self, x, n):\n        radians = x / 180.0 * pi\n        result = 0.0\n        for k in range(n):\n            term = ((-1) ** k) * (radians ** (2 * k)) / self.factorial(2 * k)\n            result += term\n        return result\n\n    def sin(self, x):\n        radians = x / 180.0 * pi\n        result = 0.0\n        for k in range(50):\n            term = ((-1) ** k) * (radians ** (2 * k + 1)) / self.factorial(2 * k + 1)\n            result += term\n        return result\n\n    def tan(self, x):\n        cosine = self.cos(x)\n        sine = self.sin(x)\n        return sine / cosine\n```",
+      "usage": {
+        "prompt_tokens": 488,
+        "completion_tokens": 257,
+        "total_tokens": 745,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 488
+      },
+      "model_reported": "deepseek-flash",
+      "latency_s": 1.5
+    }
+  ],
+  "code": "from math import pi, fabs\n\n\nclass TriCalculator:\n    def __init__(self):\n        pass\n\n    def cos(self, x):\n        return self.taylor(x, 50)\n\n    def factorial(self, a):\n        result = 1\n        for i in range(1, a + 1):\n            result *= i\n        return result\n\n    def taylor(self, x, n):\n        radians = x / 180.0 * pi\n        result = 0.0\n        for k in range(n):\n            term = ((-1) ** k) * (radians ** (2 * k)) / self.factorial(2 * k)\n            result += term\n        return result\n\n    def sin(self, x):\n        radians = x / 180.0 * pi\n        result = 0.0\n        for k in range(50):\n            term = ((-1) ** k) * (radians ** (2 * k + 1)) / self.factorial(2 * k + 1)\n            result += term\n        return result\n\n    def tan(self, x):\n        cosine = self.cos(x)\n        sine = self.sin(x)\n        return sine / cosine",
+  "generated_model": null,
+  "error": null,
+  "finished_utc": "2026-11-30T16:44:29.759931+00:00"
+}

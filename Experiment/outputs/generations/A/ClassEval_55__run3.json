@@ -1,0 +1,33 @@
+{
+  "task_id": "ClassEval_55",
+  "class_name": "Manacher",
+  "condition": "A",
+  "run": 3,
+  "model": "deepseek-flash",
+  "provider": "openai_compatible",
+  "temperature": 0.8,
+  "started_utc": "2026-11-30T16:42:11.643221+00:00",
+  "calls": [
+    {
+      "step": "input_to_code",
+      "prompt": "Write a complete Python class that meets the specification below.\n\nRules:\n- Use exactly the class name, method names and parameters given in the specification.\n- Put any needed import statements at the top.\n- Implement every method fully. Do not leave placeholders.\n- Do not write tests, example usage or a main block.\n- Answer with one ```python code block and nothing else.\n\nSpecification:\nRequirements for the Python class `Manacher`\n\n1. Purpose\nhis is a class that implements a manacher algorithm to find the Longest palindromic substring in a given string.\n\n2. Imports the code may use\n- none\n\n3. Creating an object\nThe constructor takes these parameters:\n- `input_string`: The input_string to be searched, str.\nInitializes the Manacher class with the given input_string.\nWhen an object is created, it sets up these attributes:\n- `input_string`, starting value: input_string\n\n4. Methods\n\n4.1 Method `palindromic_length`\nParameters:\n- `center`: The center of the palindromic substring, int.\n- `diff`: The difference between the center and the current position, int.\n- `string`: The string to be searched, str.\nReturns: The length of the palindromic substring, int.\nBehaviour: Recursively calculates the length of the palindromic substring based on a given center, difference value, and input string.\nExamples:\n    >>> manacher = Manacher('ababa')\n    >>> manacher.palindromic_length(2, 1, 'a|b|a|b|a')\n    2\n\n4.2 Method `palindromic_string`\nParameters: none\nReturns: The longest palindromic substring, str.\nBehaviour: Finds the longest palindromic substring in the given string.\nExamples:\n    >>> manacher = Manacher('ababaxse')\n    >>> manacher.palindromic_string()\n    'ababa'\n\n",
+      "text": "```python\nclass Manacher:\n    def __init__(self, input_string: str) -> None:\n        self.input_string = input_string\n\n    def palindromic_length(self, center: int, diff: int, string: str) -> int:\n        if center - diff < 0 or center + diff >= len(string):\n            return diff - 1\n        if string[center - diff] != string[center + diff]:\n            return diff - 1\n        return self.palindromic_length(center, diff + 1, string)\n\n    def palindromic_string(self) -> str:\n        if not self.input_string:\n            return \"\"\n\n        processed = \"|\".join(self.input_string)\n        longest_length = 0\n        longest_center = 0\n\n        for center in range(len(processed)):\n            length = self.palindromic_length(center, 1, processed)\n            if length > longest_length:\n                longest_length = length\n                longest_center = center\n\n        start = (longest_center - longest_length) // 2\n        return self.input_string[start:start + longest_length]\n```",
+      "usage": {
+        "prompt_tokens": 423,
+        "completion_tokens": 239,
+        "total_tokens": 662,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 167
+      },
+      "model_reported": "deepseek-flash",
+      "latency_s": 1.34
+    }
+  ],
+  "code": "class Manacher:\n    def __init__(self, input_string: str) -> None:\n        self.input_string = input_string\n\n    def palindromic_length(self, center: int, diff: int, string: str) -> int:\n        if center - diff < 0 or center + diff >= len(string):\n            return diff - 1\n        if string[center - diff] != string[center + diff]:\n            return diff - 1\n        return self.palindromic_length(center, diff + 1, string)\n\n    def palindromic_string(self) -> str:\n        if not self.input_string:\n            return \"\"\n\n        processed = \"|\".join(self.input_string)\n        longest_length = 0\n        longest_center = 0\n\n        for center in range(len(processed)):\n            length = self.palindromic_length(center, 1, processed)\n            if length > longest_length:\n                longest_length = length\n                longest_center = center\n\n        start = (longest_center - longest_length) // 2\n        return self.input_string[start:start + longest_length]",
+  "generated_model": null,
+  "error": null,
+  "finished_utc": "2026-11-30T16:42:12.985085+00:00"
+}

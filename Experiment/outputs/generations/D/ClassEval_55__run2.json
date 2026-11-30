@@ -1,0 +1,50 @@
+{
+  "task_id": "ClassEval_55",
+  "class_name": "Manacher",
+  "condition": "D",
+  "run": 2,
+  "model": "deepseek-flash",
+  "provider": "openai_compatible",
+  "temperature": 0.8,
+  "started_utc": "2026-11-30T16:42:16.220174+00:00",
+  "calls": [
+    {
+      "step": "requirements_to_model",
+      "prompt": "Turn the requirements below into a UML class model written in PlantUML.\n\nRules:\n- Show the class with all its attributes (with starting values) and all its methods with their parameters and default values.\n- Add the constructor as \"<<create>>\" with its parameters.\n- Add a note on top of the class with its purpose, the imports and any constructor details.\n- Add one note for each method (\"note right of Class::method\") with each parameter's meaning, what it returns, its behaviour and the examples.\n- Keep all information from the requirements. Do not add new information.\n- Answer with one ```plantuml code block that starts with @startuml and ends with @enduml, and nothing else.\n\nRequirements:\nRequirements for the Python class `Manacher`\n\n1. Purpose\nhis is a class that implements a manacher algorithm to find the Longest palindromic substring in a given string.\n\n2. Imports the code may use\n- none\n\n3. Creating an object\nThe constructor takes these parameters:\n- `input_string`: The input_string to be searched, str.\nInitializes the Manacher class with the given input_string.\nWhen an object is created, it sets up these attributes:\n- `input_string`, starting value: input_string\n\n4. Methods\n\n4.1 Method `palindromic_length`\nParameters:\n- `center`: The center of the palindromic substring, int.\n- `diff`: The difference between the center and the current position, int.\n- `string`: The string to be searched, str.\nReturns: The length of the palindromic substring, int.\nBehaviour: Recursively calculates the length of the palindromic substring based on a given center, difference value, and input string.\nExamples:\n    >>> manacher = Manacher('ababa')\n    >>> manacher.palindromic_length(2, 1, 'a|b|a|b|a')\n    2\n\n4.2 Method `palindromic_string`\nParameters: none\nReturns: The longest palindromic substring, str.\nBehaviour: Finds the longest palindromic substring in the given string.\nExamples:\n    >>> manacher = Manacher('ababaxse')\n    >>> manacher.palindromic_string()\n    'ababa'\n\n",
+      "text": "```plantuml\n@startuml\nclass Manacher {\n  input_string\n  <<create>> Manacher(input_string)\n  palindromic_length(center, diff, string)\n  palindromic_string()\n}\n\nnote top of Manacher\n  Purpose: This is a class that implements a manacher algorithm\n  to find the Longest palindromic substring in a given string.\n  Imports: none\n  Constructor details: Initializes the Manacher class with the\n  given input_string. When an object is created, it sets up the\n  attribute input_string with starting value input_string.\nend note\n\nnote right of Manacher::palindromic_length\n  Parameters:\n  - center: The center of the palindromic substring, int.\n  - diff: The difference between the center and the current\n    position, int.\n  - string: The string to be searched, str.\n  Returns: The length of the palindromic substring, int.\n  Behaviour: Recursively calculates the length of the palindromic\n  substring based on a given center, difference value, and input\n  string.\n  Examples:\n  >>> manacher = Manacher('ababa')\n  >>> manacher.palindromic_length(2, 1, 'a|b|a|b|a')\n  2\nend note\n\nnote right of Manacher::palindromic_string\n  Parameters: none\n  Returns: The longest palindromic substring, str.\n  Behaviour: Finds the longest palindromic substring in the given\n  string.\n  Examples:\n  >>> manacher = Manacher('ababaxse')\n  >>> manacher.palindromic_string()\n  'ababa'\nend note\n@enduml\n```",
+      "usage": {
+        "prompt_tokens": 493,
+        "completion_tokens": 364,
+        "total_tokens": 857,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 237
+      },
+      "model_reported": "deepseek-flash",
+      "latency_s": 2.08
+    },
+    {
+      "step": "input_to_code",
+      "prompt": "Write a complete Python class that meets the specification below.\n\nRules:\n- Use exactly the class name, method names and parameters given in the specification.\n- Put any needed import statements at the top.\n- Implement every method fully. Do not leave placeholders.\n- Do not write tests, example usage or a main block.\n- Answer with one ```python code block and nothing else.\n\nSpecification:\n@startuml\nclass Manacher {\n  input_string\n  <<create>> Manacher(input_string)\n  palindromic_length(center, diff, string)\n  palindromic_string()\n}\n\nnote top of Manacher\n  Purpose: This is a class that implements a manacher algorithm\n  to find the Longest palindromic substring in a given string.\n  Imports: none\n  Constructor details: Initializes the Manacher class with the\n  given input_string. When an object is created, it sets up the\n  attribute input_string with starting value input_string.\nend note\n\nnote right of Manacher::palindromic_length\n  Parameters:\n  - center: The center of the palindromic substring, int.\n  - diff: The difference between the center and the current\n    position, int.\n  - string: The string to be searched, str.\n  Returns: The length of the palindromic substring, int.\n  Behaviour: Recursively calculates the length of the palindromic\n  substring based on a given center, difference value, and input\n  string.\n  Examples:\n  >>> manacher = Manacher('ababa')\n  >>> manacher.palindromic_length(2, 1, 'a|b|a|b|a')\n  2\nend note\n\nnote right of Manacher::palindromic_string\n  Parameters: none\n  Returns: The longest palindromic substring, str.\n  Behaviour: Finds the longest palindromic substring in the given\n  string.\n  Examples:\n  >>> manacher = Manacher('ababaxse')\n  >>> manacher.palindromic_string()\n  'ababa'\nend note\n@enduml\n",
+      "text": "```python\nclass Manacher:\n    def __init__(self, input_string):\n        self.input_string = input_string\n\n    def palindromic_length(self, center, diff, string):\n        if center - diff < 0 or center + diff >= len(string):\n            return diff - 1\n        if string[center - diff] != string[center + diff]:\n            return diff - 1\n        return self.palindromic_length(center, diff + 1, string)\n\n    def palindromic_string(self):\n        if not self.input_string:\n            return \"\"\n        processed = \"|\".join(self.input_string)\n        max_length = 0\n        max_center = 0\n        for center in range(len(processed)):\n            length = self.palindromic_length(center, 1, processed)\n            if length > max_length:\n                max_length = length\n                max_center = center\n        start = max_center - max_length\n        end = max_center + max_length\n        return processed[start:end + 1].replace(\"|\", \"\")\n```",
+      "usage": {
+        "prompt_tokens": 461,
+        "completion_tokens": 228,
+        "total_tokens": 689,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 461
+      },
+      "model_reported": "deepseek-flash",
+      "latency_s": 1.42
+    }
+  ],
+  "code": "class Manacher:\n    def __init__(self, input_string):\n        self.input_string = input_string\n\n    def palindromic_length(self, center, diff, string):\n        if center - diff < 0 or center + diff >= len(string):\n            return diff - 1\n        if string[center - diff] != string[center + diff]:\n            return diff - 1\n        return self.palindromic_length(center, diff + 1, string)\n\n    def palindromic_string(self):\n        if not self.input_string:\n            return \"\"\n        processed = \"|\".join(self.input_string)\n        max_length = 0\n        max_center = 0\n        for center in range(len(processed)):\n            length = self.palindromic_length(center, 1, processed)\n            if length > max_length:\n                max_length = length\n                max_center = center\n        start = max_center - max_length\n        end = max_center + max_length\n        return processed[start:end + 1].replace(\"|\", \"\")",
+  "generated_model": "@startuml\nclass Manacher {\n  input_string\n  <<create>> Manacher(input_string)\n  palindromic_length(center, diff, string)\n  palindromic_string()\n}\n\nnote top of Manacher\n  Purpose: This is a class that implements a manacher algorithm\n  to find the Longest palindromic substring in a given string.\n  Imports: none\n  Constructor details: Initializes the Manacher class with the\n  given input_string. When an object is created, it sets up the\n  attribute input_string with starting value input_string.\nend note\n\nnote right of Manacher::palindromic_length\n  Parameters:\n  - center: The center of the palindromic substring, int.\n  - diff: The difference between the center and the current\n    position, int.\n  - string: The string to be searched, str.\n  Returns: The length of the palindromic substring, int.\n  Behaviour: Recursively calculates the length of the palindromic\n  substring based on a given center, difference value, and input\n  string.\n  Examples:\n  >>> manacher = Manacher('ababa')\n  >>> manacher.palindromic_length(2, 1, 'a|b|a|b|a')\n  2\nend note\n\nnote right of Manacher::palindromic_string\n  Parameters: none\n  Returns: The longest palindromic substring, str.\n  Behaviour: Finds the longest palindromic substring in the given\n  string.\n  Examples:\n  >>> manacher = Manacher('ababaxse')\n  >>> manacher.palindromic_string()\n  'ababa'\nend note\n@enduml",
+  "error": null,
+  "finished_utc": "2026-11-30T16:42:19.726113+00:00"
+}

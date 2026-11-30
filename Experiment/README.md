@@ -57,14 +57,14 @@ python scripts/05_analyze.py
 | 服务 | base_url | api_key_env | model 示例 |
 |---|---|---|---|
 | OpenAI | `https://api.openai.com/v1` | `OPENAI_API_KEY` | `gpt-4o-mini` |
-| DeepSeek | `https://api.deepseek.com/v1` | `DEEPSEEK_API_KEY` | `deepseek-chat` |
+| DeepSeek（当前配置） | `https://api.deepseek.com` | `DEEPSEEK_API_KEY` | `deepseek-flash`，并在 `config.yaml` 里设 `extra_body: {thinking: {type: disabled}}` |
 | OpenRouter | `https://openrouter.ai/api/v1` | `OPENROUTER_API_KEY` | 见其网站 |
 | 本地 Ollama | `http://localhost:11434/v1` | （不需要） | `qwen2.5-coder:7b` |
 
 API key 只放在环境变量里，**不要写进 config.yaml**，也不要上传到 Zenodo：
 
 ```bash
-export OPENAI_API_KEY="sk-..."
+export DEEPSEEK_API_KEY="sk-..."   # 用 DeepSeek 时；换服务就换成 config.yaml 里 api_key_env 的名字
 ```
 
 > 注：部分新模型（如 OpenAI o 系列）不接受 `max_tokens` 和 `temperature`。如果报错，把 `config.yaml` 里加一行 `max_tokens_field: "max_completion_tokens"`，并换一个支持温度参数的模型。

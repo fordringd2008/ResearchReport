@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "tests": {
+    "InterpolationTestInterpolate1d.test_interpolate_1d": "pass",
+    "InterpolationTestInterpolate1d.test_interpolate_1d_2": "pass",
+    "InterpolationTestInterpolate1d.test_interpolate_1d_3": "pass",
+    "InterpolationTestInterpolate1d.test_interpolate_1d_4": "pass",
+    "InterpolationTestInterpolate1d.test_interpolate_1d_5": "fail",
+    "InterpolationTestInterpolate1d.test_interpolate_1d_6": "pass",
+    "InterpolationTestInterpolate1d.test_interpolate_1d_7": "error",
+    "InterpolationTestInterpolate2d.test_interpolate_2d": "pass",
+    "InterpolationTestInterpolate2d.test_interpolate_2d_2": "fail",
+    "InterpolationTestInterpolate2d.test_interpolate_2d_3": "fail",
+    "InterpolationTestInterpolate2d.test_interpolate_2d_4": "fail",
+    "InterpolationTestInterpolate2d.test_interpolate_2d_5": "pass",
+    "InterpolationTestMain.test_main": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_46",
+  "condition": "A",
+  "run": 2
+}

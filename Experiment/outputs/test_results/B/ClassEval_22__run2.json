@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "tests": {
+    "ClassRegistrationSystemTest.test": "pass",
+    "ClassRegistrationSystemTestGetMajor.test_get_all_major": "pass",
+    "ClassRegistrationSystemTestGetMajor.test_get_all_major2": "pass",
+    "ClassRegistrationSystemTestGetMajor.test_get_all_major3": "pass",
+    "ClassRegistrationSystemTestGetStudent.test_get_students_by_major": "pass",
+    "ClassRegistrationSystemTestGetStudent.test_get_students_by_major2": "pass",
+    "ClassRegistrationSystemTestGetStudent.test_get_students_by_major3": "pass",
+    "ClassRegistrationSystemTestGetStudent.test_get_students_by_major4": "pass",
+    "ClassRegistrationSystemTestPopularClass.test_get_most_popular_class_in_major": "pass",
+    "ClassRegistrationSystemTestPopularClass.test_get_most_popular_class_in_major2": "pass",
+    "ClassRegistrationSystemTestRegisterClass.test_register_class": "fail",
+    "ClassRegistrationSystemTestRegisterClass.test_register_class2": "fail",
+    "ClassRegistrationSystemTestRegisterClass.test_register_class3": "fail",
+    "ClassRegistrationSystemTestRegisterStudent.test_register_student": "pass",
+    "ClassRegistrationSystemTestRegisterStudent.test_register_student2": "pass",
+    "ClassRegistrationSystemTestRegisterStudent.test_register_student3": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_22",
+  "condition": "B",
+  "run": 2
+}

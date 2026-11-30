@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "tests": {
+    "TextFileProcessorTestMain.test_main": "pass",
+    "TextFileProcessorTestProcessFile.test_process_file_1": "pass",
+    "TextFileProcessorTestProcessFile.test_process_file_2": "pass",
+    "TextFileProcessorTestProcessFile.test_process_file_3": "pass",
+    "TextFileProcessorTestProcessFile.test_process_file_4": "pass",
+    "TextFileProcessorTestProcessFile.test_process_file_5": "pass",
+    "TextFileProcessorTestReadFile.test_read_file_1": "pass",
+    "TextFileProcessorTestReadFile.test_read_file_2": "pass",
+    "TextFileProcessorTestReadFile.test_read_file_3": "pass",
+    "TextFileProcessorTestReadFile.test_read_file_4": "pass",
+    "TextFileProcessorTestReadFile.test_read_file_5": "pass",
+    "TextFileProcessorTestReadFileAsJson.test_read_file_as_json_1": "pass",
+    "TextFileProcessorTestReadFileAsJson.test_read_file_as_json_2": "pass",
+    "TextFileProcessorTestReadFileAsJson.test_read_file_as_json_3": "pass",
+    "TextFileProcessorTestReadFileAsJson.test_read_file_as_json_4": "pass",
+    "TextFileProcessorTestReadFileAsJson.test_read_file_as_json_5": "pass",
+    "TextFileProcessorTestWriteFile.test_write_file_1": "pass",
+    "TextFileProcessorTestWriteFile.test_write_file_2": "pass",
+    "TextFileProcessorTestWriteFile.test_write_file_3": "pass",
+    "TextFileProcessorTestWriteFile.test_write_file_4": "pass",
+    "TextFileProcessorTestWriteFile.test_write_file_5": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_84",
+  "condition": "D",
+  "run": 3
+}

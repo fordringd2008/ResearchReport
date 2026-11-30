@@ -20,7 +20,7 @@ This package belongs to the essay *"From Requirements to Models to Code: A Criti
 
 ```bash
 pip install -r requirements.txt
-export OPENAI_API_KEY=...        # or the key for the provider in config.yaml
+export DEEPSEEK_API_KEY=...        # or the key for the provider in config.yaml
 python scripts/01_prepare_data.py
 python scripts/02_build_inputs.py
 python scripts/03_generate.py

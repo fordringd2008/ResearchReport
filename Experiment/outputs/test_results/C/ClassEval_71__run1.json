@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "tests": {
+    "PushBoxGameTestCheckWin.test_check_win_1": "pass",
+    "PushBoxGameTestCheckWin.test_check_win_2": "pass",
+    "PushBoxGameTestInitGame.test_init_game_1": "pass",
+    "PushBoxGameTestInitGame.test_init_game_2": "pass",
+    "PushBoxGameTestInitGame.test_init_game_3": "pass",
+    "PushBoxGameTestInitGame.test_init_game_4": "pass",
+    "PushBoxGameTestInitGame.test_init_game_5": "pass",
+    "PushBoxGameTestInitGame.test_init_game_6": "pass",
+    "PushBoxGameTestInitGame.test_init_game_7": "pass",
+    "PushBoxGameTestMove.test_move_1": "pass",
+    "PushBoxGameTestMove.test_move_2": "pass",
+    "PushBoxGameTestMove.test_move_3": "pass",
+    "PushBoxGameTestMove.test_move_4": "pass",
+    "PushBoxGameTestMove.test_move_5": "pass",
+    "PushBoxGameTestMove.test_move_6": "pass",
+    "PushBoxGameTestMove.test_move_7": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_71",
+  "condition": "C",
+  "run": 1
+}

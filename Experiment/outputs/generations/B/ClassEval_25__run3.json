@@ -1,0 +1,33 @@
+{
+  "task_id": "ClassEval_25",
+  "class_name": "CookiesUtil",
+  "condition": "B",
+  "run": 3,
+  "model": "deepseek-flash",
+  "provider": "openai_compatible",
+  "temperature": 0.8,
+  "started_utc": "2026-11-30T16:40:12.603330+00:00",
+  "calls": [
+    {
+      "step": "input_to_code",
+      "prompt": "Write a complete Python class that meets the specification below.\n\nRules:\n- Use exactly the class name, method names and parameters given in the specification.\n- Put any needed import statements at the top.\n- Implement every method fully. Do not leave placeholders.\n- Do not write tests, example usage or a main block.\n- Answer with one ```python code block and nothing else.\n\nSpecification:\n@startuml\nclass CookiesUtil {\n  + cookies_file = cookies_file\n  + cookies = None\n  --\n  + <<create>> CookiesUtil(cookies_file)\n  + get_cookies(reponse)\n  + load_cookies()\n  + _save_cookies()\n}\nnote top of CookiesUtil\n  Purpose: This is a class as utility for managing and manipulating Cookies, including methods for retrieving, saving, and setting Cookies data.\n  Imports: import json\n  Constructor: Initializes the CookiesUtil with the specified cookies file.\n  constructor cookies_file: The cookies file to use, str.\nend note\nnote right of CookiesUtil::get_cookies\n  reponse: The response to get cookies from, dict.\n  returns: nothing stated\n  behaviour: Gets the cookies from the specified response,and save it to cookies_file.\n  examples:\n    >>> cookies_util = CookiesUtil('cookies.json')\n    >>> cookies_util.get_cookies({'cookies': {'key1': 'value1', 'key2': 'value2'}})\n    >>> cookies_util.cookies\n    {'key1': 'value1', 'key2': 'value2'}\nend note\nnote right of CookiesUtil::load_cookies\n  returns: The cookies data, dict.\n  behaviour: Loads the cookies from the cookies_file to the cookies data.\n  examples:\n    >>> cookies_util = CookiesUtil('cookies.json')\n    >>> cookies_util.load_cookies()\n    {'key1': 'value1', 'key2': 'value2'}\nend note\nnote right of CookiesUtil::_save_cookies\n  returns: True if successful, False otherwise.\n  behaviour: Saves the cookies to the cookies_file, and returns True if successful, False otherwise.\n  examples:\n    >>> cookies_util = CookiesUtil('cookies.json')\n    >>> cookies_util.cookies = {'key1': 'value1', 'key2': 'value2'}\n    >>> cookies_util._save_cookies()\n    True\nend note\n@enduml\n\n",
+      "text": "```python\nimport json\n\n\nclass CookiesUtil:\n    cookies_file = None\n    cookies = None\n\n    def __init__(self, cookies_file):\n        self.cookies_file = cookies_file\n        self.cookies = None\n\n    def get_cookies(self, reponse):\n        if not isinstance(reponse, dict):\n            return\n        cookies = reponse.get('cookies')\n        if not isinstance(cookies, dict):\n            return\n        self.cookies = cookies\n        self._save_cookies()\n\n    def load_cookies(self):\n        try:\n            with open(self.cookies_file, 'r', encoding='utf-8') as f:\n                self.cookies = json.load(f)\n        except (OSError, ValueError):\n            self.cookies = {}\n        return self.cookies\n\n    def _save_cookies(self):\n        try:\n            with open(self.cookies_file, 'w', encoding='utf-8') as f:\n                json.dump(self.cookies, f)\n            return True\n        except (OSError, TypeError, ValueError):\n            return False\n```",
+      "usage": {
+        "prompt_tokens": 533,
+        "completion_tokens": 224,
+        "total_tokens": 757,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 149
+      },
+      "model_reported": "deepseek-flash",
+      "latency_s": 1.87
+    }
+  ],
+  "code": "import json\n\n\nclass CookiesUtil:\n    cookies_file = None\n    cookies = None\n\n    def __init__(self, cookies_file):\n        self.cookies_file = cookies_file\n        self.cookies = None\n\n    def get_cookies(self, reponse):\n        if not isinstance(reponse, dict):\n            return\n        cookies = reponse.get('cookies')\n        if not isinstance(cookies, dict):\n            return\n        self.cookies = cookies\n        self._save_cookies()\n\n    def load_cookies(self):\n        try:\n            with open(self.cookies_file, 'r', encoding='utf-8') as f:\n                self.cookies = json.load(f)\n        except (OSError, ValueError):\n            self.cookies = {}\n        return self.cookies\n\n    def _save_cookies(self):\n        try:\n            with open(self.cookies_file, 'w', encoding='utf-8') as f:\n                json.dump(self.cookies, f)\n            return True\n        except (OSError, TypeError, ValueError):\n            return False",
+  "generated_model": null,
+  "error": null,
+  "finished_utc": "2026-11-30T16:40:14.477906+00:00"
+}

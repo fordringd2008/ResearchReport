@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "tests": {
+    "BlackjackGameTestCalculateHandValue.test_calculate_hand_value_1": "pass",
+    "BlackjackGameTestCalculateHandValue.test_calculate_hand_value_2": "pass",
+    "BlackjackGameTestCalculateHandValue.test_calculate_hand_value_3": "pass",
+    "BlackjackGameTestCalculateHandValue.test_calculate_hand_value_4": "pass",
+    "BlackjackGameTestCalculateHandValue.test_calculate_hand_value_5": "pass",
+    "BlackjackGameTestCalculateHandValue.test_calculate_hand_value_6": "error",
+    "BlackjackGameTestCheckWinner.test_check_winner_1": "pass",
+    "BlackjackGameTestCheckWinner.test_check_winner_2": "pass",
+    "BlackjackGameTestCheckWinner.test_check_winner_3": "pass",
+    "BlackjackGameTestCheckWinner.test_check_winner_4": "pass",
+    "BlackjackGameTestCheckWinner.test_check_winner_5": "pass",
+    "BlackjackGameTestCheckWinner.test_check_winner_6": "pass",
+    "BlackjackGameTestCreateDeck.test_create_deck_1": "pass",
+    "BlackjackGameTestCreateDeck.test_create_deck_2": "pass",
+    "BlackjackGameTestCreateDeck.test_create_deck_3": "pass",
+    "BlackjackGameTestCreateDeck.test_create_deck_4": "pass",
+    "BlackjackGameTestCreateDeck.test_create_deck_5": "pass",
+    "BlackjackGameTestMain.test_main_1": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_12",
+  "condition": "D",
+  "run": 2
+}

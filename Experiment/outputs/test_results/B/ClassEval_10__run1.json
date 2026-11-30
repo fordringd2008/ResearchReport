@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "tests": {
+    "BinaryDataProcessorTestCalculateBinaryInfo.test_calculate_binary_info": "pass",
+    "BinaryDataProcessorTestCalculateBinaryInfo.test_calculate_binary_info_2": "pass",
+    "BinaryDataProcessorTestCalculateBinaryInfo.test_calculate_binary_info_3": "pass",
+    "BinaryDataProcessorTestCalculateBinaryInfo.test_calculate_binary_info_4": "pass",
+    "BinaryDataProcessorTestCalculateBinaryInfo.test_calculate_binary_info_5": "pass",
+    "BinaryDataProcessorTestCleanNonBinaryChars.test_clean_non_binary_chars": "pass",
+    "BinaryDataProcessorTestCleanNonBinaryChars.test_clean_non_binary_chars_2": "pass",
+    "BinaryDataProcessorTestCleanNonBinaryChars.test_clean_non_binary_chars_3": "pass",
+    "BinaryDataProcessorTestCleanNonBinaryChars.test_clean_non_binary_chars_4": "pass",
+    "BinaryDataProcessorTestCleanNonBinaryChars.test_clean_non_binary_chars_5": "pass",
+    "BinaryDataProcessorTestConvertToAscii.test_convert_to_ascii": "pass",
+    "BinaryDataProcessorTestConvertToAscii.test_convert_to_ascii_2": "pass",
+    "BinaryDataProcessorTestConvertToAscii.test_convert_to_ascii_3": "pass",
+    "BinaryDataProcessorTestConvertToAscii.test_convert_to_ascii_4": "pass",
+    "BinaryDataProcessorTestConvertToAscii.test_convert_to_ascii_5": "pass",
+    "BinaryDataProcessorTestConvertToUtf8.test_convert_to_utf8": "pass",
+    "BinaryDataProcessorTestConvertToUtf8.test_convert_to_utf8_2": "pass",
+    "BinaryDataProcessorTestConvertToUtf8.test_convert_to_utf8_3": "pass",
+    "BinaryDataProcessorTestConvertToUtf8.test_convert_to_utf8_4": "pass",
+    "BinaryDataProcessorTestConvertToUtf8.test_convert_to_utf8_5": "pass",
+    "BinaryDataProcessorTestMain.test_main": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_10",
+  "condition": "B",
+  "run": 1
+}

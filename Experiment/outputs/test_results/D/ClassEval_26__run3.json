@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "tests": {
+    "CSVProcessorTestMain.test_main": "fail",
+    "CSVProcessorTestProcessCSVData.test_process_csv_data_1": "fail",
+    "CSVProcessorTestProcessCSVData.test_process_csv_data_2": "fail",
+    "CSVProcessorTestProcessCSVData.test_process_csv_data_3": "fail",
+    "CSVProcessorTestProcessCSVData.test_process_csv_data_4": "fail",
+    "CSVProcessorTestProcessCSVData.test_process_csv_data_5": "fail",
+    "CSVProcessorTestReadCSV.test_read_csv_1": "pass",
+    "CSVProcessorTestReadCSV.test_read_csv_2": "pass",
+    "CSVProcessorTestReadCSV.test_read_csv_3": "pass",
+    "CSVProcessorTestReadCSV.test_read_csv_4": "pass",
+    "CSVProcessorTestReadCSV.test_read_csv_5": "pass",
+    "CSVProcessorTestWriteCSV.test_write_csv_1": "pass",
+    "CSVProcessorTestWriteCSV.test_write_csv_2": "pass",
+    "CSVProcessorTestWriteCSV.test_write_csv_3": "pass",
+    "CSVProcessorTestWriteCSV.test_write_csv_4": "pass",
+    "CSVProcessorTestWriteCSV.test_write_csv_5": "pass",
+    "CSVProcessorTestWriteCSV.test_write_csv_6": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_26",
+  "condition": "D",
+  "run": 3
+}

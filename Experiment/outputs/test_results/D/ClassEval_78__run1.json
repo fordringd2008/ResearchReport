@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "tests": {
+    "SplitSentenceTest.test_SplitSentence": "fail",
+    "SplitSentenceTestCountWords.test_count_words_1": "pass",
+    "SplitSentenceTestCountWords.test_count_words_2": "pass",
+    "SplitSentenceTestCountWords.test_count_words_3": "pass",
+    "SplitSentenceTestCountWords.test_count_words_4": "pass",
+    "SplitSentenceTestCountWords.test_count_words_5": "pass",
+    "SplitSentenceTestProcessTextFile.test_process_text_file_1": "fail",
+    "SplitSentenceTestProcessTextFile.test_process_text_file_2": "pass",
+    "SplitSentenceTestProcessTextFile.test_process_text_file_3": "pass",
+    "SplitSentenceTestProcessTextFile.test_process_text_file_4": "fail",
+    "SplitSentenceTestProcessTextFile.test_process_text_file_5": "fail",
+    "SplitSentenceTestSplitSentences.test_split_sentences_1": "fail",
+    "SplitSentenceTestSplitSentences.test_split_sentences_2": "pass",
+    "SplitSentenceTestSplitSentences.test_split_sentences_3": "pass",
+    "SplitSentenceTestSplitSentences.test_split_sentences_4": "fail",
+    "SplitSentenceTestSplitSentences.test_split_sentences_5": "fail"
+  },
+  "error": null,
+  "task_id": "ClassEval_78",
+  "condition": "D",
+  "run": 1
+}

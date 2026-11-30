@@ -1,0 +1,33 @@
+{
+  "task_id": "ClassEval_30",
+  "class_name": "DataStatistics2",
+  "condition": "C",
+  "run": 1,
+  "model": "deepseek-flash",
+  "provider": "openai_compatible",
+  "temperature": 0.8,
+  "started_utc": "2026-11-30T16:40:39.037102+00:00",
+  "calls": [
+    {
+      "step": "input_to_code",
+      "prompt": "Write a complete Python class that meets the specification below.\n\nRules:\n- Use exactly the class name, method names and parameters given in the specification.\n- Put any needed import statements at the top.\n- Implement every method fully. Do not leave placeholders.\n- Do not write tests, example usage or a main block.\n- Answer with one ```python code block and nothing else.\n\nSpecification:\nText description:\nRequirements for the Python class `DataStatistics2`\n\n1. Purpose\nThis is a class for performing data statistics, supporting to get the sum, minimum, maximum, variance, standard deviation, and correlation of a given dataset.\n\n2. Imports the code may use\n- import numpy as np\n\n3. Creating an object\nThe constructor takes these parameters:\n- `data`: list\nInitialize Data List\nWhen an object is created, it sets up these attributes:\n- `data`, starting value: np.array(data)\n\n4. Methods\n\n4.1 Method `get_sum`\nParameters: none\nReturns: float\nBehaviour: Calculate the sum of data\nExamples:\n    >>> ds2 = DataStatistics2([1, 2, 3, 4])\n    >>> ds2.get_sum()\n    10\n\n4.2 Method `get_min`\nParameters: none\nReturns: float\nBehaviour: Calculate the minimum value in the data\nExamples:\n    >>> ds2 = DataStatistics2([1, 2, 3, 4])\n    >>> ds2.get_min()\n    1\n\n4.3 Method `get_max`\nParameters: none\nReturns: float\nBehaviour: Calculate the maximum value in the data\nExamples:\n    >>> ds2 = DataStatistics2([1, 2, 3, 4])\n    >>> ds2.get_max()\n    4\n\n4.4 Method `get_variance`\nParameters: none\nReturns: float\nBehaviour: Calculate variance, accurate to two digits after the Decimal separator\nExamples:\n    >>> ds2 = DataStatistics2([1, 2, 3, 4])\n    >>> ds2.get_variance()\n    1.25\n\n4.5 Method `get_std_deviation`\nParameters: none\nReturns: float\nBehaviour: Calculate standard deviation, accurate to two digits after the Decimal separator\nExamples:\n    >>> ds2 = DataStatistics2([1, 2, 3, 4])\n    >>> ds2.get_std_deviation()\n    1.12\n\n4.6 Method `get_correlation`\nParameters: none\nReturns: float\nBehaviour: Calculate correlation\nExamples:\n    >>> ds2 = DataStatistics2([1, 2, 3, 4])\n    >>> ds2.get_correlation()\n    1.0\n\nUML class model (PlantUML):\n@startuml\nclass DataStatistics2 {\n  + data = np.array(data)\n  --\n  + <<create>> DataStatistics2(data)\n  + get_sum()\n  + get_min()\n  + get_max()\n  + get_variance()\n  + get_std_deviation()\n  + get_correlation()\n}\nnote top of DataStatistics2\n  Purpose: This is a class for performing data statistics, supporting to get the sum, minimum, maximum, variance, standard deviation, and correlation of a given dataset.\n  Imports: import numpy as np\n  Constructor: Initialize Data List\n  constructor data: list\nend note\nnote right of DataStatistics2::get_sum\n  returns: float\n  behaviour: Calculate the sum of data\n  examples:\n    >>> ds2 = DataStatistics2([1, 2, 3, 4])\n    >>> ds2.get_sum()\n    10\nend note\nnote right of DataStatistics2::get_min\n  returns: float\n  behaviour: Calculate the minimum value in the data\n  examples:\n    >>> ds2 = DataStatistics2([1, 2, 3, 4])\n    >>> ds2.get_min()\n    1\nend note\nnote right of DataStatistics2::get_max\n  returns: float\n  behaviour: Calculate the maximum value in the data\n  examples:\n    >>> ds2 = DataStatistics2([1, 2, 3, 4])\n    >>> ds2.get_max()\n    4\nend note\nnote right of DataStatistics2::get_variance\n  returns: float\n  behaviour: Calculate variance, accurate to two digits after the Decimal separator\n  examples:\n    >>> ds2 = DataStatistics2([1, 2, 3, 4])\n    >>> ds2.get_variance()\n    1.25\nend note\nnote right of DataStatistics2::get_std_deviation\n  returns: float\n  behaviour: Calculate standard deviation, accurate to two digits after the Decimal separator\n  examples:\n    >>> ds2 = DataStatistics2([1, 2, 3, 4])\n    >>> ds2.get_std_deviation()\n    1.12\nend note\nnote right of DataStatistics2::get_correlation\n  returns: float\n  behaviour: Calculate correlation\n  examples:\n    >>> ds2 = DataStatistics2([1, 2, 3, 4])\n    >>> ds2.get_correlation()\n    1.0\nend note\n@enduml\n\n",
+      "text": "```python\nimport numpy as np\n\n\nclass DataStatistics2:\n    def __init__(self, data):\n        self.data = np.array(data)\n\n    def get_sum(self):\n        return float(np.sum(self.data))\n\n    def get_min(self):\n        return float(np.min(self.data))\n\n    def get_max(self):\n        return float(np.max(self.data))\n\n    def get_variance(self):\n        return round(float(np.var(self.data)), 2)\n\n    def get_std_deviation(self):\n        return round(float(np.std(self.data)), 2)\n\n    def get_correlation(self):\n        return float(np.corrcoef(self.data, self.data)[0, 1])\n```",
+      "usage": {
+        "prompt_tokens": 1116,
+        "completion_tokens": 140,
+        "total_tokens": 1256,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1116
+      },
+      "model_reported": "deepseek-flash",
+      "latency_s": 1.26
+    }
+  ],
+  "code": "import numpy as np\n\n\nclass DataStatistics2:\n    def __init__(self, data):\n        self.data = np.array(data)\n\n    def get_sum(self):\n        return float(np.sum(self.data))\n\n    def get_min(self):\n        return float(np.min(self.data))\n\n    def get_max(self):\n        return float(np.max(self.data))\n\n    def get_variance(self):\n        return round(float(np.var(self.data)), 2)\n\n    def get_std_deviation(self):\n        return round(float(np.std(self.data)), 2)\n\n    def get_correlation(self):\n        return float(np.corrcoef(self.data, self.data)[0, 1])",
+  "generated_model": null,
+  "error": null,
+  "finished_utc": "2026-11-30T16:40:40.293687+00:00"
+}

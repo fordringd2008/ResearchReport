@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "tests": {
+    "FitnessTrackerTestCaculateCalorieIntake.test_calculate_calorie_intake": "pass",
+    "FitnessTrackerTestCaculateCalorieIntake.test_calculate_calorie_intake_2": "pass",
+    "FitnessTrackerTestCaculateCalorieIntake.test_calculate_calorie_intake_3": "pass",
+    "FitnessTrackerTestCaculateCalorieIntake.test_calculate_calorie_intake_4": "pass",
+    "FitnessTrackerTestCaculateCalorieIntake.test_calculate_calorie_intake_5": "pass",
+    "FitnessTrackerTestConditionJudge.test_condition_judge": "pass",
+    "FitnessTrackerTestConditionJudge.test_condition_judge_2": "pass",
+    "FitnessTrackerTestConditionJudge.test_condition_judge_3": "pass",
+    "FitnessTrackerTestConditionJudge.test_condition_judge_4": "pass",
+    "FitnessTrackerTestConditionJudge.test_condition_judge_5": "pass",
+    "FitnessTrackerTestGetBMI.test_get_BMI": "pass",
+    "FitnessTrackerTestGetBMI.test_get_BMI_2": "pass",
+    "FitnessTrackerTestGetBMI.test_get_BMI_3": "pass",
+    "FitnessTrackerTestGetBMI.test_get_BMI_4": "pass",
+    "FitnessTrackerTestGetBMI.test_get_BMI_5": "pass",
+    "FitnessTrackerTestMain.test_main": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_40",
+  "condition": "A",
+  "run": 3
+}

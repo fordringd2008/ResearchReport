@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "tests": {
+    "DataStatisticsTest.test_datastatistics": "pass",
+    "DataStatisticsTestMean.test_mean_1": "pass",
+    "DataStatisticsTestMean.test_mean_2": "pass",
+    "DataStatisticsTestMean.test_mean_3": "pass",
+    "DataStatisticsTestMean.test_mean_4": "pass",
+    "DataStatisticsTestMean.test_mean_5": "pass",
+    "DataStatisticsTestMedian.test_median_1": "pass",
+    "DataStatisticsTestMedian.test_median_2": "pass",
+    "DataStatisticsTestMedian.test_median_3": "pass",
+    "DataStatisticsTestMedian.test_median_4": "pass",
+    "DataStatisticsTestMedian.test_median_5": "pass",
+    "DataStatisticsTestMode.test_mode_1": "pass",
+    "DataStatisticsTestMode.test_mode_2": "pass",
+    "DataStatisticsTestMode.test_mode_3": "pass",
+    "DataStatisticsTestMode.test_mode_4": "pass",
+    "DataStatisticsTestMode.test_mode_5": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_29",
+  "condition": "D",
+  "run": 2
+}

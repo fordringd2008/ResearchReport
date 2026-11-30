@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "tests": {
+    "AccessGatewayFilterTest.test_AccessGatewayFilter": "pass",
+    "AccessGatewayFilterTestFilter.test_filter_1": "pass",
+    "AccessGatewayFilterTestFilter.test_filter_2": "pass",
+    "AccessGatewayFilterTestFilter.test_filter_3": "pass",
+    "AccessGatewayFilterTestFilter.test_filter_4": "pass",
+    "AccessGatewayFilterTestFilter.test_filter_5": "pass",
+    "AccessGatewayFilterTestFilter.test_filter_6": "pass",
+    "AccessGatewayFilterTestFilter.test_filter_7": "fail",
+    "AccessGatewayFilterTestFilter.test_filter_8": "fail",
+    "AccessGatewayFilterTestGetJwtUser.test_get_jwt_user_1": "pass",
+    "AccessGatewayFilterTestGetJwtUser.test_get_jwt_user_2": "pass",
+    "AccessGatewayFilterTestGetJwtUser.test_get_jwt_user_3": "pass",
+    "AccessGatewayFilterTestGetJwtUser.test_get_jwt_user_4": "pass",
+    "AccessGatewayFilterTestGetJwtUser.test_get_jwt_user_5": "pass",
+    "AccessGatewayFilterTestIsStartWith.test_is_start_with_1": "pass",
+    "AccessGatewayFilterTestIsStartWith.test_is_start_with_2": "pass",
+    "AccessGatewayFilterTestIsStartWith.test_is_start_with_3": "pass",
+    "AccessGatewayFilterTestIsStartWith.test_is_start_with_4": "pass",
+    "AccessGatewayFilterTestIsStartWith.test_is_start_with_5": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_0",
+  "condition": "A",
+  "run": 2
+}

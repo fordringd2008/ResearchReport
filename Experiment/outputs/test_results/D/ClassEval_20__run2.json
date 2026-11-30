@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "tests": {
+    "ChatTestAddUser.test_add_user": "pass",
+    "ChatTestAddUser.test_add_user_2": "pass",
+    "ChatTestAddUser.test_add_user_3": "pass",
+    "ChatTestAddUser.test_add_user_4": "pass",
+    "ChatTestAddUser.test_add_user_5": "pass",
+    "ChatTestGetMessages.test_get_messages": "pass",
+    "ChatTestGetMessages.test_get_messages_2": "pass",
+    "ChatTestGetMessages.test_get_messages_3": "pass",
+    "ChatTestGetMessages.test_get_messages_4": "pass",
+    "ChatTestGetMessages.test_get_messages_5": "pass",
+    "ChatTestMain.test_main": "pass",
+    "ChatTestMain.test_main_2": "pass",
+    "ChatTestRemoveUser.test_remove_user": "pass",
+    "ChatTestRemoveUser.test_remove_user_2": "pass",
+    "ChatTestRemoveUser.test_remove_user_3": "pass",
+    "ChatTestRemoveUser.test_remove_user_4": "pass",
+    "ChatTestRemoveUser.test_remove_user_5": "pass",
+    "ChatTestSendMessage.test_send_message": "pass",
+    "ChatTestSendMessage.test_send_message_2": "pass",
+    "ChatTestSendMessage.test_send_message_3": "pass",
+    "ChatTestSendMessage.test_send_message_4": "pass",
+    "ChatTestSendMessage.test_send_message_5": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_20",
+  "condition": "D",
+  "run": 2
+}

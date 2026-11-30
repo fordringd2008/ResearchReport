@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "tests": {
+    "MovieBookingSystemTestAddMovie.test_add_movie_1": "pass",
+    "MovieBookingSystemTestAddMovie.test_add_movie_2": "pass",
+    "MovieBookingSystemTestAddMovie.test_add_movie_3": "pass",
+    "MovieBookingSystemTestAddMovie.test_add_movie_4": "pass",
+    "MovieBookingSystemTestAddMovie.test_add_movie_5": "pass",
+    "MovieBookingSystemTestAvailableMovies.test_available_movies_1": "pass",
+    "MovieBookingSystemTestAvailableMovies.test_available_movies_2": "pass",
+    "MovieBookingSystemTestAvailableMovies.test_available_movies_3": "pass",
+    "MovieBookingSystemTestAvailableMovies.test_available_movies_4": "pass",
+    "MovieBookingSystemTestAvailableMovies.test_available_movies_5": "pass",
+    "MovieBookingSystemTestBookTicket.test_book_ticket_1": "pass",
+    "MovieBookingSystemTestBookTicket.test_book_ticket_2": "pass",
+    "MovieBookingSystemTestBookTicket.test_book_ticket_3": "pass",
+    "MovieBookingSystemTestBookTicket.test_book_ticket_4": "pass",
+    "MovieBookingSystemTestBookTicket.test_book_ticket_5": "pass",
+    "MovieBookingSystemTestMain.test_main": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_59",
+  "condition": "A",
+  "run": 3
+}

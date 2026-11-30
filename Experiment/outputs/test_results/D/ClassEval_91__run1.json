@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "tests": {
+    "UrlPathTest.test_urlpath": "pass",
+    "UrlPathTestAdd.test_add_1": "pass",
+    "UrlPathTestAdd.test_add_2": "pass",
+    "UrlPathTestAdd.test_add_3": "pass",
+    "UrlPathTestAdd.test_add_4": "pass",
+    "UrlPathTestAdd.test_add_5": "pass",
+    "UrlPathTestFixPath.test_fix_path_1": "pass",
+    "UrlPathTestFixPath.test_fix_path_2": "pass",
+    "UrlPathTestFixPath.test_fix_path_3": "pass",
+    "UrlPathTestFixPath.test_fix_path_4": "pass",
+    "UrlPathTestFixPath.test_fix_path_5": "pass",
+    "UrlPathTestFixPath.test_fix_path_6": "pass",
+    "UrlPathTestParse.test_parse_1": "pass",
+    "UrlPathTestParse.test_parse_2": "pass",
+    "UrlPathTestParse.test_parse_3": "pass",
+    "UrlPathTestParse.test_parse_4": "pass",
+    "UrlPathTestParse.test_parse_5": "pass",
+    "UrlPathTestParse.test_parse_6": "pass",
+    "UrlPathTestParse.test_parse_7": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_91",
+  "condition": "D",
+  "run": 1
+}

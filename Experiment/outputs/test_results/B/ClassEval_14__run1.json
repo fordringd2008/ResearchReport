@@ -1,0 +1,16 @@
+{
+  "status": "ok",
+  "tests": {
+    "BookManagementDBTestAddBook.test_add_book": "pass",
+    "BookManagementDBTestBorrowBook.test_borrow_book": "pass",
+    "BookManagementDBTestCreateTable.test_create_table_1": "pass",
+    "BookManagementDBTestCreateTable.test_create_table_2": "pass",
+    "BookManagementDBTestRemoveBook.test_remove_book": "pass",
+    "BookManagementDBTestReturnBook.test_return_book": "pass",
+    "BookManagementDBTestSearchBooks.test_search_books": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_14",
+  "condition": "B",
+  "run": 1
+}

@@ -1,0 +1,20 @@
+{
+  "status": "ok",
+  "tests": {
+    "ManacherTestMain.test_main": "fail",
+    "ManacherTestPalindromicLength.test_palindromic_length": "pass",
+    "ManacherTestPalindromicLength.test_palindromic_length_2": "pass",
+    "ManacherTestPalindromicLength.test_palindromic_length_3": "pass",
+    "ManacherTestPalindromicLength.test_palindromic_length_4": "pass",
+    "ManacherTestPalindromicLength.test_palindromic_length_5": "pass",
+    "ManacherTestPalindromicString.test_palindromic_string": "fail",
+    "ManacherTestPalindromicString.test_palindromic_string_2": "fail",
+    "ManacherTestPalindromicString.test_palindromic_string_3": "fail",
+    "ManacherTestPalindromicString.test_palindromic_string_4": "fail",
+    "ManacherTestPalindromicString.test_palindromic_string_5": "fail"
+  },
+  "error": null,
+  "task_id": "ClassEval_55",
+  "condition": "B",
+  "run": 2
+}

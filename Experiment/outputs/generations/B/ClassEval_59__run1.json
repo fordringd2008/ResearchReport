@@ -1,0 +1,37 @@
+{
+  "task_id": "ClassEval_59",
+  "class_name": "MovieBookingSystem",
+  "condition": "B",
+  "run": 1,
+  "model": "deepseek-flash",
+  "provider": "openai_compatible",
+  "temperature": 0.8,
+  "started_utc": "2026-11-30T16:42:19.727871+00:00",
+  "calls": [
+    {
+      "step": "input_to_code",
+      "prompt": "Write a complete Python class that meets the specification below.\n\nRules:\n- Use exactly the class name, method names and parameters given in the specification.\n- Put any needed import statements at the top.\n- Implement every method fully. Do not leave placeholders.\n- Do not write tests, example usage or a main block.\n- Answer with one ```python code block and nothing else.\n\nSpecification:\n@startuml\nclass MovieBookingSystem {\n  + movies = []\n  --\n  + <<create>> MovieBookingSystem()\n  + add_movie(name, price, start_time, end_time, n)\n  + book_ticket(name, seats_to_book)\n  + available_movies(start_time, end_time)\n}\nnote top of MovieBookingSystem\n  Purpose: this is a class as movie booking system, which allows to add movies, book tickets and check the available movies within a given time range.\n  Imports: from datetime import datetime; import numpy as np\n  Constructor: Initialize movies contains the information about movies\nend note\nnote right of MovieBookingSystem::add_movie\n  name: str, movie name\n  price: float, price for one ticket\n  start_time: str\n  end_time: str\n  n: int, the size of seats(n*n)\n  returns: nothing stated\n  behaviour: Add a new movie into self.movies\n  examples:\n    >>> system.add_movie('Batman', 49.9, '17:05', '19:25', 3)\n    >>> system.movies\n    [{'name': 'Batman', 'price': 49.9, 'start_time': datetime.datetime(1900, 1, 1, 17, 5), 'end_time': datetime.datetime(1900, 1, 1, 19, 25),\n    'seats': array([[0., 0., 0.],\n    [0., 0., 0.],\n    [0., 0., 0.]])}]\nend note\nnote right of MovieBookingSystem::book_ticket\n  name: str, movie name\n  seats_to_book: list of tuples, representing seats to book [(row1, col1), (row2, col2), ...]\n  returns: str, booking status message. \"Movie not found.\" for no such movie.\n  behaviour: Book tickets for a movie. Change the seats value in self.movies if book successfully. \"Booking success.\" for successfully booking, or \"Booking failed.\" otherwise\n  examples:\n    >>> system.add_movie('Batman', 49.9, '17:05', '19:25', 3)\n    >>> system.book_ticket('Batman', [(0, 0), (0, 1)])\n    'Booking success.'\n    >>> system.book_ticket('Batman', [(0, 0)])\n    'Booking failed.'\n    >>> system.book_ticket('batman', [(0, 0)])\n    'Movie not found.'\nend note\nnote right of MovieBookingSystem::available_movies\n  start_time: str, start time in HH:MM format\n  end_time: str, end time in HH:MM format\n  returns: list of str, names of available movies\n  behaviour: Get a list of available movies within the specified time range\n  examples:\n    >>> system.add_movie('Batman', 49.9, '17:05', '19:25', 3)\n    >>> system.available_movies('12:00', '22:00')\n    ['Batman']\nend note\n@enduml\n\n",
+      "text": "```python\nfrom datetime import datetime\nimport numpy as np\n\n\nclass MovieBookingSystem:\n    def __init__(self):\n        self.movies = []\n\n    def add_movie(self, name, price, start_time, end_time, n):\n        start = datetime.strptime(start_time, \"%H:%M\").replace(year=1900, month=1, day=1)\n        end = datetime.strptime(end_time, \"%H:%M\").replace(year=1900, month=1, day=1)\n        seats = np.zeros((n, n), dtype=float)\n        self.movies.append({\n            'name': name,\n            'price': price,\n            'start_time': start,\n            'end_time': end,\n            'seats': seats\n        })\n\n    def book_ticket(self, name, seats_to_book):\n        movie = None\n        for m in self.movies:\n            if m['name'] == name:\n                movie = m\n                break\n        if movie is None:\n            return \"Movie not found.\"\n\n        seats = movie['seats']\n        rows, cols = seats.shape\n        for seat in seats_to_book:\n            r, c = seat\n            if r < 0 or r >= rows or c < 0 or c >= cols:\n                return \"Booking failed.\"\n            if seats[r, c] != 0:\n                return \"Booking failed.\"\n\n        for seat in seats_to_book:\n            r, c = seat\n            seats[r, c] = 1\n        return \"Booking success.\"\n\n    def available_movies(self, start_time, end_time):\n        start = datetime.strptime(start_time, \"%H:%M\").replace(year=1900, month=1, day=1)\n        end = datetime.strptime(end_time, \"%H:%M\").replace(year=1900, month=1, day=1)\n        result = []\n        for m in self.movies:\n            if m['start_time'] >= start and m['end_time'] <= end:\n                result.append(m['name'])\n        return result\n```",
+      "usage": {
+        "prompt_tokens": 780,
+        "completion_tokens": 437,
+        "total_tokens": 1217,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 780
+      },
+      "model_reported": "deepseek-flash",
+      "latency_s": 1.83
+    }
+  ],
+  "code": "from datetime import datetime\nimport numpy as np\n\n\nclass MovieBookingSystem:\n    def __init__(self):\n        self.movies = []\n\n    def add_movie(self, name, price, start_time, end_time, n):\n        start = datetime.strptime(start_time, \"%H:%M\").replace(year=1900, month=1, day=1)\n        end = datetime.strptime(end_time, \"%H:%M\").replace(year=1900, month=1, day=1)\n        seats = np.zeros((n, n), dtype=float)\n        self.movies.append({\n            'name': name,\n            'price': price,\n            'start_time': start,\n            'end_time': end,\n            'seats': seats\n        })\n\n    def book_ticket(self, name, seats_to_book):\n        movie = None\n        for m in self.movies:\n            if m['name'] == name:\n                movie = m\n                break\n        if movie is None:\n            return \"Movie not found.\"\n\n        seats = movie['seats']\n        rows, cols = seats.shape\n        for seat in seats_to_book:\n            r, c = seat\n            if r < 0 or r >= rows or c < 0 or c >= cols:\n                return \"Booking failed.\"\n            if seats[r, c] != 0:\n                return \"Booking failed.\"\n\n        for seat in seats_to_book:\n            r, c = seat\n            seats[r, c] = 1\n        return \"Booking success.\"\n\n    def available_movies(self, start_time, end_time):\n        start = datetime.strptime(start_time, \"%H:%M\").replace(year=1900, month=1, day=1)\n        end = datetime.strptime(end_time, \"%H:%M\").replace(year=1900, month=1, day=1)\n        result = []\n        for m in self.movies:\n            if m['start_time'] >= start and m['end_time'] <= end:\n                result.append(m['name'])\n        return result",
+  "generated_model": null,
+  "error": null,
+  "finished_utc": "2026-11-30T16:42:21.564869+00:00"
+}

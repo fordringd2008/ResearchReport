@@ -1,0 +1,33 @@
+{
+  "task_id": "ClassEval_40",
+  "class_name": "FitnessTracker",
+  "condition": "B",
+  "run": 1,
+  "model": "deepseek-flash",
+  "provider": "openai_compatible",
+  "temperature": 0.8,
+  "started_utc": "2026-11-30T16:41:29.784132+00:00",
+  "calls": [
+    {
+      "step": "input_to_code",
+      "prompt": "Write a complete Python class that meets the specification below.\n\nRules:\n- Use exactly the class name, method names and parameters given in the specification.\n- Put any needed import statements at the top.\n- Implement every method fully. Do not leave placeholders.\n- Do not write tests, example usage or a main block.\n- Answer with one ```python code block and nothing else.\n\nSpecification:\n@startuml\nclass FitnessTracker {\n  + height = height\n  + weight = weight\n  + age = age\n  + sex = sex\n  + BMI_std = [{'male': [20, 25]}, {'female': [19, 24]}]\n  --\n  + <<create>> FitnessTracker(height, weight, age, sex)\n  + get_BMI()\n  + condition_judge()\n  + calculate_calorie_intake()\n}\nnote top of FitnessTracker\n  Purpose: This is a class as fitness tracker that implements to calculate BMI (Body Mass Index) and calorie intake based on the user's height, weight, age, and sex.\n  Imports: none\n  Constructor: Initialize the class with height, weight, age, and sex, and calculate the BMI standard based on sex, and male is 20-25, female is 19-24.\nend note\nnote right of FitnessTracker::get_BMI\n  returns: BMI,which is the weight divide by the square of height, float.\n  behaviour: Calculate the BMI based on the height and weight.\n  examples:\n    >>> fitnessTracker = FitnessTracker(1.8, 70, 20, \"male\")\n    >>> fitnessTracker.get_BMI()\n    21.604938271604937\nend note\nnote right of FitnessTracker::condition_judge\n  returns: 1 if the user is too fat, -1 if the user is too thin, 0 if the user is normal, int.\n  behaviour: Judge the condition of the user based on the BMI standard.\n  examples:\n    >>> fitnessTracker = FitnessTracker(1.8, 70, 20, \"male\")\n    >>> fitnessTracker.condition_judge()\n    -1\nend note\nnote right of FitnessTracker::calculate_calorie_intake\n  returns: calorie intake, float.\n  behaviour: Calculate the calorie intake based on the user's condition and BMR (Basal Metabolic Rate),BMR is calculated based on the user's height, weight, age, and sex,male is10 * self.weight + 6.25 * self.height - 5 * self.age + 5,female is 10 * self.weight + 6.25 * self.height - 5 * self.age - 161, and the calorie intake is calculated based on the BMR and the user's condition,if the user is too fat, the calorie intake is BMR * 1.2, if the user is too thin, the calorie intake is BMR * 1.6, if the user is normal, the calorie intake is BMR * 1.4.\n  examples:\n    >>> fitnessTracker = FitnessTracker(1.8, 70, 20, \"male\")\n    >>> fitnessTracker.calculate_calorie_intake()\n    986.0\nend note\n@enduml\n\n",
+      "text": "```python\nclass FitnessTracker:\n    def __init__(self, height, weight, age, sex):\n        self.height = height\n        self.weight = weight\n        self.age = age\n        self.sex = sex\n        self.BMI_std = [{'male': [20, 25]}, {'female': [19, 24]}]\n\n    def get_BMI(self):\n        return self.weight / (self.height ** 2)\n\n    def condition_judge(self):\n        bmi = self.get_BMI()\n        standard = None\n        for entry in self.BMI_std:\n            if self.sex in entry:\n                standard = entry[self.sex]\n                break\n        lower, upper = standard\n        if bmi < lower:\n            return -1\n        elif bmi > upper:\n            return 1\n        else:\n            return 0\n\n    def calculate_calorie_intake(self):\n        if self.sex == 'male':\n            bmr = 10 * self.weight + 6.25 * self.height - 5 * self.age + 5\n        else:\n            bmr = 10 * self.weight + 6.25 * self.height - 5 * self.age - 161\n        condition = self.condition_judge()\n        if condition == 1:\n            return bmr * 1.2\n        elif condition == -1:\n            return bmr * 1.6\n        else:\n            return bmr * 1.4\n```",
+      "usage": {
+        "prompt_tokens": 709,
+        "completion_tokens": 318,
+        "total_tokens": 1027,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 709
+      },
+      "model_reported": "deepseek-flash",
+      "latency_s": 1.48
+    }
+  ],
+  "code": "class FitnessTracker:\n    def __init__(self, height, weight, age, sex):\n        self.height = height\n        self.weight = weight\n        self.age = age\n        self.sex = sex\n        self.BMI_std = [{'male': [20, 25]}, {'female': [19, 24]}]\n\n    def get_BMI(self):\n        return self.weight / (self.height ** 2)\n\n    def condition_judge(self):\n        bmi = self.get_BMI()\n        standard = None\n        for entry in self.BMI_std:\n            if self.sex in entry:\n                standard = entry[self.sex]\n                break\n        lower, upper = standard\n        if bmi < lower:\n            return -1\n        elif bmi > upper:\n            return 1\n        else:\n            return 0\n\n    def calculate_calorie_intake(self):\n        if self.sex == 'male':\n            bmr = 10 * self.weight + 6.25 * self.height - 5 * self.age + 5\n        else:\n            bmr = 10 * self.weight + 6.25 * self.height - 5 * self.age - 161\n        condition = self.condition_judge()\n        if condition == 1:\n            return bmr * 1.2\n        elif condition == -1:\n            return bmr * 1.6\n        else:\n            return bmr * 1.4",
+  "generated_model": null,
+  "error": null,
+  "finished_utc": "2026-11-30T16:41:31.269466+00:00"
+}

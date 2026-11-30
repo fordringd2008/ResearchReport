@@ -1,0 +1,24 @@
+{
+  "status": "ok",
+  "tests": {
+    "AutomaticGuitarSimulatorTest.test_AutomaticGuitarSimulator": "pass",
+    "AutomaticGuitarSimulatorTestDisplay.test_display_1": "pass",
+    "AutomaticGuitarSimulatorTestDisplay.test_display_2": "pass",
+    "AutomaticGuitarSimulatorTestDisplay.test_display_3": "pass",
+    "AutomaticGuitarSimulatorTestDisplay.test_display_4": "pass",
+    "AutomaticGuitarSimulatorTestDisplay.test_display_5": "pass",
+    "AutomaticGuitarSimulatorTestInterpret.test_interpret_1": "pass",
+    "AutomaticGuitarSimulatorTestInterpret.test_interpret_2": "pass",
+    "AutomaticGuitarSimulatorTestInterpret.test_interpret_3": "pass",
+    "AutomaticGuitarSimulatorTestInterpret.test_interpret_4": "pass",
+    "AutomaticGuitarSimulatorTestInterpret.test_interpret_5": "pass",
+    "AutomaticGuitarSimulatorTestInterpret.test_interpret_6": "pass",
+    "AutomaticGuitarSimulatorTestInterpret.test_interpret_7": "pass",
+    "AutomaticGuitarSimulatorTestInterpret.test_interpret_8": "pass",
+    "AutomaticGuitarSimulatorTestInterpret.test_interpret_9": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_5",
+  "condition": "C",
+  "run": 1
+}

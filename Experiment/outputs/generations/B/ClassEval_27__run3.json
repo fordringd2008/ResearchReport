@@ -1,0 +1,33 @@
+{
+  "task_id": "ClassEval_27",
+  "class_name": "CurrencyConverter",
+  "condition": "B",
+  "run": 3,
+  "model": "deepseek-flash",
+  "provider": "openai_compatible",
+  "temperature": 0.8,
+  "started_utc": "2026-11-30T16:40:27.196272+00:00",
+  "calls": [
+    {
+      "step": "input_to_code",
+      "prompt": "Write a complete Python class that meets the specification below.\n\nRules:\n- Use exactly the class name, method names and parameters given in the specification.\n- Put any needed import statements at the top.\n- Implement every method fully. Do not leave placeholders.\n- Do not write tests, example usage or a main block.\n- Answer with one ```python code block and nothing else.\n\nSpecification:\n@startuml\nclass CurrencyConverter {\n  + rates = {'USD': 1.0, 'EUR': 0.85, 'GBP': 0.72, 'JPY': 110.15, 'CAD': 1.23, 'AUD': 1.34, 'CNY': 6.4}\n  --\n  + <<create>> CurrencyConverter()\n  + convert(amount, from_currency, to_currency)\n  + get_supported_currencies()\n  + add_currency_rate(currency, rate)\n  + update_currency_rate(currency, new_rate)\n}\nnote top of CurrencyConverter\n  Purpose: This is a class for currency conversion, which supports to convert amounts between different currencies, retrieve supported currencies, add new currency rates, and update existing currency rates.\n  Imports: none\n  Constructor: Initialize the exchange rate of the US dollar against various currencies\nend note\nnote right of CurrencyConverter::convert\n  amount: float, The value of a given currency\n  from_currency: string, source currency type\n  to_currency: string, target currency type\n  returns: float, value converted to another currency type\n  behaviour: Convert the value of a given currency to another currency type\n  examples:\n    >>> cc = CurrencyConverter()\n    >>> cc.convert(64, 'CNY','USD')\n    10.0\nend note\nnote right of CurrencyConverter::get_supported_currencies\n  returns: list, All supported currency types\n  behaviour: Returns a list of supported currency types\n  examples:\n    >>> cc = CurrencyConverter()\n    >>> cc.get_supported_currencies()\n    ['USD','EUR','GBP','JPY','CAD','AUD','CNY']\nend note\nnote right of CurrencyConverter::add_currency_rate\n  currency: string, currency type to be added\n  rate: float, exchange rate for this type of currency\n  returns: If successful, returns None; if unsuccessful, returns False\n  behaviour: Add a new supported currency type, return False if the currency type is already in the support list\n  examples:\n    >>> cc = CurrencyConverter()\n    >>> cc.add_currency_rate('KRW', 1308.84)\n    self.rates['KRW'] = 1308.84\nend note\nnote right of CurrencyConverter::update_currency_rate\n  currency: string\n  new_rate: float\n  returns: If successful, returns None; if unsuccessful, returns False\n  behaviour: Update the exchange rate for a certain currency\n  examples:\n    >>> cc = CurrencyConverter()\n    >>> cc.update_currency_rate('CNY', 7.18)\n    self.rates['CNY'] = 7.18\nend note\n@enduml\n\n",
+      "text": "```python\nclass CurrencyConverter:\n    rates = {\n        'USD': 1.0,\n        'EUR': 0.85,\n        'GBP': 0.72,\n        'JPY': 110.15,\n        'CAD': 1.23,\n        'AUD': 1.34,\n        'CNY': 6.4\n    }\n\n    def __init__(self):\n        self.rates = dict(CurrencyConverter.rates)\n\n    def convert(self, amount, from_currency, to_currency):\n        if from_currency not in self.rates or to_currency not in self.rates:\n            return None\n        if amount is None:\n            return None\n        return amount / self.rates[from_currency] * self.rates[to_currency]\n\n    def get_supported_currencies(self):\n        return list(self.rates.keys())\n\n    def add_currency_rate(self, currency, rate):\n        if currency in self.rates:\n            return False\n        self.rates[currency] = rate\n        return None\n\n    def update_currency_rate(self, currency, new_rate):\n        if currency not in self.rates:\n            return False\n        self.rates[currency] = new_rate\n        return None\n```",
+      "usage": {
+        "prompt_tokens": 690,
+        "completion_tokens": 267,
+        "total_tokens": 957,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 178
+      },
+      "model_reported": "deepseek-flash",
+      "latency_s": 1.53
+    }
+  ],
+  "code": "class CurrencyConverter:\n    rates = {\n        'USD': 1.0,\n        'EUR': 0.85,\n        'GBP': 0.72,\n        'JPY': 110.15,\n        'CAD': 1.23,\n        'AUD': 1.34,\n        'CNY': 6.4\n    }\n\n    def __init__(self):\n        self.rates = dict(CurrencyConverter.rates)\n\n    def convert(self, amount, from_currency, to_currency):\n        if from_currency not in self.rates or to_currency not in self.rates:\n            return None\n        if amount is None:\n            return None\n        return amount / self.rates[from_currency] * self.rates[to_currency]\n\n    def get_supported_currencies(self):\n        return list(self.rates.keys())\n\n    def add_currency_rate(self, currency, rate):\n        if currency in self.rates:\n            return False\n        self.rates[currency] = rate\n        return None\n\n    def update_currency_rate(self, currency, new_rate):\n        if currency not in self.rates:\n            return False\n        self.rates[currency] = new_rate\n        return None",
+  "generated_model": null,
+  "error": null,
+  "finished_utc": "2026-11-30T16:40:28.729665+00:00"
+}

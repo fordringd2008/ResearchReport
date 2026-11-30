@@ -1,0 +1,33 @@
+{
+  "task_id": "ClassEval_91",
+  "class_name": "UrlPath",
+  "condition": "C",
+  "run": 3,
+  "model": "deepseek-flash",
+  "provider": "openai_compatible",
+  "temperature": 0.8,
+  "started_utc": "2026-11-30T16:44:49.021475+00:00",
+  "calls": [
+    {
+      "step": "input_to_code",
+      "prompt": "Write a complete Python class that meets the specification below.\n\nRules:\n- Use exactly the class name, method names and parameters given in the specification.\n- Put any needed import statements at the top.\n- Implement every method fully. Do not leave placeholders.\n- Do not write tests, example usage or a main block.\n- Answer with one ```python code block and nothing else.\n\nSpecification:\nText description:\nRequirements for the Python class `UrlPath`\n\n1. Purpose\nThe class is a utility for encapsulating and manipulating the path component of a URL, including adding nodes, parsing path strings, and building path strings with optional encoding.\n\n2. Imports the code may use\n- import urllib.parse\n\n3. Creating an object\nThe constructor takes no parameters.\nInitializes the UrlPath object with an empty list of segments and a flag indicating the presence of an end tag.\nWhen an object is created, it sets up these attributes:\n- `segments`, starting value: []\n- `with_end_tag`, starting value: False\n\n4. Methods\n\n4.1 Method `add`\nParameters:\n- `segment`: str, the segment to add.\nReturns: nothing stated\nBehaviour: Adds a segment to the list of segments in the UrlPath. url_path.segments = ['foo', 'bar']\nExamples:\n    >>> url_path = UrlPath()\n    >>> url_path.add('foo')\n    >>> url_path.add('bar')\n\n4.2 Method `parse`\nParameters:\n- `path`: str, the path string to parse.\n- `charset`: str, the character encoding of the path string.\nReturns: nothing stated\nBehaviour: Parses a given path string and populates the list of segments in the UrlPath. url_path.segments = ['foo', 'bar']\nExamples:\n    >>> url_path = UrlPath()\n    >>> url_path.parse('/foo/bar/', 'utf-8')\n\n4.3 Method `fix_path`\nParameters: none\nReturns: nothing stated\nBehaviour: @staticmethod\n    def fix_path(path):\n        \"\"\"\n        Fixes the given path string by removing leading and trailing slashes.\n        :param path: str, the path string to fix.\n        :return: str, the fixed path string.\n        >>> url_path = UrlPath()\n        >>> url_path.fix_path('/foo/bar/')\n        'foo/bar'\n\nUML class model (PlantUML):\n@startuml\nclass UrlPath {\n  + segments = []\n  + with_end_tag = False\n  --\n  + <<create>> UrlPath()\n  + add(segment)\n  + parse(path, charset)\n  + fix_path()\n}\nnote top of UrlPath\n  Purpose: The class is a utility for encapsulating and manipulating the path component of a URL, including adding nodes, parsing path strings, and building path strings with optional encoding.\n  Imports: import urllib.parse\n  Constructor: Initializes the UrlPath object with an empty list of segments and a flag indicating the presence of an end tag.\nend note\nnote right of UrlPath::add\n  segment: str, the segment to add.\n  returns: nothing stated\n  behaviour: Adds a segment to the list of segments in the UrlPath. url_path.segments = ['foo', 'bar']\n  examples:\n    >>> url_path = UrlPath()\n    >>> url_path.add('foo')\n    >>> url_path.add('bar')\nend note\nnote right of UrlPath::parse\n  path: str, the path string to parse.\n  charset: str, the character encoding of the path string.\n  returns: nothing stated\n  behaviour: Parses a given path string and populates the list of segments in the UrlPath. url_path.segments = ['foo', 'bar']\n  examples:\n    >>> url_path = UrlPath()\n    >>> url_path.parse('/foo/bar/', 'utf-8')\nend note\nnote right of UrlPath::fix_path\n  returns: nothing stated\n  behaviour: @staticmethod\n    def fix_path(path):\n        \"\"\"\n        Fixes the given path string by removing leading and trailing slashes.\n        :param path: str, the path string to fix.\n        :return: str, the fixed path string.\n        >>> url_path = UrlPath()\n        >>> url_path.fix_path('/foo/bar/')\n        'foo/bar'\nend note\n@enduml\n\n",
+      "text": "```python\nimport urllib.parse\n\n\nclass UrlPath:\n    def __init__(self):\n        self.segments = []\n        self.with_end_tag = False\n\n    def add(self, segment):\n        self.segments.append(segment)\n\n    def parse(self, path, charset):\n        fixed_path = self.fix_path(path)\n        if not fixed_path:\n            self.segments = []\n        else:\n            self.segments = [\n                urllib.parse.unquote(segment, encoding=charset)\n                for segment in fixed_path.split('/')\n            ]\n\n    @staticmethod\n    def fix_path(path):\n        if not path:\n            return ''\n        return path.strip('/')\n```",
+      "usage": {
+        "prompt_tokens": 930,
+        "completion_tokens": 138,
+        "total_tokens": 1068,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 162
+      },
+      "model_reported": "deepseek-flash",
+      "latency_s": 1.15
+    }
+  ],
+  "code": "import urllib.parse\n\n\nclass UrlPath:\n    def __init__(self):\n        self.segments = []\n        self.with_end_tag = False\n\n    def add(self, segment):\n        self.segments.append(segment)\n\n    def parse(self, path, charset):\n        fixed_path = self.fix_path(path)\n        if not fixed_path:\n            self.segments = []\n        else:\n            self.segments = [\n                urllib.parse.unquote(segment, encoding=charset)\n                for segment in fixed_path.split('/')\n            ]\n\n    @staticmethod\n    def fix_path(path):\n        if not path:\n            return ''\n        return path.strip('/')",
+  "generated_model": null,
+  "error": null,
+  "finished_utc": "2026-11-30T16:44:50.168465+00:00"
+}

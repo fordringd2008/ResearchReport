@@ -1,0 +1,33 @@
+{
+  "task_id": "ClassEval_29",
+  "class_name": "DataStatistics",
+  "condition": "B",
+  "run": 2,
+  "model": "deepseek-flash",
+  "provider": "openai_compatible",
+  "temperature": 0.8,
+  "started_utc": "2026-11-30T16:40:33.275275+00:00",
+  "calls": [
+    {
+      "step": "input_to_code",
+      "prompt": "Write a complete Python class that meets the specification below.\n\nRules:\n- Use exactly the class name, method names and parameters given in the specification.\n- Put any needed import statements at the top.\n- Implement every method fully. Do not leave placeholders.\n- Do not write tests, example usage or a main block.\n- Answer with one ```python code block and nothing else.\n\nSpecification:\n@startuml\nclass DataStatistics {\n  --\n  + <<create>> DataStatistics()\n  + mean(data)\n  + median(data)\n  + mode(data)\n}\nnote top of DataStatistics\n  Purpose: This is a class for performing data statistics, supporting to calculate the mean, median, and mode of a given data set.\n  Imports: from collections import Counter\nend note\nnote right of DataStatistics::mean\n  data: list, data list\n  returns: float, the mean value\n  behaviour: Calculate the average value of a group of data, accurate to two digits after the Decimal separator\n  examples:\n    >>> ds = DataStatistics()\n    >>> ds.mean([1, 2, 3, 4, 5])\n    3.00\nend note\nnote right of DataStatistics::median\n  data: list, data list\n  returns: float, the median value\n  behaviour: Calculate the median of a group of data, accurate to two digits after the Decimal separator\n  examples:\n    >>> ds = DataStatistics()\n    >>> ds.median([2, 5, 1, 3, 4])\n    3.00\nend note\nnote right of DataStatistics::mode\n  data: list, data list\n  returns: float, the mode\n  behaviour: Calculate the mode of a set of data\n  examples:\n    >>> ds = DataStatistics()\n    >>> ds.mode([2, 2, 3, 3, 4])\n    [2, 3]\nend note\n@enduml\n\n",
+      "text": "```python\nfrom collections import Counter\nfrom decimal import Decimal, ROUND_HALF_UP\n\n\nclass DataStatistics:\n    def __init__(self):\n        pass\n\n    def mean(self, data):\n        if not data:\n            return 0.00\n        total = sum(data)\n        value = Decimal(str(total)) / Decimal(str(len(data)))\n        return float(value.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP))\n\n    def median(self, data):\n        if not data:\n            return 0.00\n        ordered = sorted(data)\n        n = len(ordered)\n        mid = n // 2\n        if n % 2 == 1:\n            value = Decimal(str(ordered[mid]))\n        else:\n            value = (Decimal(str(ordered[mid - 1])) + Decimal(str(ordered[mid]))) / Decimal(\"2\")\n        return float(value.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP))\n\n    def mode(self, data):\n        if not data:\n            return []\n        counter = Counter(data)\n        max_count = max(counter.values())\n        modes = [value for value, count in counter.items() if count == max_count]\n        return sorted(modes)\n```",
+      "usage": {
+        "prompt_tokens": 432,
+        "completion_tokens": 265,
+        "total_tokens": 697,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 432
+      },
+      "model_reported": "deepseek-flash",
+      "latency_s": 2.0
+    }
+  ],
+  "code": "from collections import Counter\nfrom decimal import Decimal, ROUND_HALF_UP\n\n\nclass DataStatistics:\n    def __init__(self):\n        pass\n\n    def mean(self, data):\n        if not data:\n            return 0.00\n        total = sum(data)\n        value = Decimal(str(total)) / Decimal(str(len(data)))\n        return float(value.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP))\n\n    def median(self, data):\n        if not data:\n            return 0.00\n        ordered = sorted(data)\n        n = len(ordered)\n        mid = n // 2\n        if n % 2 == 1:\n            value = Decimal(str(ordered[mid]))\n        else:\n            value = (Decimal(str(ordered[mid - 1])) + Decimal(str(ordered[mid]))) / Decimal(\"2\")\n        return float(value.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP))\n\n    def mode(self, data):\n        if not data:\n            return []\n        counter = Counter(data)\n        max_count = max(counter.values())\n        modes = [value for value, count in counter.items() if count == max_count]\n        return sorted(modes)",
+  "generated_model": null,
+  "error": null,
+  "finished_utc": "2026-11-30T16:40:35.279786+00:00"
+}

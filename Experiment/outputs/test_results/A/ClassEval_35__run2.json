@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "tests": {
+    "EightPuzzleTestFindBlank.test_find_blank_1": "pass",
+    "EightPuzzleTestFindBlank.test_find_blank_2": "pass",
+    "EightPuzzleTestFindBlank.test_find_blank_3": "pass",
+    "EightPuzzleTestFindBlank.test_find_blank_4": "pass",
+    "EightPuzzleTestFindBlank.test_find_blank_5": "pass",
+    "EightPuzzleTestGetPossibleMoves.test_get_possible_moves_1": "pass",
+    "EightPuzzleTestGetPossibleMoves.test_get_possible_moves_2": "pass",
+    "EightPuzzleTestGetPossibleMoves.test_get_possible_moves_3": "pass",
+    "EightPuzzleTestGetPossibleMoves.test_get_possible_moves_4": "pass",
+    "EightPuzzleTestGetPossibleMoves.test_get_possible_moves_5": "pass",
+    "EightPuzzleTestMove.test_move_1": "pass",
+    "EightPuzzleTestMove.test_move_2": "pass",
+    "EightPuzzleTestMove.test_move_3": "pass",
+    "EightPuzzleTestMove.test_move_4": "pass",
+    "EightPuzzleTestMove.test_move_5": "pass",
+    "EightPuzzleTestSolve.test_solve_1": "pass",
+    "EightPuzzleTestSolve.test_solve_2": "pass",
+    "EightPuzzleTestSolve.test_solve_3": "pass",
+    "EightPuzzleTestSolve.test_solve_4": "pass",
+    "EightPuzzleTestSolve.test_solve_5": "pass",
+    "EightPuzzleTestSolve.test_solve_6": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_35",
+  "condition": "A",
+  "run": 2
+}

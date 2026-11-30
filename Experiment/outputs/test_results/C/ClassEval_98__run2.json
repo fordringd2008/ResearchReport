@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "tests": {
+    "XMLProcessorTest.test_XMLProcessor": "pass",
+    "XMLProcessorTestFindElement.test_find_element_1": "pass",
+    "XMLProcessorTestFindElement.test_find_element_2": "pass",
+    "XMLProcessorTestFindElement.test_find_element_3": "pass",
+    "XMLProcessorTestFindElement.test_find_element_4": "pass",
+    "XMLProcessorTestFindElement.test_find_element_5": "pass",
+    "XMLProcessorTestProcessXmlData.test_process_xml_data_1": "pass",
+    "XMLProcessorTestProcessXmlData.test_process_xml_data_2": "pass",
+    "XMLProcessorTestProcessXmlData.test_process_xml_data_3": "pass",
+    "XMLProcessorTestProcessXmlData.test_process_xml_data_4": "pass",
+    "XMLProcessorTestProcessXmlData.test_process_xml_data_5": "pass",
+    "XMLProcessorTestReadXml.test_read_xml_1": "pass",
+    "XMLProcessorTestReadXml.test_read_xml_2": "pass",
+    "XMLProcessorTestReadXml.test_read_xml_3": "pass",
+    "XMLProcessorTestReadXml.test_read_xml_4": "pass",
+    "XMLProcessorTestReadXml.test_read_xml_5": "pass",
+    "XMLProcessorTestReadXml.test_read_xml_6": "pass",
+    "XMLProcessorTestWriteXml.test_write_xml_1": "pass",
+    "XMLProcessorTestWriteXml.test_write_xml_2": "pass",
+    "XMLProcessorTestWriteXml.test_write_xml_3": "pass",
+    "XMLProcessorTestWriteXml.test_write_xml_4": "pass",
+    "XMLProcessorTestWriteXml.test_write_xml_5": "pass",
+    "XMLProcessorTestWriteXml.test_write_xml_6": "pass"
+  },
+  "error": null,
+  "task_id": "ClassEval_98",
+  "condition": "C",
+  "run": 2
+}
