@@ -1,0 +1,198 @@
+[
+  {
+    "type": "class name",
+    "value": "MovieBookingSystem"
+  },
+  {
+    "type": "purpose",
+    "value": "this is a class as movie booking system, which allows to add movies, book tickets and check the available movies within a given time range."
+  },
+  {
+    "type": "import",
+    "value": "from datetime import datetime"
+  },
+  {
+    "type": "import",
+    "value": "import numpy as np"
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize movies contains the information about movies"
+  },
+  {
+    "type": "field",
+    "value": "movies"
+  },
+  {
+    "type": "field start value",
+    "value": "[]"
+  },
+  {
+    "type": "method",
+    "value": "add_movie"
+  },
+  {
+    "type": "add_movie parameter",
+    "value": "name"
+  },
+  {
+    "type": "add_movie parameter doc",
+    "value": "str, movie name"
+  },
+  {
+    "type": "add_movie parameter",
+    "value": "price"
+  },
+  {
+    "type": "add_movie parameter doc",
+    "value": "float, price for one ticket"
+  },
+  {
+    "type": "add_movie parameter",
+    "value": "start_time"
+  },
+  {
+    "type": "add_movie parameter doc",
+    "value": "str"
+  },
+  {
+    "type": "add_movie parameter",
+    "value": "end_time"
+  },
+  {
+    "type": "add_movie parameter doc",
+    "value": "str"
+  },
+  {
+    "type": "add_movie parameter",
+    "value": "n"
+  },
+  {
+    "type": "add_movie parameter doc",
+    "value": "int, the size of seats(n*n)"
+  },
+  {
+    "type": "add_movie behaviour",
+    "value": "Add a new movie into self.movies"
+  },
+  {
+    "type": "add_movie example",
+    "value": ">>> system.add_movie('Batman', 49.9, '17:05', '19:25', 3)"
+  },
+  {
+    "type": "add_movie example",
+    "value": ">>> system.movies"
+  },
+  {
+    "type": "add_movie example",
+    "value": "[{'name': 'Batman', 'price': 49.9, 'start_time': datetime.datetime(1900, 1, 1, 17, 5), 'end_time': datetime.datetime(1900, 1, 1, 19, 25),"
+  },
+  {
+    "type": "add_movie example",
+    "value": "'seats': array([[0., 0., 0.],"
+  },
+  {
+    "type": "add_movie example",
+    "value": "[0., 0., 0.],"
+  },
+  {
+    "type": "add_movie example",
+    "value": "[0., 0., 0.]])}]"
+  },
+  {
+    "type": "method",
+    "value": "book_ticket"
+  },
+  {
+    "type": "book_ticket parameter",
+    "value": "name"
+  },
+  {
+    "type": "book_ticket parameter doc",
+    "value": "str, movie name"
+  },
+  {
+    "type": "book_ticket parameter",
+    "value": "seats_to_book"
+  },
+  {
+    "type": "book_ticket parameter doc",
+    "value": "list of tuples, representing seats to book [(row1, col1), (row2, col2), ...]"
+  },
+  {
+    "type": "book_ticket return",
+    "value": "str, booking status message. \"Movie not found.\" for no such movie."
+  },
+  {
+    "type": "book_ticket behaviour",
+    "value": "Book tickets for a movie. Change the seats value in self.movies if book successfully. \"Booking success.\" for successfully booking, or \"Booking failed.\" otherwise"
+  },
+  {
+    "type": "book_ticket example",
+    "value": ">>> system.add_movie('Batman', 49.9, '17:05', '19:25', 3)"
+  },
+  {
+    "type": "book_ticket example",
+    "value": ">>> system.book_ticket('Batman', [(0, 0), (0, 1)])"
+  },
+  {
+    "type": "book_ticket example",
+    "value": "'Booking success.'"
+  },
+  {
+    "type": "book_ticket example",
+    "value": ">>> system.book_ticket('Batman', [(0, 0)])"
+  },
+  {
+    "type": "book_ticket example",
+    "value": "'Booking failed.'"
+  },
+  {
+    "type": "book_ticket example",
+    "value": ">>> system.book_ticket('batman', [(0, 0)])"
+  },
+  {
+    "type": "book_ticket example",
+    "value": "'Movie not found.'"
+  },
+  {
+    "type": "method",
+    "value": "available_movies"
+  },
+  {
+    "type": "available_movies parameter",
+    "value": "start_time"
+  },
+  {
+    "type": "available_movies parameter doc",
+    "value": "str, start time in HH:MM format"
+  },
+  {
+    "type": "available_movies parameter",
+    "value": "end_time"
+  },
+  {
+    "type": "available_movies parameter doc",
+    "value": "str, end time in HH:MM format"
+  },
+  {
+    "type": "available_movies return",
+    "value": "list of str, names of available movies"
+  },
+  {
+    "type": "available_movies behaviour",
+    "value": "Get a list of available movies within the specified time range"
+  },
+  {
+    "type": "available_movies example",
+    "value": ">>> system.add_movie('Batman', 49.9, '17:05', '19:25', 3)"
+  },
+  {
+    "type": "available_movies example",
+    "value": ">>> system.available_movies('12:00', '22:00')"
+  },
+  {
+    "type": "available_movies example",
+    "value": "['Batman']"
+  }
+]

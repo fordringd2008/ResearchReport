@@ -1,0 +1,254 @@
+[
+  {
+    "type": "class name",
+    "value": "RPGCharacter"
+  },
+  {
+    "type": "purpose",
+    "value": "The class represents a role-playing game character, which allows to attack other characters, heal, gain experience, level up, and check if the character is alive."
+  },
+  {
+    "type": "constructor parameter",
+    "value": "name"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "strm, the name of the character."
+  },
+  {
+    "type": "constructor parameter",
+    "value": "hp"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "int, The health points of the character."
+  },
+  {
+    "type": "constructor parameter",
+    "value": "attack_power"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "int, the attack power of the character."
+  },
+  {
+    "type": "constructor parameter",
+    "value": "defense"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "int, the defense points of the character."
+  },
+  {
+    "type": "constructor parameter",
+    "value": "level"
+  },
+  {
+    "type": "constructor default",
+    "value": "1"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "int, the level of the character. Default is 1."
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize an RPG character object."
+  },
+  {
+    "type": "field",
+    "value": "name"
+  },
+  {
+    "type": "field start value",
+    "value": "name"
+  },
+  {
+    "type": "field",
+    "value": "hp"
+  },
+  {
+    "type": "field start value",
+    "value": "hp"
+  },
+  {
+    "type": "field",
+    "value": "attack_power"
+  },
+  {
+    "type": "field start value",
+    "value": "attack_power"
+  },
+  {
+    "type": "field",
+    "value": "defense"
+  },
+  {
+    "type": "field start value",
+    "value": "defense"
+  },
+  {
+    "type": "field",
+    "value": "level"
+  },
+  {
+    "type": "field start value",
+    "value": "level"
+  },
+  {
+    "type": "field",
+    "value": "exp"
+  },
+  {
+    "type": "field start value",
+    "value": "0"
+  },
+  {
+    "type": "method",
+    "value": "attack"
+  },
+  {
+    "type": "attack parameter",
+    "value": "other_character"
+  },
+  {
+    "type": "attack parameter doc",
+    "value": "str, The character being attacked."
+  },
+  {
+    "type": "attack behaviour",
+    "value": "Attack another character. The damage caused needs to offset the defense value."
+  },
+  {
+    "type": "attack example",
+    "value": ">>> player_1 = RPGCharacter('player 1', 100, 10, 3)"
+  },
+  {
+    "type": "attack example",
+    "value": ">>> player_2 = RPGCharacter('player 2', 100, 7, 2)"
+  },
+  {
+    "type": "attack example",
+    "value": ">>> player_1.attack(player_2)"
+  },
+  {
+    "type": "attack example",
+    "value": ">>> player_2.hp"
+  },
+  {
+    "type": "attack example",
+    "value": "92"
+  },
+  {
+    "type": "method",
+    "value": "heal"
+  },
+  {
+    "type": "heal return",
+    "value": "int, the current health points after healing."
+  },
+  {
+    "type": "heal behaviour",
+    "value": "Heal the character with 10 hp and the max hp is 100."
+  },
+  {
+    "type": "heal example",
+    "value": ">>> player_1 = RPGCharacter('player 1', 93, 10, 3)"
+  },
+  {
+    "type": "heal example",
+    "value": ">>> player_1.heal()"
+  },
+  {
+    "type": "heal example",
+    "value": "100"
+  },
+  {
+    "type": "method",
+    "value": "gain_exp"
+  },
+  {
+    "type": "gain_exp parameter",
+    "value": "amount"
+  },
+  {
+    "type": "gain_exp parameter doc",
+    "value": "int, the amount of experience points to gain."
+  },
+  {
+    "type": "gain_exp behaviour",
+    "value": "Gain experience points for the character and level_up when the exp has reached the values that is 100 times the current level The experience that overflows should be used to calculate the next leve up untill exhausts"
+  },
+  {
+    "type": "gain_exp example",
+    "value": ">>> player_1 = RPGCharacter('player 1', 100, 10, 3)"
+  },
+  {
+    "type": "gain_exp example",
+    "value": ">>> player_1.gain_exp(1100)"
+  },
+  {
+    "type": "gain_exp example",
+    "value": ">>> player_1.exp"
+  },
+  {
+    "type": "gain_exp example",
+    "value": "100"
+  },
+  {
+    "type": "gain_exp example",
+    "value": ">>> player_1.level"
+  },
+  {
+    "type": "gain_exp example",
+    "value": "5"
+  },
+  {
+    "type": "method",
+    "value": "level_up"
+  },
+  {
+    "type": "level_up return",
+    "value": "tuple[int, int, int, int], the new level, health points, attack power, and defense points after leveling up."
+  },
+  {
+    "type": "level_up behaviour",
+    "value": "Level up the character and return to zero experience points, increase hp by 20 points, attack power and defense points by 5 points. max level is 100"
+  },
+  {
+    "type": "level_up example",
+    "value": ">>> player_1 = RPGCharacter('player 1', 100, 10, 3)"
+  },
+  {
+    "type": "level_up example",
+    "value": ">>> player_1.level_up()"
+  },
+  {
+    "type": "level_up example",
+    "value": "(2, 120, 15, 8)"
+  },
+  {
+    "type": "method",
+    "value": "is_alive"
+  },
+  {
+    "type": "is_alive return",
+    "value": "True if the hp is larger than 0, or False otherwise."
+  },
+  {
+    "type": "is_alive behaviour",
+    "value": "Check if player is alive."
+  },
+  {
+    "type": "is_alive example",
+    "value": ">>> player_1 = RPGCharacter('player 1', 100, 10, 3)"
+  },
+  {
+    "type": "is_alive example",
+    "value": ">>> player_1.is_alive()"
+  },
+  {
+    "type": "is_alive example",
+    "value": "True"
+  }
+]

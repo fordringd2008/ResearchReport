@@ -1,0 +1,40 @@
+@startuml
+class DataStatistics {
+  --
+  + <<create>> DataStatistics()
+  + mean(data)
+  + median(data)
+  + mode(data)
+}
+note top of DataStatistics
+  Purpose: This is a class for performing data statistics, supporting to calculate the mean, median, and mode of a given data set.
+  Imports: from collections import Counter
+end note
+note right of DataStatistics::mean
+  data: list, data list
+  returns: float, the mean value
+  behaviour: Calculate the average value of a group of data, accurate to two digits after the Decimal separator
+  examples:
+    >>> ds = DataStatistics()
+    >>> ds.mean([1, 2, 3, 4, 5])
+    3.00
+end note
+note right of DataStatistics::median
+  data: list, data list
+  returns: float, the median value
+  behaviour: Calculate the median of a group of data, accurate to two digits after the Decimal separator
+  examples:
+    >>> ds = DataStatistics()
+    >>> ds.median([2, 5, 1, 3, 4])
+    3.00
+end note
+note right of DataStatistics::mode
+  data: list, data list
+  returns: float, the mode
+  behaviour: Calculate the mode of a set of data
+  examples:
+    >>> ds = DataStatistics()
+    >>> ds.mode([2, 2, 3, 3, 4])
+    [2, 3]
+end note
+@enduml

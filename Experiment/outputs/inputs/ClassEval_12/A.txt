@@ -1,0 +1,48 @@
+Requirements for the Python class `BlackjackGame`
+
+1. Purpose
+This is a class representing a game of blackjack, which includes creating a deck, calculating the value of a hand, and determine the winner based on the hand values of the player and dealer.
+
+2. Imports the code may use
+- import random
+
+3. Creating an object
+The constructor takes no parameters.
+Initialize the Blackjack Game with the attribute deck, player_hand and dealer_hand. While initializing deck attribute, call the create_deck method to generate. The deck stores 52 rondom order poker with the Jokers removed, format is ['AS', '2S', ...]. player_hand is a list which stores player's hand cards. dealer_hand is is a list which stores dealer's hand cards.
+When an object is created, it sets up these attributes:
+- `deck`, starting value: self.create_deck()
+- `player_hand`, starting value: []
+- `dealer_hand`, starting value: []
+
+4. Methods
+
+4.1 Method `create_deck`
+Parameters: none
+Returns: a list of 52 rondom order poker with the Jokers removed, format is ['AS', '2S', ...].
+Behaviour: Create a deck of 52 cards, which stores 52 rondom order poker with the Jokers removed.
+Examples:
+    >>> black_jack_game = BlackjackGame()
+    >>> black_jack_game.create_deck()
+    ['QD', '9D', 'JC', 'QH', '2S', 'JH', '7D', '6H', '9S', '5C', '7H', 'QS', '5H',
+    '6C', '7C', '3D', '10C', 'AD', '4C', '5D', 'AH', '2D', 'QC', 'KH', '9C', '9H',
+    '4H', 'JS', '6S', '8H', '8C', '4S', '3H', '10H', '7S', '6D', '3C', 'KC', '3S',
+    '2H', '10D', 'KS', '4D', 'AC', '10S', '2C', 'KD', '5S', 'JD', '8S', 'AS', '8D']
+
+4.2 Method `calculate_hand_value`
+Parameters:
+- `hand`: list
+Returns: the value of the poker cards stored in hand list, a number.
+Behaviour: Calculate the value of the poker cards stored in hand list according to the rules of the Blackjack Game. If the card is a digit, its value is added to the total hand value. Value of J, Q, or K is 10, while Aces are worth 11. If the total hand value exceeds 21 and there are Aces present, one Ace is treated as having a value of 1 instead of 11, until the hand value is less than or equal to 21, or all Aces have been counted as value of 1.
+Examples:
+    >>> black_jack_game.calculate_hand_value(['QD', '9D', 'JC', 'QH', 'AS'])
+    40
+
+4.3 Method `check_winner`
+Parameters:
+- `player_hand`: list
+- `dealer_hand`: list
+Returns: the result of the game, only two certain str: 'Dealer wins' or 'Player wins'
+Behaviour: Determines the winner of a game by comparing the hand values of the player and dealer. rule: If both players have hand values that are equal to or less than 21, the winner is the one whose hand value is closer to 21. Otherwise, the winner is the one with the lower hand value.
+Examples:
+    >>> black_jack_game.check_winner(['QD', '9D', 'JC', 'QH', 'AS'], ['QD', '9D', 'JC', 'QH', '2S'])
+    'Player wins'

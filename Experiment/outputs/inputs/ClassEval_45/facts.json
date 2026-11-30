@@ -1,0 +1,174 @@
+[
+  {
+    "type": "class name",
+    "value": "ImageProcessor"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class to process image, including loading, saving, resizing, rotating, and adjusting the brightness of images."
+  },
+  {
+    "type": "import",
+    "value": "from PIL import Image, ImageEnhance, ImageChops"
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize self.image"
+  },
+  {
+    "type": "field",
+    "value": "image"
+  },
+  {
+    "type": "field start value",
+    "value": "None"
+  },
+  {
+    "type": "method",
+    "value": "load_image"
+  },
+  {
+    "type": "load_image parameter",
+    "value": "image_path"
+  },
+  {
+    "type": "load_image parameter doc",
+    "value": "str, path of image that is to be"
+  },
+  {
+    "type": "load_image behaviour",
+    "value": "Use Image util in PIL to open a image"
+  },
+  {
+    "type": "load_image example",
+    "value": ">>> processor.load_image('test.jpg')"
+  },
+  {
+    "type": "load_image example",
+    "value": ">>> processor.image"
+  },
+  {
+    "type": "load_image example",
+    "value": "<PIL.JpegImagePlugin.JpegImageFile image mode=RGB size=3072x4096 at 0x194F2412A48>"
+  },
+  {
+    "type": "method",
+    "value": "save_image"
+  },
+  {
+    "type": "save_image parameter",
+    "value": "save_path"
+  },
+  {
+    "type": "save_image parameter doc",
+    "value": "str, the path that the image will be saved"
+  },
+  {
+    "type": "save_image behaviour",
+    "value": "Save image to a path if image has opened"
+  },
+  {
+    "type": "save_image example",
+    "value": ">>> processor.load_image('test.jpg')"
+  },
+  {
+    "type": "save_image example",
+    "value": ">>> processor.save_image('test2.jpg')"
+  },
+  {
+    "type": "method",
+    "value": "resize_image"
+  },
+  {
+    "type": "resize_image parameter",
+    "value": "width"
+  },
+  {
+    "type": "resize_image parameter doc",
+    "value": "int, the target width of image"
+  },
+  {
+    "type": "resize_image parameter",
+    "value": "height"
+  },
+  {
+    "type": "resize_image parameter doc",
+    "value": "int, the target height of image"
+  },
+  {
+    "type": "resize_image behaviour",
+    "value": "Risize the image if image has opened."
+  },
+  {
+    "type": "resize_image example",
+    "value": ">>> processor.load_image('test.jpg')"
+  },
+  {
+    "type": "resize_image example",
+    "value": ">>> processor.resize_image(300, 300)"
+  },
+  {
+    "type": "resize_image example",
+    "value": ">>> processor.image.width"
+  },
+  {
+    "type": "resize_image example",
+    "value": "300"
+  },
+  {
+    "type": "resize_image example",
+    "value": ">>> processor.image.height"
+  },
+  {
+    "type": "resize_image example",
+    "value": "300"
+  },
+  {
+    "type": "method",
+    "value": "rotate_image"
+  },
+  {
+    "type": "rotate_image parameter",
+    "value": "degrees"
+  },
+  {
+    "type": "rotate_image parameter doc",
+    "value": "float, the degrees that the image will be rotated"
+  },
+  {
+    "type": "rotate_image behaviour",
+    "value": "rotate image if image has opened"
+  },
+  {
+    "type": "rotate_image example",
+    "value": ">>> processor.load_image('test.jpg')"
+  },
+  {
+    "type": "rotate_image example",
+    "value": ">>> processor.resize_image(90)"
+  },
+  {
+    "type": "method",
+    "value": "adjust_brightness"
+  },
+  {
+    "type": "adjust_brightness parameter",
+    "value": "factor"
+  },
+  {
+    "type": "adjust_brightness parameter doc",
+    "value": "float, brightness of an image. A factor of 0.0 gives a black image. A factor of 1.0 gives the original image."
+  },
+  {
+    "type": "adjust_brightness behaviour",
+    "value": "Adjust the brightness of image if image has opened."
+  },
+  {
+    "type": "adjust_brightness example",
+    "value": ">>> processor.load_image('test.jpg')"
+  },
+  {
+    "type": "adjust_brightness example",
+    "value": ">>> processor.adjust_brightness(0.5)"
+  }
+]

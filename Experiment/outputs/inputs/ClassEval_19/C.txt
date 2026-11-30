@@ -1,0 +1,70 @@
+Text description:
+Requirements for the Python class `ChandrasekharSieve`
+
+1. Purpose
+This is a class that uses the Chandrasekhar's Sieve method to find all prime numbers within the range
+
+2. Imports the code may use
+- none
+
+3. Creating an object
+The constructor takes these parameters:
+- `n`: int, the upper limit for generating prime numbers
+Initialize the ChandrasekharSieve class with the given limit.
+When an object is created, it sets up these attributes:
+- `n`, starting value: n
+- `primes`, starting value: self.generate_primes()
+
+4. Methods
+
+4.1 Method `generate_primes`
+Parameters: none
+Returns: list, a list of prime numbers
+Behaviour: Generate prime numbers up to the specified limit using the Chandrasekhar sieve algorithm.
+Examples:
+    >>> cs = ChandrasekharSieve(20)
+    >>> cs.generate_primes()
+    [2, 3, 5, 7, 11, 13, 17, 19]
+
+4.2 Method `get_primes`
+Parameters: none
+Returns: list, a list of prime numbers
+Behaviour: Get the list of generated prime numbers.
+Examples:
+    >>> cs = ChandrasekharSieve(20)
+    >>> cs.get_primes()
+    [2, 3, 5, 7, 11, 13, 17, 19]
+
+UML class model (PlantUML):
+@startuml
+class ChandrasekharSieve {
+  + n = n
+  + primes = self.generate_primes()
+  --
+  + <<create>> ChandrasekharSieve(n)
+  + generate_primes()
+  + get_primes()
+}
+note top of ChandrasekharSieve
+  Purpose: This is a class that uses the Chandrasekhar's Sieve method to find all prime numbers within the range
+  Imports: none
+  Constructor: Initialize the ChandrasekharSieve class with the given limit.
+  constructor n: int, the upper limit for generating prime numbers
+end note
+note right of ChandrasekharSieve::generate_primes
+  returns: list, a list of prime numbers
+  behaviour: Generate prime numbers up to the specified limit using the Chandrasekhar sieve algorithm.
+  examples:
+    >>> cs = ChandrasekharSieve(20)
+    >>> cs.generate_primes()
+    [2, 3, 5, 7, 11, 13, 17, 19]
+end note
+note right of ChandrasekharSieve::get_primes
+  returns: list, a list of prime numbers
+  behaviour: Get the list of generated prime numbers.
+  examples:
+    >>> cs = ChandrasekharSieve(20)
+    >>> cs.get_primes()
+    [2, 3, 5, 7, 11, 13, 17, 19]
+end note
+@enduml

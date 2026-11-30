@@ -1,0 +1,138 @@
+[
+  {
+    "task_id": "MockEval_0",
+    "class_name": "ShoppingCart",
+    "import_statement": [],
+    "class_description": "    \"\"\"\n    This is a class that manages a shopping cart: adding and removing items and computing the total price.\n    \"\"\"\n",
+    "class_constructor": "class ShoppingCart:\n    def __init__(self):\n        \"\"\"\n        Initialize the items as an empty dictionary.\n        \"\"\"\n        self.items = {}\n",
+    "fields": [
+      "self.items"
+    ],
+    "methods_info": [
+      {
+        "method_name": "add_item",
+        "method_description": "def add_item(self, item, price, quantity=1):\n    \"\"\"\n    Add an item to the cart. If the item is already in the cart, update its price and quantity.\n    :param item: string, the name of the item\n    :param price: float, the price of one item\n    :param quantity: int, how many items to add\n    :return: None\n    >>> cart = ShoppingCart()\n    >>> cart.add_item(\"apple\", 1.0, 5)\n    >>> cart.items\n    {'apple': {'price': 1.0, 'quantity': 5}}\n    \"\"\"",
+        "test_class": "ShoppingCartTestAddItem",
+        "test_code": "",
+        "solution_code": "",
+        "dependencies": {
+          "Standalone": false,
+          "lib_dependencies": [],
+          "field_dependencies": [
+            "self.items"
+          ],
+          "method_dependencies": []
+        }
+      },
+      {
+        "method_name": "remove_item",
+        "method_description": "def remove_item(self, item, quantity=1):\n    \"\"\"\n    Reduce the quantity of an item. Remove the item when its quantity reaches zero or less.\n    :param item: string, the name of the item\n    :param quantity: int, how many items to remove\n    :return: bool, True if the item was in the cart, False otherwise\n    >>> cart = ShoppingCart()\n    >>> cart.add_item(\"apple\", 1.0, 5)\n    >>> cart.remove_item(\"apple\", 3)\n    True\n    \"\"\"",
+        "test_class": "ShoppingCartTestRemoveItem",
+        "test_code": "",
+        "solution_code": "",
+        "dependencies": {}
+      },
+      {
+        "method_name": "total_price",
+        "method_description": "def total_price(self):\n    \"\"\"\n    Compute the total price of all items in the cart.\n    :return: float, the sum of price times quantity, rounded to 2 decimals\n    >>> cart = ShoppingCart()\n    >>> cart.add_item(\"apple\", 1.5, 2)\n    >>> cart.total_price()\n    3.0\n    \"\"\"",
+        "test_class": "ShoppingCartTestTotalPrice",
+        "test_code": "",
+        "solution_code": "",
+        "dependencies": {}
+      }
+    ],
+    "solution_code": "class ShoppingCart:\n    def __init__(self):\n        self.items = {}\n\n    def add_item(self, item, price, quantity=1):\n        if item in self.items:\n            self.items[item] = {\"price\": price, \"quantity\": self.items[item][\"quantity\"] + quantity}\n        else:\n            self.items[item] = {\"price\": price, \"quantity\": quantity}\n\n    def remove_item(self, item, quantity=1):\n        if item not in self.items:\n            return False\n        self.items[item][\"quantity\"] -= quantity\n        if self.items[item][\"quantity\"] <= 0:\n            del self.items[item]\n        return True\n\n    def total_price(self):\n        return round(sum(v[\"price\"] * v[\"quantity\"] for v in self.items.values()), 2)\n",
+    "test": "import unittest\n\nclass ShoppingCartTestAddItem(unittest.TestCase):\n    def test_add_item_1(self):\n        c = ShoppingCart(); c.add_item(\"apple\", 1.0, 5)\n        self.assertEqual(c.items, {\"apple\": {\"price\": 1.0, \"quantity\": 5}})\n    def test_add_item_2(self):\n        c = ShoppingCart(); c.add_item(\"apple\", 1.0, 5); c.add_item(\"apple\", 2.0, 1)\n        self.assertEqual(c.items[\"apple\"], {\"price\": 2.0, \"quantity\": 6})\n\nclass ShoppingCartTestRemoveItem(unittest.TestCase):\n    def test_remove_item_1(self):\n        c = ShoppingCart(); c.add_item(\"apple\", 1.0, 5)\n        self.assertTrue(c.remove_item(\"apple\", 3))\n        self.assertEqual(c.items[\"apple\"][\"quantity\"], 2)\n    def test_remove_item_2(self):\n        c = ShoppingCart()\n        self.assertFalse(c.remove_item(\"pear\"))\n    def test_remove_item_3(self):\n        c = ShoppingCart(); c.add_item(\"apple\", 1.0, 1)\n        self.assertTrue(c.remove_item(\"apple\", 1))\n        self.assertEqual(c.items, {})\n\nclass ShoppingCartTestTotalPrice(unittest.TestCase):\n    def test_total_price_1(self):\n        c = ShoppingCart(); c.add_item(\"apple\", 1.5, 2); c.add_item(\"pear\", 0.333, 3)\n        self.assertEqual(c.total_price(), 4.0)\n    def test_total_price_2(self):\n        self.assertEqual(ShoppingCart().total_price(), 0)\n",
+    "test_classes": [
+      "ShoppingCartTestAddItem",
+      "ShoppingCartTestRemoveItem",
+      "ShoppingCartTestTotalPrice"
+    ],
+    "skeleton": "class ShoppingCart:\n    def __init__(self):\n        \"\"\"\n        Initialize the items as an empty dictionary.\n        \"\"\"\n        self.items = {}\n"
+  },
+  {
+    "task_id": "MockEval_1",
+    "class_name": "TemperatureStats",
+    "import_statement": [
+      "import statistics"
+    ],
+    "class_description": "    \"\"\"\n    This is a class that stores temperature readings in Celsius and gives simple statistics.\n    \"\"\"\n",
+    "class_constructor": "class TemperatureStats:\n    def __init__(self, unit=\"C\"):\n        \"\"\"\n        Initialize an empty list of readings and the unit label.\n        :param unit: str, the unit label, \"C\" by default\n        \"\"\"\n        self.readings = []\n        self.unit = unit\n",
+    "fields": [
+      "self.readings",
+      "self.unit"
+    ],
+    "methods_info": [
+      {
+        "method_name": "add",
+        "method_description": "def add(self, value):\n    \"\"\"\n    Add one reading. Ignore values below -273.15 because they are not possible.\n    :param value: float, the temperature reading\n    :return: bool, True if the reading was stored\n    >>> s = TemperatureStats()\n    >>> s.add(20.5)\n    True\n    \"\"\"",
+        "test_class": "TemperatureStatsTestAdd",
+        "test_code": "",
+        "solution_code": "",
+        "dependencies": {}
+      },
+      {
+        "method_name": "median",
+        "method_description": "def median(self):\n    \"\"\"\n    Return the median of all readings, or None if there are no readings.\n    :return: float or None\n    >>> s = TemperatureStats()\n    >>> s.add(1); s.add(3); s.add(2)\n    >>> s.median()\n    2\n    \"\"\"",
+        "test_class": "TemperatureStatsTestMedian",
+        "test_code": "",
+        "solution_code": "",
+        "dependencies": {}
+      },
+      {
+        "method_name": "to_fahrenheit",
+        "method_description": "def to_fahrenheit(self):\n    \"\"\"\n    Convert every reading to Fahrenheit.\n    :return: list of float, each reading times 9/5 plus 32, rounded to 1 decimal\n    >>> s = TemperatureStats()\n    >>> s.add(100)\n    >>> s.to_fahrenheit()\n    [212.0]\n    \"\"\"",
+        "test_class": "TemperatureStatsTestToFahrenheit",
+        "test_code": "",
+        "solution_code": "",
+        "dependencies": {}
+      }
+    ],
+    "solution_code": "import statistics\n\nclass TemperatureStats:\n    def __init__(self, unit=\"C\"):\n        self.readings = []\n        self.unit = unit\n\n    def add(self, value):\n        if value < -273.15:\n            return False\n        self.readings.append(value)\n        return True\n\n    def median(self):\n        if not self.readings:\n            return None\n        return statistics.median(self.readings)\n\n    def to_fahrenheit(self):\n        return [round(r * 9 / 5 + 32, 1) for r in self.readings]\n",
+    "test": "import unittest\n\nclass TemperatureStatsTestAdd(unittest.TestCase):\n    def test_add_1(self):\n        s = TemperatureStats(); self.assertTrue(s.add(20.5)); self.assertEqual(s.readings, [20.5])\n    def test_add_2(self):\n        s = TemperatureStats(); self.assertFalse(s.add(-300)); self.assertEqual(s.readings, [])\n\nclass TemperatureStatsTestMedian(unittest.TestCase):\n    def test_median_1(self):\n        s = TemperatureStats()\n        for v in (1, 3, 2): s.add(v)\n        self.assertEqual(s.median(), 2)\n    def test_median_2(self):\n        self.assertIsNone(TemperatureStats().median())\n\nclass TemperatureStatsTestToFahrenheit(unittest.TestCase):\n    def test_to_fahrenheit_1(self):\n        s = TemperatureStats(); s.add(100); s.add(0)\n        self.assertEqual(s.to_fahrenheit(), [212.0, 32.0])\n",
+    "test_classes": [
+      "TemperatureStatsTestAdd",
+      "TemperatureStatsTestMedian",
+      "TemperatureStatsTestToFahrenheit"
+    ],
+    "skeleton": "class TemperatureStats:\n    def __init__(self, unit=\"C\"):\n        \"\"\"\n        Initialize an empty list of readings and the unit label.\n        :param unit: str, the unit label, \"C\" by default\n        \"\"\"\n        self.readings = []\n        self.unit = unit\n"
+  },
+  {
+    "task_id": "MockEval_2",
+    "class_name": "WordCounter",
+    "import_statement": [
+      "import re",
+      "from collections import Counter"
+    ],
+    "class_description": "    \"\"\"\n    This is a class that counts words in a text, ignoring case and punctuation.\n    \"\"\"\n",
+    "class_constructor": "class WordCounter:\n    def __init__(self, text):\n        \"\"\"\n        Store the text to analyse.\n        :param text: str, the text\n        \"\"\"\n        self.text = text\n",
+    "fields": [
+      "self.text"
+    ],
+    "methods_info": [
+      {
+        "method_name": "words",
+        "method_description": "def words(self):\n    \"\"\"\n    Split the text into lower-case words. Only letters and digits count as word characters.\n    :return: list of str\n    >>> WordCounter(\"Hi, hi there!\").words()\n    ['hi', 'hi', 'there']\n    \"\"\"",
+        "test_class": "WordCounterTestWords",
+        "test_code": "",
+        "solution_code": "",
+        "dependencies": {}
+      },
+      {
+        "method_name": "most_common",
+        "method_description": "def most_common(self, n=1):\n    \"\"\"\n    Return the n most common words with their counts, most common first.\n    :param n: int, how many words to return\n    :return: list of (str, int) tuples\n    >>> WordCounter(\"a b a\").most_common(1)\n    [('a', 2)]\n    \"\"\"",
+        "test_class": "WordCounterTestMostCommon",
+        "test_code": "",
+        "solution_code": "",
+        "dependencies": {}
+      }
+    ],
+    "solution_code": "import re\nfrom collections import Counter\n\nclass WordCounter:\n    def __init__(self, text):\n        self.text = text\n\n    def words(self):\n        return re.findall(r\"[a-z0-9]+\", self.text.lower())\n\n    def most_common(self, n=1):\n        return Counter(self.words()).most_common(n)\n",
+    "test": "import unittest\n\nclass WordCounterTestWords(unittest.TestCase):\n    def test_words_1(self):\n        self.assertEqual(WordCounter(\"Hi, hi there!\").words(), [\"hi\", \"hi\", \"there\"])\n    def test_words_2(self):\n        self.assertEqual(WordCounter(\"\").words(), [])\n\nclass WordCounterTestMostCommon(unittest.TestCase):\n    def test_most_common_1(self):\n        self.assertEqual(WordCounter(\"a b a\").most_common(1), [(\"a\", 2)])\n    def test_most_common_2(self):\n        self.assertEqual(WordCounter(\"x y y z z z\").most_common(2), [(\"z\", 3), (\"y\", 2)])\n",
+    "test_classes": [
+      "WordCounterTestWords",
+      "WordCounterTestMostCommon"
+    ],
+    "skeleton": "class WordCounter:\n    def __init__(self, text):\n        \"\"\"\n        Store the text to analyse.\n        :param text: str, the text\n        \"\"\"\n        self.text = text\n"
+  }
+]

@@ -1,0 +1,182 @@
+[
+  {
+    "type": "class name",
+    "value": "BookManagementDB"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a database class as a book management system, used to handle the operations of adding, removing, updating, and searching books."
+  },
+  {
+    "type": "import",
+    "value": "import sqlite3"
+  },
+  {
+    "type": "constructor parameter",
+    "value": "db_name"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "str, the name of db file"
+  },
+  {
+    "type": "constructor description",
+    "value": "Initializes the class by creating a database connection and cursor, and creates the book table if it does not already exist"
+  },
+  {
+    "type": "field",
+    "value": "connection"
+  },
+  {
+    "type": "field start value",
+    "value": "sqlite3.connect(db_name)"
+  },
+  {
+    "type": "field",
+    "value": "cursor"
+  },
+  {
+    "type": "field start value",
+    "value": "self.connection.cursor()"
+  },
+  {
+    "type": "method",
+    "value": "create_table"
+  },
+  {
+    "type": "create_table behaviour",
+    "value": "Creates the book table in the database if it does not already exist."
+  },
+  {
+    "type": "create_table example",
+    "value": ">>> book_db = BookManagementDB(\"test.db\")"
+  },
+  {
+    "type": "create_table example",
+    "value": ">>> book_db.create_table()"
+  },
+  {
+    "type": "method",
+    "value": "add_book"
+  },
+  {
+    "type": "add_book parameter",
+    "value": "title"
+  },
+  {
+    "type": "add_book parameter doc",
+    "value": "str, book title"
+  },
+  {
+    "type": "add_book parameter",
+    "value": "author"
+  },
+  {
+    "type": "add_book parameter doc",
+    "value": "str, author name"
+  },
+  {
+    "type": "add_book behaviour",
+    "value": "Adds a book to the database with the specified title and author, setting its availability to 1 as free to borrow."
+  },
+  {
+    "type": "add_book example",
+    "value": ">>> book_db = BookManagementDB(\"test.db\")"
+  },
+  {
+    "type": "add_book example",
+    "value": ">>> book_db.create_table()"
+  },
+  {
+    "type": "add_book example",
+    "value": ">>> book_db.add_book('book1', 'author')"
+  },
+  {
+    "type": "method",
+    "value": "remove_book"
+  },
+  {
+    "type": "remove_book parameter",
+    "value": "book_id"
+  },
+  {
+    "type": "remove_book parameter doc",
+    "value": "int"
+  },
+  {
+    "type": "remove_book behaviour",
+    "value": "Removes a book from the database based on the given book ID."
+  },
+  {
+    "type": "remove_book example",
+    "value": ">>> book_db = BookManagementDB(\"test.db\")"
+  },
+  {
+    "type": "remove_book example",
+    "value": ">>> book_db.remove_book(1)"
+  },
+  {
+    "type": "method",
+    "value": "borrow_book"
+  },
+  {
+    "type": "borrow_book parameter",
+    "value": "book_id"
+  },
+  {
+    "type": "borrow_book parameter doc",
+    "value": "int"
+  },
+  {
+    "type": "borrow_book behaviour",
+    "value": "Marks a book as borrowed in the database based on the given book ID."
+  },
+  {
+    "type": "borrow_book example",
+    "value": ">>> book_db = BookManagementDB(\"test.db\")"
+  },
+  {
+    "type": "borrow_book example",
+    "value": ">>> book_db.borrow_book(1)"
+  },
+  {
+    "type": "method",
+    "value": "return_book"
+  },
+  {
+    "type": "return_book parameter",
+    "value": "book_id"
+  },
+  {
+    "type": "return_book parameter doc",
+    "value": "int"
+  },
+  {
+    "type": "return_book behaviour",
+    "value": "Marks a book as returned in the database based on the given book ID."
+  },
+  {
+    "type": "return_book example",
+    "value": ">>> book_db = BookManagementDB(\"test.db\")"
+  },
+  {
+    "type": "return_book example",
+    "value": ">>> book_db.return_book(1)"
+  },
+  {
+    "type": "method",
+    "value": "search_books"
+  },
+  {
+    "type": "search_books behaviour",
+    "value": "Retrieves all books from the database and returns their information. :return books: list[tuple], the information of all books in database"
+  },
+  {
+    "type": "search_books example",
+    "value": ">>> book_db.search_books()"
+  },
+  {
+    "type": "search_books example",
+    "value": "[(1, 'book1', 'author', 1)]"
+  }
+]

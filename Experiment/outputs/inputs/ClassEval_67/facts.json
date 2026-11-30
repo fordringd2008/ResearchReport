@@ -1,0 +1,146 @@
+[
+  {
+    "type": "class name",
+    "value": "Order"
+  },
+  {
+    "type": "purpose",
+    "value": "The class manages restaurant orders by allowing the addition of dishes, calculation of the total cost, and checkout."
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize the order management system self.menu stores the dishes of resturant inventory menu = [{\"dish\": dish name, \"price\": price, \"count\": count}, ...] self.selected_dishes stores the dished selected by customer selected_dish = {\"dish\": dish name, \"count\": count, price: price} self.sales stores the sales of each dish sales = {dish name: sales}"
+  },
+  {
+    "type": "field",
+    "value": "menu"
+  },
+  {
+    "type": "field start value",
+    "value": "[]"
+  },
+  {
+    "type": "field",
+    "value": "selected_dishes"
+  },
+  {
+    "type": "field start value",
+    "value": "[]"
+  },
+  {
+    "type": "field",
+    "value": "sales"
+  },
+  {
+    "type": "field start value",
+    "value": "{}"
+  },
+  {
+    "type": "method",
+    "value": "add_dish"
+  },
+  {
+    "type": "add_dish parameter",
+    "value": "dish"
+  },
+  {
+    "type": "add_dish parameter doc",
+    "value": "dict, the information of dish. dish = {\"dish\": dish name, \"count\": count, price: price}"
+  },
+  {
+    "type": "add_dish return",
+    "value": "True if successfully added, or False otherwise."
+  },
+  {
+    "type": "add_dish behaviour",
+    "value": "Check the self.menu and add into self.selected_dish if the dish count is valid. And if the dish has successfully been added, change the count in self.menu."
+  },
+  {
+    "type": "add_dish example",
+    "value": ">>> order = Order()"
+  },
+  {
+    "type": "add_dish example",
+    "value": ">>> order.menu.append({\"dish\": \"dish1\", \"price\": 10, \"count\": 5})"
+  },
+  {
+    "type": "add_dish example",
+    "value": ">>> order.add_dish({\"dish\": \"dish1\", \"price\": 10, \"count\": 3})"
+  },
+  {
+    "type": "add_dish example",
+    "value": "True"
+  },
+  {
+    "type": "method",
+    "value": "calculate_total"
+  },
+  {
+    "type": "calculate_total behaviour",
+    "value": "Calculate the total price of dishes that have been ordered. Multiply the count, price and sales. :return total: float, the final total price."
+  },
+  {
+    "type": "calculate_total example",
+    "value": ">>> order = Order()"
+  },
+  {
+    "type": "calculate_total example",
+    "value": ">>> order.menu.append({\"dish\": \"dish1\", \"price\": 10, \"count\": 5})"
+  },
+  {
+    "type": "calculate_total example",
+    "value": ">>> order.sales = {\"dish1\": 0.8}"
+  },
+  {
+    "type": "calculate_total example",
+    "value": ">>> order.add_dish({\"dish\": \"dish1\", \"price\": 10, \"count\": 4})"
+  },
+  {
+    "type": "calculate_total example",
+    "value": "True"
+  },
+  {
+    "type": "calculate_total example",
+    "value": ">>> order.calculate_total()"
+  },
+  {
+    "type": "calculate_total example",
+    "value": "32.0"
+  },
+  {
+    "type": "method",
+    "value": "checkout"
+  },
+  {
+    "type": "checkout behaviour",
+    "value": "Check out the dished ordered. IF the self.selected_dishes is not empty, invoke the calculate_total method to check out. :return Flase if the self.selected_dishes is empty, or total(return value of calculate_total) otherwise."
+  },
+  {
+    "type": "checkout example",
+    "value": ">>> order = Order()"
+  },
+  {
+    "type": "checkout example",
+    "value": ">>> order.menu.append({\"dish\": \"dish1\", \"price\": 10, \"count\": 5})"
+  },
+  {
+    "type": "checkout example",
+    "value": ">>> order.sales = {\"dish1\": 0.8}"
+  },
+  {
+    "type": "checkout example",
+    "value": ">>> order.add_dish({\"dish\": \"dish1\", \"price\": 10, \"count\": 4})"
+  },
+  {
+    "type": "checkout example",
+    "value": "True"
+  },
+  {
+    "type": "checkout example",
+    "value": ">>> order.checkout()"
+  },
+  {
+    "type": "checkout example",
+    "value": "32.0"
+  }
+]

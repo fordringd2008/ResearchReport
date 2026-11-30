@@ -1,0 +1,48 @@
+Requirements for the Python class `Calculator`
+
+1. Purpose
+This is a class for a calculator, capable of performing basic arithmetic calculations on numerical expressions using the operators +, -, *, /, and ^ (exponentiation).
+
+2. Imports the code may use
+- none
+
+3. Creating an object
+The constructor takes no parameters.
+Initialize the operations performed by the five operators'+','-','*','/','^'
+When an object is created, it sets up these attributes:
+- `operators`, starting value: {'+': lambda x, y: x + y, '-': lambda x, y: x - y, '*': lambda x, y: x * y, '/': lambda x, y: x / y, '^': lambda x, y: x ** y}
+
+4. Methods
+
+4.1 Method `calculate`
+Parameters:
+- `expression`: string, given expression
+Returns: If successful, returns the value of the expression; otherwise, returns None
+Behaviour: Calculate the value of a given expression
+Examples:
+    >>> calculator = Calculator()
+    >>> calculator.calculate('1+2-3')
+    0.0
+
+4.2 Method `precedence`
+Parameters:
+- `operator`: string, given operator
+Returns: int, the priority of the given operator, otherwise return 0
+Behaviour: Returns the priority of the specified operator, where the higher the priority, the greater the assignment. The priority of '^' is greater than '/' and '*', and the priority of '/' and '*' is greater than '+' and '-'
+Examples:
+    >>> calculator = Calculator()
+    >>> calculator.precedence('+')
+    1
+    >>> calculator.precedence('^')
+    3
+
+4.3 Method `apply_operator`
+Parameters:
+- `operand_stack`: list
+- `operator_stack`: list
+Returns: the updated operand_stack and operator_stack
+Behaviour: Use the operator at the top of the operator stack to perform the operation on the two numbers at the top of the operator stack, and store the results at the top of the operator stack
+Examples:
+    >>> calculator = Calculator()
+    >>> calculator.apply_operator([1, 2, 3], ['+', '-'])
+    ([1, -1], ['-'])

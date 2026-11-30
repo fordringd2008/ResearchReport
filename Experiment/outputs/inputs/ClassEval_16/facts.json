@@ -1,0 +1,134 @@
+[
+  {
+    "type": "class name",
+    "value": "Calculator"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class for a calculator, capable of performing basic arithmetic calculations on numerical expressions using the operators +, -, *, /, and ^ (exponentiation)."
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize the operations performed by the five operators'+','-','*','/','^'"
+  },
+  {
+    "type": "field",
+    "value": "operators"
+  },
+  {
+    "type": "field start value",
+    "value": "{'+': lambda x, y: x + y, '-': lambda x, y: x - y, '*': lambda x, y: x * y, '/': lambda x, y: x / y, '^': lambda x, y: x ** y}"
+  },
+  {
+    "type": "method",
+    "value": "calculate"
+  },
+  {
+    "type": "calculate parameter",
+    "value": "expression"
+  },
+  {
+    "type": "calculate parameter doc",
+    "value": "string, given expression"
+  },
+  {
+    "type": "calculate return",
+    "value": "If successful, returns the value of the expression; otherwise, returns None"
+  },
+  {
+    "type": "calculate behaviour",
+    "value": "Calculate the value of a given expression"
+  },
+  {
+    "type": "calculate example",
+    "value": ">>> calculator = Calculator()"
+  },
+  {
+    "type": "calculate example",
+    "value": ">>> calculator.calculate('1+2-3')"
+  },
+  {
+    "type": "calculate example",
+    "value": "0.0"
+  },
+  {
+    "type": "method",
+    "value": "precedence"
+  },
+  {
+    "type": "precedence parameter",
+    "value": "operator"
+  },
+  {
+    "type": "precedence parameter doc",
+    "value": "string, given operator"
+  },
+  {
+    "type": "precedence return",
+    "value": "int, the priority of the given operator, otherwise return 0"
+  },
+  {
+    "type": "precedence behaviour",
+    "value": "Returns the priority of the specified operator, where the higher the priority, the greater the assignment. The priority of '^' is greater than '/' and '*', and the priority of '/' and '*' is greater than '+' and '-'"
+  },
+  {
+    "type": "precedence example",
+    "value": ">>> calculator = Calculator()"
+  },
+  {
+    "type": "precedence example",
+    "value": ">>> calculator.precedence('+')"
+  },
+  {
+    "type": "precedence example",
+    "value": "1"
+  },
+  {
+    "type": "precedence example",
+    "value": ">>> calculator.precedence('^')"
+  },
+  {
+    "type": "precedence example",
+    "value": "3"
+  },
+  {
+    "type": "method",
+    "value": "apply_operator"
+  },
+  {
+    "type": "apply_operator parameter",
+    "value": "operand_stack"
+  },
+  {
+    "type": "apply_operator parameter doc",
+    "value": "list"
+  },
+  {
+    "type": "apply_operator parameter",
+    "value": "operator_stack"
+  },
+  {
+    "type": "apply_operator parameter doc",
+    "value": "list"
+  },
+  {
+    "type": "apply_operator return",
+    "value": "the updated operand_stack and operator_stack"
+  },
+  {
+    "type": "apply_operator behaviour",
+    "value": "Use the operator at the top of the operator stack to perform the operation on the two numbers at the top of the operator stack, and store the results at the top of the operator stack"
+  },
+  {
+    "type": "apply_operator example",
+    "value": ">>> calculator = Calculator()"
+  },
+  {
+    "type": "apply_operator example",
+    "value": ">>> calculator.apply_operator([1, 2, 3], ['+', '-'])"
+  },
+  {
+    "type": "apply_operator example",
+    "value": "([1, -1], ['-'])"
+  }
+]

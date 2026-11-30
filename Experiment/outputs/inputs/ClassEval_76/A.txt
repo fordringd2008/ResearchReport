@@ -1,0 +1,75 @@
+Requirements for the Python class `SignInSystem`
+
+1. Purpose
+This is a class as sigin in system, including adding users, signing in/out, checking sign-in status, and retrieving signed-in/not signed-in users.
+
+2. Imports the code may use
+- none
+
+3. Creating an object
+The constructor takes no parameters.
+Initialize the sign-in system.
+When an object is created, it sets up these attributes:
+- `users`, starting value: {}
+
+4. Methods
+
+4.1 Method `add_user`
+Parameters:
+- `username`: str, the username to be added.
+Returns: bool, True if the user is added successfully, False if the user already exists.
+Behaviour: Add a user to the sign-in system if the user wasn't in the self.users. And the initial state is False.
+Examples:
+    >>> signInSystem.add_user("mike")
+    True
+    >>> signInSystem.add_user("mike")
+    False
+
+4.2 Method `sign_in`
+Parameters:
+- `username`: str, the username to be signed in.
+Returns: bool, True if the user is signed in successfully, False if the user does not exist.
+Behaviour: Sign in a user if the user was in the self.users and change the state to True.
+Examples:
+    >>> signInSystem.sign_in("mike")
+    True
+    >>> signInSystem.sign_in("mik")
+    False
+
+4.3 Method `check_sign_in`
+Parameters:
+- `username`: str, the username to be checked.
+Returns: bool, True if the user is signed in, False if the user does not exist or is not signed in.
+Behaviour: Check if a user is signed in.
+Examples:
+    >>> signInSystem.check_sign_in("jack")
+    False
+    >>> signInSystem.add_user("jack")
+    >>> signInSystem.check_sign_in("jack")
+    >>> signInSystem.sign_in("jack")
+    >>> signInSystem.check_sign_in("jack")
+    True
+
+4.4 Method `all_signed_in`
+Parameters: none
+Returns: bool, True if all users are signed in, False otherwise.
+Behaviour: Check if all users are signed in.
+Examples:
+    >>> signInSystem.add_user("jack")
+    True
+    >>> signInSystem.sign_in("jack")
+    >>> signInSystem.all_signed_in()
+    True
+
+4.5 Method `all_not_signed_in`
+Parameters: none
+Returns: list[str], a list of usernames that are not signed in.
+Behaviour: Get a list of usernames that are not signed in.
+Examples:
+    >>> signInSystem = SignInSystem()
+    >>> signInSystem.add_user("a")
+    True
+    >>> signInSystem.add_user("b")
+    True
+    >>> signInSystem.all_not_signed_in()
+    ['a', 'b']

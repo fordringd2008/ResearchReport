@@ -1,0 +1,218 @@
+[
+  {
+    "type": "class name",
+    "value": "Chat"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a chat class with the functions of adding users, removing users, sending messages, and obtaining messages."
+  },
+  {
+    "type": "import",
+    "value": "from datetime import datetime"
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize the Chat with an attribute users, which is an empty dictionary."
+  },
+  {
+    "type": "field",
+    "value": "users"
+  },
+  {
+    "type": "field start value",
+    "value": "{}"
+  },
+  {
+    "type": "method",
+    "value": "add_user"
+  },
+  {
+    "type": "add_user parameter",
+    "value": "username"
+  },
+  {
+    "type": "add_user parameter doc",
+    "value": "The user's name, str."
+  },
+  {
+    "type": "add_user return",
+    "value": "If the user is already in the Chat, returns False, otherwise, returns True."
+  },
+  {
+    "type": "add_user behaviour",
+    "value": "Add a new user to the Chat."
+  },
+  {
+    "type": "add_user example",
+    "value": ">>> chat = Chat()"
+  },
+  {
+    "type": "add_user example",
+    "value": ">>> chat.add_user('John')"
+  },
+  {
+    "type": "add_user example",
+    "value": "True"
+  },
+  {
+    "type": "add_user example",
+    "value": "self.users = {'John': []}"
+  },
+  {
+    "type": "add_user example",
+    "value": ">>> chat.add_user('John')"
+  },
+  {
+    "type": "add_user example",
+    "value": "False"
+  },
+  {
+    "type": "method",
+    "value": "remove_user"
+  },
+  {
+    "type": "remove_user parameter",
+    "value": "username"
+  },
+  {
+    "type": "remove_user parameter doc",
+    "value": "The user's name, str."
+  },
+  {
+    "type": "remove_user return",
+    "value": "If the user is already in the Chat, returns True, otherwise, returns False."
+  },
+  {
+    "type": "remove_user behaviour",
+    "value": "Remove a user from the Chat."
+  },
+  {
+    "type": "remove_user example",
+    "value": ">>> chat = Chat()"
+  },
+  {
+    "type": "remove_user example",
+    "value": ">>> chat.users = {'John': []}"
+  },
+  {
+    "type": "remove_user example",
+    "value": ">>> chat.remove_user('John')"
+  },
+  {
+    "type": "remove_user example",
+    "value": "True"
+  },
+  {
+    "type": "remove_user example",
+    "value": ">>> chat.remove_user('John')"
+  },
+  {
+    "type": "remove_user example",
+    "value": "False"
+  },
+  {
+    "type": "method",
+    "value": "send_message"
+  },
+  {
+    "type": "send_message parameter",
+    "value": "sender"
+  },
+  {
+    "type": "send_message parameter doc",
+    "value": "The sender's name, str."
+  },
+  {
+    "type": "send_message parameter",
+    "value": "receiver"
+  },
+  {
+    "type": "send_message parameter doc",
+    "value": "The receiver's name, str."
+  },
+  {
+    "type": "send_message parameter",
+    "value": "message"
+  },
+  {
+    "type": "send_message parameter doc",
+    "value": "The message, str."
+  },
+  {
+    "type": "send_message return",
+    "value": "If the sender or the receiver is not in the Chat, returns False, otherwise, returns True."
+  },
+  {
+    "type": "send_message behaviour",
+    "value": "Send a message from a user to another user."
+  },
+  {
+    "type": "send_message example",
+    "value": ">>> chat = Chat()"
+  },
+  {
+    "type": "send_message example",
+    "value": ">>> chat.users = {'John': [], 'Mary': []}"
+  },
+  {
+    "type": "send_message example",
+    "value": ">>> chat.send_message('John', 'Mary', 'Hello')"
+  },
+  {
+    "type": "send_message example",
+    "value": "True"
+  },
+  {
+    "type": "send_message example",
+    "value": ">>> chat.send_message('John', 'Tom', 'Hello')"
+  },
+  {
+    "type": "send_message example",
+    "value": "False"
+  },
+  {
+    "type": "method",
+    "value": "get_messages"
+  },
+  {
+    "type": "get_messages parameter",
+    "value": "username"
+  },
+  {
+    "type": "get_messages parameter doc",
+    "value": "The user's name, str."
+  },
+  {
+    "type": "get_messages return",
+    "value": "A list of messages, each message is a dictionary with keys 'sender', 'receiver', 'message', 'timestamp'."
+  },
+  {
+    "type": "get_messages behaviour",
+    "value": "Get all the messages of a user from the Chat."
+  },
+  {
+    "type": "get_messages example",
+    "value": ">>> chat = Chat()"
+  },
+  {
+    "type": "get_messages example",
+    "value": ">>> chat.users = {'John': [{'sender': 'John', 'receiver': 'Mary', 'message': 'Hello', 'timestamp': '2023-01-01 00:00:00'}]}"
+  },
+  {
+    "type": "get_messages example",
+    "value": ">>> chat.get_messages('John')"
+  },
+  {
+    "type": "get_messages example",
+    "value": "[{'sender': 'John', 'receiver': 'Mary', 'message': 'Hello', 'timestamp': '2023-01-01 00:00:00'}]"
+  },
+  {
+    "type": "get_messages example",
+    "value": ">>> chat.get_messages('Mary')"
+  },
+  {
+    "type": "get_messages example",
+    "value": "[]"
+  }
+]

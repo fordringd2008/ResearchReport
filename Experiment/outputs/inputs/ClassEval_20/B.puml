@@ -1,0 +1,66 @@
+@startuml
+class Chat {
+  + users = {}
+  --
+  + <<create>> Chat()
+  + add_user(username)
+  + remove_user(username)
+  + send_message(sender, receiver, message)
+  + get_messages(username)
+}
+note top of Chat
+  Purpose: This is a chat class with the functions of adding users, removing users, sending messages, and obtaining messages.
+  Imports: from datetime import datetime
+  Constructor: Initialize the Chat with an attribute users, which is an empty dictionary.
+end note
+note right of Chat::add_user
+  username: The user's name, str.
+  returns: If the user is already in the Chat, returns False, otherwise, returns True.
+  behaviour: Add a new user to the Chat.
+  examples:
+    >>> chat = Chat()
+    >>> chat.add_user('John')
+    True
+    self.users = {'John': []}
+    >>> chat.add_user('John')
+    False
+end note
+note right of Chat::remove_user
+  username: The user's name, str.
+  returns: If the user is already in the Chat, returns True, otherwise, returns False.
+  behaviour: Remove a user from the Chat.
+  examples:
+    >>> chat = Chat()
+    >>> chat.users = {'John': []}
+    >>> chat.remove_user('John')
+    True
+    >>> chat.remove_user('John')
+    False
+end note
+note right of Chat::send_message
+  sender: The sender's name, str.
+  receiver: The receiver's name, str.
+  message: The message, str.
+  returns: If the sender or the receiver is not in the Chat, returns False, otherwise, returns True.
+  behaviour: Send a message from a user to another user.
+  examples:
+    >>> chat = Chat()
+    >>> chat.users = {'John': [], 'Mary': []}
+    >>> chat.send_message('John', 'Mary', 'Hello')
+    True
+    >>> chat.send_message('John', 'Tom', 'Hello')
+    False
+end note
+note right of Chat::get_messages
+  username: The user's name, str.
+  returns: A list of messages, each message is a dictionary with keys 'sender', 'receiver', 'message', 'timestamp'.
+  behaviour: Get all the messages of a user from the Chat.
+  examples:
+    >>> chat = Chat()
+    >>> chat.users = {'John': [{'sender': 'John', 'receiver': 'Mary', 'message': 'Hello', 'timestamp': '2023-01-01 00:00:00'}]}
+    >>> chat.get_messages('John')
+    [{'sender': 'John', 'receiver': 'Mary', 'message': 'Hello', 'timestamp': '2023-01-01 00:00:00'}]
+    >>> chat.get_messages('Mary')
+    []
+end note
+@enduml

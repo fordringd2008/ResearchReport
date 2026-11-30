@@ -1,0 +1,170 @@
+[
+  {
+    "type": "class name",
+    "value": "TextFileProcessor"
+  },
+  {
+    "type": "purpose",
+    "value": "The class handles reading, writing, and processing text files. It can read the file as JSON, read the raw text, write content to the file, and process the file by removing non-alphabetic characters."
+  },
+  {
+    "type": "import",
+    "value": "import json"
+  },
+  {
+    "type": "constructor parameter",
+    "value": "file_path"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "str"
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize the file path."
+  },
+  {
+    "type": "field",
+    "value": "file_path"
+  },
+  {
+    "type": "field start value",
+    "value": "file_path"
+  },
+  {
+    "type": "method",
+    "value": "read_file_as_json"
+  },
+  {
+    "type": "read_file_as_json behaviour",
+    "value": "Read the self.file_path file as json format. if the file content doesn't obey json format, the code will raise error. :return data: dict if the file is stored as json format, or str/int/float.. according to the file content otherwise."
+  },
+  {
+    "type": "read_file_as_json example",
+    "value": ">>> textFileProcessor = TextFileProcessor('test.json')"
+  },
+  {
+    "type": "read_file_as_json example",
+    "value": ">>> textFileProcessor.read_file_as_json()"
+  },
+  {
+    "type": "read_file_as_json example",
+    "value": "{'name': 'test', 'age': 12}"
+  },
+  {
+    "type": "read_file_as_json example",
+    "value": ">>> type(textFileProcessor.read_file_as_json())"
+  },
+  {
+    "type": "read_file_as_json example",
+    "value": "<class 'dict'>"
+  },
+  {
+    "type": "method",
+    "value": "read_file"
+  },
+  {
+    "type": "read_file return",
+    "value": "the same return as the read() method"
+  },
+  {
+    "type": "read_file behaviour",
+    "value": "Read the return the content of self.file_path file."
+  },
+  {
+    "type": "read_file example",
+    "value": ">>> textFileProcessor = TextFileProcessor('test.json')"
+  },
+  {
+    "type": "read_file example",
+    "value": ">>> textFileProcessor.read_file()"
+  },
+  {
+    "type": "read_file example",
+    "value": "'{"
+  },
+  {
+    "type": "read_file example",
+    "value": "\"name\": \"test\","
+  },
+  {
+    "type": "read_file example",
+    "value": "\"age\": 12"
+  },
+  {
+    "type": "read_file example",
+    "value": "}'"
+  },
+  {
+    "type": "method",
+    "value": "write_file"
+  },
+  {
+    "type": "write_file parameter",
+    "value": "content"
+  },
+  {
+    "type": "write_file parameter doc",
+    "value": "any content"
+  },
+  {
+    "type": "write_file behaviour",
+    "value": "Write content into the self.file_path file, and overwrite if the file has already existed."
+  },
+  {
+    "type": "write_file example",
+    "value": ">>> textFileProcessor = TextFileProcessor('test.json')"
+  },
+  {
+    "type": "write_file example",
+    "value": ">>> textFileProcessor.write_file('Hello world!')"
+  },
+  {
+    "type": "write_file example",
+    "value": ">>> textFileProcessor.read_file()"
+  },
+  {
+    "type": "write_file example",
+    "value": "'Hello world!'"
+  },
+  {
+    "type": "method",
+    "value": "process_file"
+  },
+  {
+    "type": "process_file behaviour",
+    "value": "Read the self.file_path file and filter out non-alphabetic characters from the content string. Overwrite the after-processed data into the same self.file_path file."
+  },
+  {
+    "type": "process_file example",
+    "value": ">>> textFileProcessor = TextFileProcessor('test.json')"
+  },
+  {
+    "type": "process_file example",
+    "value": ">>> textFileProcessor.read_file()"
+  },
+  {
+    "type": "process_file example",
+    "value": "'{"
+  },
+  {
+    "type": "process_file example",
+    "value": "\"name\": \"test\","
+  },
+  {
+    "type": "process_file example",
+    "value": "\"age\": 12"
+  },
+  {
+    "type": "process_file example",
+    "value": "}'"
+  },
+  {
+    "type": "process_file example",
+    "value": ">>> textFileProcessor.process_file()"
+  },
+  {
+    "type": "process_file example",
+    "value": "'nametestage'"
+  }
+]

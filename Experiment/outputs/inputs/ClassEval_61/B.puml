@@ -1,0 +1,102 @@
+@startuml
+class MusicPlayer {
+  + playlist = []
+  + current_song = None
+  + volume = 50
+  --
+  + <<create>> MusicPlayer()
+  + add_song(song)
+  + remove_song(song)
+  + play()
+  + stop()
+  + switch_song()
+  + previous_song()
+  + set_volume(volume)
+  + shuffle()
+}
+note top of MusicPlayer
+  Purpose: This is a class as a music player that provides to play, stop, add songs, remove songs, set volume, shuffle, and switch to the next or previous song.
+  Imports: import random
+  Constructor: Initializes the music player with an empty playlist, no current song, and a default volume of 50.
+end note
+note right of MusicPlayer::add_song
+  song: The song to add to the playlist, str.
+  returns: nothing stated
+  behaviour: Adds a song to the playlist.
+  examples:
+    >>> musicPlayer = MusicPlayer()
+    >>> musicPlayer.add_song("song1")
+    >>> musicPlayer.playlist
+    ['song1']
+end note
+note right of MusicPlayer::remove_song
+  song: The song to remove from the playlist, str.
+  returns: nothing stated
+  behaviour: Removes a song from the playlist.
+  examples:
+    >>> musicPlayer = MusicPlayer()
+    >>> musicPlayer.playlist = ["song1", "song2"]
+    >>> musicPlayer.remove_song("song1")
+    >>> musicPlayer.playlist
+    ['song2']
+end note
+note right of MusicPlayer::play
+  returns: The current song in the playlist, or False if there is no current song.
+  behaviour: Plays the current song in the playlist.
+  examples:
+    >>> musicPlayer = MusicPlayer()
+    >>> musicPlayer.playlist = ["song1", "song2"]
+    >>> musicPlayer.current_song = "song1"
+    >>> musicPlayer.play()
+    'song1'
+end note
+note right of MusicPlayer::stop
+  returns: True if the current song was stopped, False if there was no current song.
+  behaviour: Stops the current song in the playlist.
+  examples:
+    >>> musicPlayer = MusicPlayer()
+    >>> musicPlayer.playlist = ["song1", "song2"]
+    >>> musicPlayer.current_song = "song1"
+    >>> musicPlayer.stop()
+    True
+end note
+note right of MusicPlayer::switch_song
+  returns: True if the next song was switched to, False if there was no next song.
+  behaviour: Switches to the next song in the playlist.
+  examples:
+    >>> musicPlayer = MusicPlayer()
+    >>> musicPlayer.playlist = ["song1", "song2"]
+    >>> musicPlayer.current_song = "song1"
+    >>> musicPlayer.switch_song()
+    True
+end note
+note right of MusicPlayer::previous_song
+  returns: True if the previous song was switched to, False if there was no previous song.
+  behaviour: Switches to the previous song in the playlist.
+  examples:
+    >>> musicPlayer = MusicPlayer()
+    >>> musicPlayer.playlist = ["song1", "song2"]
+    >>> musicPlayer.current_song = "song2"
+    >>> musicPlayer.previous_song()
+    True
+end note
+note right of MusicPlayer::set_volume
+  volume: The volume to set the music player to,int.
+  returns: True if the volume was set, False if the volume was invalid.
+  behaviour: Sets the volume of the music player,ifthe volume is between 0 and 100 is valid.
+  examples:
+    >>> musicPlayer = MusicPlayer()
+    >>> musicPlayer.set_volume(50)
+    >>> musicPlayer.volume
+    50
+end note
+note right of MusicPlayer::shuffle
+  returns: True if the playlist was shuffled, False if the playlist was empty.
+  behaviour: Shuffles the playlist.
+  examples:
+    >>> musicPlayer = MusicPlayer()
+    >>> musicPlayer.playlist = ["song1", "song2"]
+    >>> musicPlayer.shuffle()
+    True
+end note
+@enduml

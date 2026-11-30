@@ -1,0 +1,66 @@
+[
+  {
+    "type": "class name",
+    "value": "Interpolation"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class that implements the Linear interpolation operation of one-dimensional and two-dimensional data"
+  },
+  {
+    "type": "method",
+    "value": "interpolate_1d"
+  },
+  {
+    "type": "interpolate_1d parameter",
+    "value": "x"
+  },
+  {
+    "type": "interpolate_1d parameter doc",
+    "value": "The x-coordinate of the data point, list."
+  },
+  {
+    "type": "interpolate_1d parameter",
+    "value": "y"
+  },
+  {
+    "type": "interpolate_1d parameter doc",
+    "value": "The y-coordinate of the data point, list."
+  },
+  {
+    "type": "interpolate_1d parameter",
+    "value": "x_interp"
+  },
+  {
+    "type": "interpolate_1d parameter doc",
+    "value": "The x-coordinate of the interpolation point, list."
+  },
+  {
+    "type": "interpolate_1d return",
+    "value": "The y-coordinate of the interpolation point, list."
+  },
+  {
+    "type": "interpolate_1d behaviour",
+    "value": "Linear interpolation of one-dimensional data"
+  },
+  {
+    "type": "interpolate_1d example",
+    "value": ">>> interpolation = Interpolation()"
+  },
+  {
+    "type": "interpolate_1d example",
+    "value": ">>> interpolation.interpolate_1d([1, 2, 3], [1, 2, 3], [1.5, 2.5])"
+  },
+  {
+    "type": "interpolate_1d example",
+    "value": "[1.5, 2.5]"
+  },
+  {
+    "type": "method",
+    "value": "interpolate_2d"
+  },
+  {
+    "type": "interpolate_2d behaviour",
+    "value": "@staticmethod\n    def interpolate_2d(x, y, z, x_interp, y_interp):\n        ”“”\n        Linear interpolation of two-dimensional data\n        :param x: The x-coordinate of the data point, list.\n        :param y: The y-coordinate of the data point, list.\n        :param z: The z-coordinate of the data point, list.\n        :param x_interp: The x-coordinate of the interpolation point, list.\n        :param y_interp: The y-coordinate of the interpolation point, list.\n        :return: The z-coordinate of the interpolation point, list.\n        >>> interpolation = Interpolation()\n        >>> interpolation.interpolate_2d([1, 2, 3], [1, 2, 3], [[1, 2, 3], [4, 5, 6], [7, 8, 9]], [1.5, 2.5], [1.5, 2.5])\n        [3.0, 7.0]\n\n        ”“”"
+  }
+]

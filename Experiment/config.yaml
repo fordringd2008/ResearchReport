@@ -1,0 +1,48 @@
+# ---------------------------------------------------------------
+# Experiment settings. Change values here, not in the scripts.
+# ---------------------------------------------------------------
+
+# Where ClassEval comes from. If the download fails, download the file
+# by hand from the GitHub page and save it as data/ClassEval_data.json
+classeval_url: "https://raw.githubusercontent.com/FudanSELab/ClassEval/master/data/ClassEval_data.json"
+classeval_file: "data/ClassEval_data.json"
+
+# Sampling (3-day plan: 50 tasks, fixed seed so others can repeat it)
+sample_size: 50
+random_seed: 2026
+# Number of tasks the two authors check by hand for information equivalence
+manual_check_size: 10
+
+# Input conditions (do not rename: the scripts and docs use these letters)
+#   A = natural-language text only
+#   B = UML class model (PlantUML) only
+#   C = A and B together
+#   D = pipeline: LLM turns A into a PlantUML model, then writes code from that model
+conditions: ["A", "B", "C", "D"]
+runs_per_condition: 3
+
+# LLM settings. Any OpenAI-compatible chat API works (OpenAI, DeepSeek,
+# OpenRouter, a local Ollama server ...). Put the API key in an environment
+# variable; never write the key in this file.
+llm:
+  provider: "openai_compatible"     # or "mock" for a smoke test without any API
+  base_url: "https://api.openai.com/v1"
+  api_key_env: "OPENAI_API_KEY"
+  model: "gpt-4o-mini"
+  temperature: 0.8
+  max_tokens: 4000
+  max_tokens_field: "max_tokens"   # use "max_completion_tokens" for OpenAI o-series models
+  timeout_seconds: 120
+  max_retries: 5
+  parallel_requests: 4              # lower this if you hit rate limits
+
+# Test runner
+test_timeout_seconds: 30
+
+# Output folders (relative to the Experiment folder)
+paths:
+  data: "data"
+  inputs: "outputs/inputs"
+  generations: "outputs/generations"
+  test_results: "outputs/test_results"
+  results: "outputs/results"

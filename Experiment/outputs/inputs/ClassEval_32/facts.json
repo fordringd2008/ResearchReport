@@ -1,0 +1,142 @@
+[
+  {
+    "type": "class name",
+    "value": "DecryptionUtils"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class that provides methods for decryption, including the Caesar cipher, Vigenere cipher, and Rail Fence cipher."
+  },
+  {
+    "type": "constructor parameter",
+    "value": "key"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "The key to use for decryption,str."
+  },
+  {
+    "type": "constructor description",
+    "value": "Initializes the decryption utility with a key."
+  },
+  {
+    "type": "field",
+    "value": "key"
+  },
+  {
+    "type": "field start value",
+    "value": "key"
+  },
+  {
+    "type": "method",
+    "value": "caesar_decipher"
+  },
+  {
+    "type": "caesar_decipher parameter",
+    "value": "ciphertext"
+  },
+  {
+    "type": "caesar_decipher parameter doc",
+    "value": "The ciphertext to decipher,str."
+  },
+  {
+    "type": "caesar_decipher parameter",
+    "value": "shift"
+  },
+  {
+    "type": "caesar_decipher parameter doc",
+    "value": "The shift to use for decryption,int."
+  },
+  {
+    "type": "caesar_decipher return",
+    "value": "The deciphered plaintext,str."
+  },
+  {
+    "type": "caesar_decipher behaviour",
+    "value": "Deciphers the given ciphertext using the Caesar cipher"
+  },
+  {
+    "type": "caesar_decipher example",
+    "value": ">>> d = DecryptionUtils('key')"
+  },
+  {
+    "type": "caesar_decipher example",
+    "value": ">>> d.caesar_decipher('ifmmp', 1)"
+  },
+  {
+    "type": "caesar_decipher example",
+    "value": "'hello'"
+  },
+  {
+    "type": "method",
+    "value": "vigenere_decipher"
+  },
+  {
+    "type": "vigenere_decipher parameter",
+    "value": "ciphertext"
+  },
+  {
+    "type": "vigenere_decipher parameter doc",
+    "value": "The ciphertext to decipher,str."
+  },
+  {
+    "type": "vigenere_decipher return",
+    "value": "The deciphered plaintext,str."
+  },
+  {
+    "type": "vigenere_decipher behaviour",
+    "value": "Deciphers the given ciphertext using the Vigenere cipher"
+  },
+  {
+    "type": "vigenere_decipher example",
+    "value": ">>> d = DecryptionUtils('key')"
+  },
+  {
+    "type": "vigenere_decipher example",
+    "value": ">>> d.vigenere_decipher('ifmmp')"
+  },
+  {
+    "type": "vigenere_decipher example",
+    "value": "'ybocl'"
+  },
+  {
+    "type": "method",
+    "value": "rail_fence_decipher"
+  },
+  {
+    "type": "rail_fence_decipher parameter",
+    "value": "encrypted_text"
+  },
+  {
+    "type": "rail_fence_decipher parameter doc",
+    "value": "The ciphertext to decipher,str."
+  },
+  {
+    "type": "rail_fence_decipher parameter",
+    "value": "rails"
+  },
+  {
+    "type": "rail_fence_decipher parameter doc",
+    "value": "The number of rails to use for decryption,int."
+  },
+  {
+    "type": "rail_fence_decipher return",
+    "value": "The deciphered plaintext,str."
+  },
+  {
+    "type": "rail_fence_decipher behaviour",
+    "value": "Deciphers the given ciphertext using the Rail Fence cipher"
+  },
+  {
+    "type": "rail_fence_decipher example",
+    "value": ">>> d = DecryptionUtils('key')"
+  },
+  {
+    "type": "rail_fence_decipher example",
+    "value": ">>> d.rail_fence_decipher('Hoo!el,Wrdl l', 3)"
+  },
+  {
+    "type": "rail_fence_decipher example",
+    "value": "'Hello, World!'"
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "type": "class name",
+    "value": "AccessGatewayFilter"
+  },
+  {
+    "type": "purpose",
+    "value": "This class is a filter used for accessing gateway filtering, primarily for authentication and access log recording."
+  },
+  {
+    "type": "import",
+    "value": "import logging"
+  },
+  {
+    "type": "import",
+    "value": "import datetime"
+  },
+  {
+    "type": "method",
+    "value": "filter"
+  },
+  {
+    "type": "filter parameter",
+    "value": "request"
+  },
+  {
+    "type": "filter parameter doc",
+    "value": "dict, the incoming request details"
+  },
+  {
+    "type": "filter return",
+    "value": "bool, True if the request is allowed, False otherwise"
+  },
+  {
+    "type": "filter behaviour",
+    "value": "Filter the incoming request based on certain rules and conditions."
+  },
+  {
+    "type": "filter example",
+    "value": ">>> filter = AccessGatewayFilter()"
+  },
+  {
+    "type": "filter example",
+    "value": ">>> filter.filter({'path': '/login', 'method': 'POST'})"
+  },
+  {
+    "type": "filter example",
+    "value": "True"
+  },
+  {
+    "type": "method",
+    "value": "is_start_with"
+  },
+  {
+    "type": "is_start_with parameter",
+    "value": "request_uri"
+  },
+  {
+    "type": "is_start_with parameter doc",
+    "value": "str, the URI of the request"
+  },
+  {
+    "type": "is_start_with return",
+    "value": "bool, True if the URI starts with certain prefixes, False otherwise"
+  },
+  {
+    "type": "is_start_with behaviour",
+    "value": "Check if the request URI starts with certain prefixes. Currently, the prefixes being checked are \"/api\" and \"/login\"."
+  },
+  {
+    "type": "is_start_with example",
+    "value": ">>> filter = AccessGatewayFilter()"
+  },
+  {
+    "type": "is_start_with example",
+    "value": ">>> filter.is_start_with('/api/data')"
+  },
+  {
+    "type": "is_start_with example",
+    "value": "True"
+  },
+  {
+    "type": "method",
+    "value": "get_jwt_user"
+  },
+  {
+    "type": "get_jwt_user parameter",
+    "value": "request"
+  },
+  {
+    "type": "get_jwt_user parameter doc",
+    "value": "dict, the incoming request details"
+  },
+  {
+    "type": "get_jwt_user return",
+    "value": "dict or None, the user information if the token is valid, None otherwise"
+  },
+  {
+    "type": "get_jwt_user behaviour",
+    "value": "Get the user information from the JWT token in the request."
+  },
+  {
+    "type": "get_jwt_user example",
+    "value": ">>> filter = AccessGatewayFilter()"
+  },
+  {
+    "type": "get_jwt_user example",
+    "value": ">>> filter.get_jwt_user({'headers': {'Authorization': {'user': {'name': 'user1'}, 'jwt': 'user1'+str(datetime.date.today())}}})"
+  },
+  {
+    "type": "get_jwt_user example",
+    "value": "{'user': {'name': 'user1'}"
+  },
+  {
+    "type": "method",
+    "value": "set_current_user_info_and_log"
+  },
+  {
+    "type": "set_current_user_info_and_log parameter",
+    "value": "user"
+  },
+  {
+    "type": "set_current_user_info_and_log parameter doc",
+    "value": "dict, the user information"
+  },
+  {
+    "type": "set_current_user_info_and_log return",
+    "value": "None"
+  },
+  {
+    "type": "set_current_user_info_and_log behaviour",
+    "value": "Set the current user information and log the access."
+  },
+  {
+    "type": "set_current_user_info_and_log example",
+    "value": ">>> filter = AccessGatewayFilter()"
+  },
+  {
+    "type": "set_current_user_info_and_log example",
+    "value": ">>> user = {'name': 'user1', 'address': '127.0.0.1'}"
+  },
+  {
+    "type": "set_current_user_info_and_log example",
+    "value": ">>> filter.set_current_user_info_and_log(user)"
+  }
+]

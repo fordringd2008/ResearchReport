@@ -1,0 +1,234 @@
+[
+  {
+    "type": "class name",
+    "value": "SQLGenerator"
+  },
+  {
+    "type": "purpose",
+    "value": "This class generates SQL statements for common operations on a table, such as SELECT, INSERT, UPDATE, and DELETE."
+  },
+  {
+    "type": "constructor parameter",
+    "value": "table_name"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "str"
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize the table name."
+  },
+  {
+    "type": "field",
+    "value": "table_name"
+  },
+  {
+    "type": "field start value",
+    "value": "table_name"
+  },
+  {
+    "type": "method",
+    "value": "select"
+  },
+  {
+    "type": "select parameter",
+    "value": "fields"
+  },
+  {
+    "type": "select default",
+    "value": "None"
+  },
+  {
+    "type": "select parameter doc",
+    "value": "list, optional. Default is None. The list of fields to be queried."
+  },
+  {
+    "type": "select parameter",
+    "value": "condition"
+  },
+  {
+    "type": "select default",
+    "value": "None"
+  },
+  {
+    "type": "select parameter doc",
+    "value": "str, optional. Default is None. The condition expression for the query."
+  },
+  {
+    "type": "select return",
+    "value": "str. The generated SQL statement."
+  },
+  {
+    "type": "select behaviour",
+    "value": "Generates a SELECT SQL statement based on the specified fields and conditions."
+  },
+  {
+    "type": "select example",
+    "value": ">>> sql = SQLGenerator('table1')"
+  },
+  {
+    "type": "select example",
+    "value": ">>> sql.select(['field1', 'field2'], 'filed3 = value1')"
+  },
+  {
+    "type": "select example",
+    "value": "'SELECT field1, field2 FROM table1 WHERE filed3 = value1;'"
+  },
+  {
+    "type": "method",
+    "value": "insert"
+  },
+  {
+    "type": "insert parameter",
+    "value": "data"
+  },
+  {
+    "type": "insert parameter doc",
+    "value": "dict. The data to be inserted, in dictionary form where keys are field names and values are field values."
+  },
+  {
+    "type": "insert return",
+    "value": "str. The generated SQL statement."
+  },
+  {
+    "type": "insert behaviour",
+    "value": "Generates an INSERT SQL statement based on the given data."
+  },
+  {
+    "type": "insert example",
+    "value": ">>> sql.insert({'key1': 'value1', 'key2': 'value2'})"
+  },
+  {
+    "type": "insert example",
+    "value": "\"INSERT INTO table1 (key1, key2) VALUES ('value1', 'value2');\""
+  },
+  {
+    "type": "method",
+    "value": "update"
+  },
+  {
+    "type": "update parameter",
+    "value": "data"
+  },
+  {
+    "type": "update parameter doc",
+    "value": "dict. The data to be updated, in dictionary form where keys are field names and values are new field values."
+  },
+  {
+    "type": "update parameter",
+    "value": "condition"
+  },
+  {
+    "type": "update parameter doc",
+    "value": "str. The condition expression for the update."
+  },
+  {
+    "type": "update return",
+    "value": "str. The generated SQL statement."
+  },
+  {
+    "type": "update behaviour",
+    "value": "Generates an UPDATE SQL statement based on the given data and condition."
+  },
+  {
+    "type": "update example",
+    "value": ">>> sql.update({'field1': 'new_value1', 'field2': 'new_value2'}, \"field3 = value1\")"
+  },
+  {
+    "type": "update example",
+    "value": "\"UPDATE table1 SET field1 = 'new_value1', field2 = 'new_value2' WHERE field3 = value1;\""
+  },
+  {
+    "type": "method",
+    "value": "delete"
+  },
+  {
+    "type": "delete parameter",
+    "value": "condition"
+  },
+  {
+    "type": "delete parameter doc",
+    "value": "str. The condition expression for the delete."
+  },
+  {
+    "type": "delete return",
+    "value": "str. The generated SQL statement."
+  },
+  {
+    "type": "delete behaviour",
+    "value": "Generates a DELETE SQL statement based on the given condition."
+  },
+  {
+    "type": "delete example",
+    "value": ">>> sql.delete(\"field1 = value1\")"
+  },
+  {
+    "type": "delete example",
+    "value": "'DELETE FROM table1 WHERE field1 = value1;'"
+  },
+  {
+    "type": "method",
+    "value": "select_female_under_age"
+  },
+  {
+    "type": "select_female_under_age parameter",
+    "value": "age"
+  },
+  {
+    "type": "select_female_under_age parameter doc",
+    "value": "int. The specified age."
+  },
+  {
+    "type": "select_female_under_age return",
+    "value": "str. The generated SQL statement."
+  },
+  {
+    "type": "select_female_under_age behaviour",
+    "value": "Generates a SQL statement to select females under a specified age."
+  },
+  {
+    "type": "select_female_under_age example",
+    "value": ">>> sql.select_female_under_age(30)"
+  },
+  {
+    "type": "select_female_under_age example",
+    "value": "\"SELECT * FROM table1 WHERE age < 30 AND gender = 'female';\""
+  },
+  {
+    "type": "method",
+    "value": "select_by_age_range"
+  },
+  {
+    "type": "select_by_age_range parameter",
+    "value": "min_age"
+  },
+  {
+    "type": "select_by_age_range parameter doc",
+    "value": "int. The minimum age."
+  },
+  {
+    "type": "select_by_age_range parameter",
+    "value": "max_age"
+  },
+  {
+    "type": "select_by_age_range parameter doc",
+    "value": "int. The maximum age."
+  },
+  {
+    "type": "select_by_age_range return",
+    "value": "str. The generated SQL statement."
+  },
+  {
+    "type": "select_by_age_range behaviour",
+    "value": "Generates a SQL statement to select records within a specified age range."
+  },
+  {
+    "type": "select_by_age_range example",
+    "value": ">>> sql.select_by_age_range(20, 30)"
+  },
+  {
+    "type": "select_by_age_range example",
+    "value": "'SELECT * FROM table1 WHERE age BETWEEN 20 AND 30;'"
+  }
+]

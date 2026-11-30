@@ -1,0 +1,79 @@
+Requirements for the Python class `AssessmentSystem`
+
+1. Purpose
+This is a class as an student assessment system, which supports add student, add course score, calculate GPA, and other functions for students and courses.
+
+2. Imports the code may use
+- none
+
+3. Creating an object
+The constructor takes no parameters.
+Initialize the students dict in assessment system.
+When an object is created, it sets up these attributes:
+- `students`, starting value: {}
+
+4. Methods
+
+4.1 Method `add_student`
+Parameters:
+- `name`: str, student name
+- `grade`: int, student grade
+- `major`: str, student major
+Returns: nothing stated
+Behaviour: Add a new student into self.students dict
+Examples:
+    >>> system.add_student('student 1', 3, 'SE')
+    >>> system.students
+    {'student 1': {'name': 'student 1', 'grade': 3, 'major': 'SE', 'courses': {}}}
+
+4.2 Method `add_course_score`
+Parameters:
+- `name`: str, student name
+- `course`
+- `score`: int, cource score
+Returns: nothing stated
+Behaviour: Add score of specific course for student in self.students
+Examples:
+    >>> system.add_student('student 1', 3, 'SE')
+    >>> system.add_course_score('student 1', 'math', 94)
+    >>> system.students
+    {'student 1': {'name': 'student 1', 'grade': 3, 'major': 'SE', 'courses': {'math': 94}}}
+
+4.3 Method `get_gpa`
+Parameters:
+- `name`: str, student name
+Returns: if name is in students and this students have courses grade, return average grade(float)
+Behaviour: Get average grade of one student. or None otherwise
+Examples:
+    >>> system.add_student('student 1', 3, 'SE')
+    >>> system.add_course_score('student 1', 'math', 94)
+    >>> system.add_course_score('student 1', 'Computer Network', 92)
+    >>> system.get_gpa('student 1')
+    93.0
+
+4.4 Method `get_all_students_with_fail_course`
+Parameters: none
+Returns: list of str ,student name
+Behaviour: Get all students who have any score blow 60
+Examples:
+    >>> system.add_course_score('student 1', 'Society', 59)
+    >>> system.get_all_students_with_fail_course()
+    ['student 1']
+
+4.5 Method `get_course_average`
+Parameters:
+- `course`: str, course name
+Returns: float, average scores of this course if anyone have score of this course, or None if nobody have records.
+Behaviour: Get the average score of a specific course.
+
+4.6 Method `get_top_student`
+Parameters: none
+Returns: str, name of student whose gpa is highest
+Behaviour: Calculate every student's gpa with get_gpa method, and find the student with highest gpa
+Examples:
+    >>> system.add_student('student 1', 3, 'SE')
+    >>> system.add_student('student 2', 2, 'SE')
+    >>> system.add_course_score('student 1', 'Computer Network', 92)
+    >>> system.add_course_score('student 2', 'Computer Network', 97)
+    >>> system.get_top_student()
+    'student 2'

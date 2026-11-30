@@ -1,0 +1,314 @@
+[
+  {
+    "type": "class name",
+    "value": "MahjongConnect"
+  },
+  {
+    "type": "purpose",
+    "value": "MahjongConnect is a class representing a game board for Mahjong Connect with features like creating the board, checking valid moves, finding paths, removing icons, and checking if the game is over."
+  },
+  {
+    "type": "import",
+    "value": "import random"
+  },
+  {
+    "type": "constructor parameter",
+    "value": "BOARD_SIZE"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "list of two integer numbers, representing the number of rows and columns of the game board"
+  },
+  {
+    "type": "constructor parameter",
+    "value": "ICONS"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "list of string, representing the icons"
+  },
+  {
+    "type": "constructor description",
+    "value": "initialize the board size and the icon list, create the game board"
+  },
+  {
+    "type": "field",
+    "value": "BOARD_SIZE"
+  },
+  {
+    "type": "field start value",
+    "value": "BOARD_SIZE"
+  },
+  {
+    "type": "field",
+    "value": "ICONS"
+  },
+  {
+    "type": "field start value",
+    "value": "ICONS"
+  },
+  {
+    "type": "field",
+    "value": "board"
+  },
+  {
+    "type": "field start value",
+    "value": "self.create_board()"
+  },
+  {
+    "type": "method",
+    "value": "create_board"
+  },
+  {
+    "type": "create_board return",
+    "value": "2-dimensional list, the game board"
+  },
+  {
+    "type": "create_board behaviour",
+    "value": "create the game board with the given board size and icons"
+  },
+  {
+    "type": "create_board example",
+    "value": ">>> mc = MahjongConnect([4, 4], ['a', 'b', 'c'])"
+  },
+  {
+    "type": "create_board example",
+    "value": ">>> mc.create_board()"
+  },
+  {
+    "type": "create_board example",
+    "value": "mc.board = [['a', 'b', 'c', 'a'],"
+  },
+  {
+    "type": "create_board example",
+    "value": "['a', 'b', 'c', 'a'],"
+  },
+  {
+    "type": "create_board example",
+    "value": "['a', 'b', 'c', 'a'],"
+  },
+  {
+    "type": "create_board example",
+    "value": "['a', 'b', 'c', 'a']]"
+  },
+  {
+    "type": "method",
+    "value": "is_valid_move"
+  },
+  {
+    "type": "is_valid_move parameter",
+    "value": "pos1"
+  },
+  {
+    "type": "is_valid_move parameter doc",
+    "value": "position tuple(x, y) of the first icon"
+  },
+  {
+    "type": "is_valid_move parameter",
+    "value": "pos2"
+  },
+  {
+    "type": "is_valid_move parameter doc",
+    "value": "position tuple(x, y) of the second icon"
+  },
+  {
+    "type": "is_valid_move return",
+    "value": "True or False ,representing whether the move of two icons is valid"
+  },
+  {
+    "type": "is_valid_move behaviour",
+    "value": "check if the move of two icons is valid (i.e. positions are within the game board range, the two positions are not the same, the two positions have the same icon, and there is a valid path between the two positions)"
+  },
+  {
+    "type": "is_valid_move example",
+    "value": ">>> mc = MahjongConnect([4, 4], ['a', 'b', 'c'])"
+  },
+  {
+    "type": "is_valid_move example",
+    "value": "mc.board = [['a', 'b', 'c', 'a'],"
+  },
+  {
+    "type": "is_valid_move example",
+    "value": "['a', 'b', 'c', 'a'],"
+  },
+  {
+    "type": "is_valid_move example",
+    "value": "['a', 'b', 'c', 'a'],"
+  },
+  {
+    "type": "is_valid_move example",
+    "value": "['a', 'b', 'c', 'a']]"
+  },
+  {
+    "type": "is_valid_move example",
+    "value": ">>> mc.is_valid_move((0, 0), (1, 0))"
+  },
+  {
+    "type": "is_valid_move example",
+    "value": "True"
+  },
+  {
+    "type": "method",
+    "value": "has_path"
+  },
+  {
+    "type": "has_path parameter",
+    "value": "pos1"
+  },
+  {
+    "type": "has_path parameter doc",
+    "value": "position tuple(x, y) of the first icon"
+  },
+  {
+    "type": "has_path parameter",
+    "value": "pos2"
+  },
+  {
+    "type": "has_path parameter doc",
+    "value": "position tuple(x, y) of the second icon"
+  },
+  {
+    "type": "has_path return",
+    "value": "True or False ,representing whether there is a path between two icons"
+  },
+  {
+    "type": "has_path behaviour",
+    "value": "check if there is a path between two icons"
+  },
+  {
+    "type": "has_path example",
+    "value": ">>> mc = MahjongConnect([4, 4], ['a', 'b', 'c'])"
+  },
+  {
+    "type": "has_path example",
+    "value": "mc.board = [['a', 'b', 'c', 'a'],"
+  },
+  {
+    "type": "has_path example",
+    "value": "['a', 'b', 'c', 'a'],"
+  },
+  {
+    "type": "has_path example",
+    "value": "['a', 'b', 'c', 'a'],"
+  },
+  {
+    "type": "has_path example",
+    "value": "['a', 'b', 'c', 'a']]"
+  },
+  {
+    "type": "has_path example",
+    "value": ">>> mc.is_valid_move((0, 0), (1, 0))"
+  },
+  {
+    "type": "has_path example",
+    "value": "True"
+  },
+  {
+    "type": "method",
+    "value": "remove_icons"
+  },
+  {
+    "type": "remove_icons parameter",
+    "value": "pos1"
+  },
+  {
+    "type": "remove_icons parameter doc",
+    "value": "position tuple(x, y) of the first icon to be removed"
+  },
+  {
+    "type": "remove_icons parameter",
+    "value": "pos2"
+  },
+  {
+    "type": "remove_icons parameter doc",
+    "value": "position tuple(x, y) of the second icon to be removed"
+  },
+  {
+    "type": "remove_icons return",
+    "value": "None"
+  },
+  {
+    "type": "remove_icons behaviour",
+    "value": "remove the connected icons on the game board"
+  },
+  {
+    "type": "remove_icons example",
+    "value": ">>> mc = MahjongConnect([4, 4], ['a', 'b', 'c'])"
+  },
+  {
+    "type": "remove_icons example",
+    "value": "mc.board = [['a', 'b', 'c', 'a'],"
+  },
+  {
+    "type": "remove_icons example",
+    "value": "['a', 'b', 'c', 'a'],"
+  },
+  {
+    "type": "remove_icons example",
+    "value": "['a', 'b', 'c', 'a'],"
+  },
+  {
+    "type": "remove_icons example",
+    "value": "['a', 'b', 'c', 'a']]"
+  },
+  {
+    "type": "remove_icons example",
+    "value": ">>> mc.remove_icons((0, 0), (1, 0))"
+  },
+  {
+    "type": "remove_icons example",
+    "value": "mc.board = [[' ', 'b', 'c', 'a'],"
+  },
+  {
+    "type": "remove_icons example",
+    "value": "[' ', 'b', 'c', 'a'],"
+  },
+  {
+    "type": "remove_icons example",
+    "value": "['a', 'b', 'c', 'a'],"
+  },
+  {
+    "type": "remove_icons example",
+    "value": "['a', 'b', 'c', 'a']]"
+  },
+  {
+    "type": "method",
+    "value": "is_game_over"
+  },
+  {
+    "type": "is_game_over return",
+    "value": "True or False ,representing whether the game is over"
+  },
+  {
+    "type": "is_game_over behaviour",
+    "value": "Check if the game is over (i.e., if there are no more icons on the game board)"
+  },
+  {
+    "type": "is_game_over example",
+    "value": ">>> mc = MahjongConnect([4, 4] ['a', 'b', 'c'])"
+  },
+  {
+    "type": "is_game_over example",
+    "value": ">>> mc.board = [[' ', ' ', ' ', ' '],"
+  },
+  {
+    "type": "is_game_over example",
+    "value": ">>>         [' ', ' ', ' ', ' '],"
+  },
+  {
+    "type": "is_game_over example",
+    "value": ">>>         [' ', ' ', ' ', ' '],"
+  },
+  {
+    "type": "is_game_over example",
+    "value": ">>>         [' ', ' ', ' ', ' ']]"
+  },
+  {
+    "type": "is_game_over example",
+    "value": ">>> mc.is_game_over()"
+  },
+  {
+    "type": "is_game_over example",
+    "value": "True"
+  }
+]

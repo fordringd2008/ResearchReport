@@ -1,0 +1,47 @@
+@startuml
+class ShoppingCart {
+  + items = {}
+  --
+  + <<create>> ShoppingCart()
+  + add_item(item, price, quantity = 1)
+  + remove_item(item, quantity = 1)
+  + total_price()
+}
+note top of ShoppingCart
+  Purpose: This is a class that manages a shopping cart: adding and removing items and computing the total price.
+  Imports: none
+  Constructor: Initialize the items as an empty dictionary.
+end note
+note right of ShoppingCart::add_item
+  item: string, the name of the item
+  price: float, the price of one item
+  quantity: int, how many items to add
+  returns: None
+  behaviour: Add an item to the cart. If the item is already in the cart, update its price and quantity.
+  examples:
+    >>> cart = ShoppingCart()
+    >>> cart.add_item("apple", 1.0, 5)
+    >>> cart.items
+    {'apple': {'price': 1.0, 'quantity': 5}}
+end note
+note right of ShoppingCart::remove_item
+  item: string, the name of the item
+  quantity: int, how many items to remove
+  returns: bool, True if the item was in the cart, False otherwise
+  behaviour: Reduce the quantity of an item. Remove the item when its quantity reaches zero or less.
+  examples:
+    >>> cart = ShoppingCart()
+    >>> cart.add_item("apple", 1.0, 5)
+    >>> cart.remove_item("apple", 3)
+    True
+end note
+note right of ShoppingCart::total_price
+  returns: float, the sum of price times quantity, rounded to 2 decimals
+  behaviour: Compute the total price of all items in the cart.
+  examples:
+    >>> cart = ShoppingCart()
+    >>> cart.add_item("apple", 1.5, 2)
+    >>> cart.total_price()
+    3.0
+end note
+@enduml

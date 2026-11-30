@@ -1,0 +1,59 @@
+Requirements for the Python class `TriCalculator`
+
+1. Purpose
+The class allows to calculate trigonometric values, including cosine, sine, and tangent, using Taylor series approximations.
+
+2. Imports the code may use
+- from math import pi, fabs
+
+3. Creating an object
+The constructor takes no parameters.
+
+4. Methods
+
+4.1 Method `cos`
+Parameters:
+- `x`: float
+Returns: float
+Behaviour: Calculate the cos value of the x-degree angle
+Examples:
+    >>> tricalculator = TriCalculator()
+    >>> tricalculator.cos(60)
+    0.5
+
+4.2 Method `factorial`
+Parameters:
+- `a`: int
+Returns: int
+Behaviour: Calculate the factorial of a
+Examples:
+    >>> tricalculator.factorial(5)
+    120
+
+4.3 Method `taylor`
+Parameters:
+- `x`: int
+- `n`: int
+Returns: float
+Behaviour: Finding the n-order Taylor expansion value of cos (x/180 * pi)
+Examples:
+    >>> tricalculator.taylor(60, 50)
+    0.5000000000000001
+
+4.4 Method `sin`
+Parameters:
+- `x`: float
+Returns: float
+Behaviour: Calculate the sin value of the x-degree angle
+Examples:
+    >>> tricalculator.sin(30)
+    0.5
+
+4.5 Method `tan`
+Parameters:
+- `x`: float
+Returns: float
+Behaviour: Calculate the tan value of the x-degree angle
+Examples:
+    >>> tricalculator.tan(45)
+    1.0

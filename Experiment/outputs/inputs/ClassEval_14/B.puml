@@ -1,0 +1,68 @@
+@startuml
+class BookManagementDB {
+  + connection = sqlite3.connect(db_name)
+  + cursor = self.connection.cursor()
+  --
+  + <<create>> BookManagementDB(db_name)
+  + create_table()
+  + add_book(title, author)
+  + remove_book(book_id)
+  + borrow_book(book_id)
+  + return_book(book_id)
+  + search_books()
+}
+note top of BookManagementDB
+  Purpose: This is a database class as a book management system, used to handle the operations of adding, removing, updating, and searching books.
+  Imports: import sqlite3
+  Constructor: Initializes the class by creating a database connection and cursor, and creates the book table if it does not already exist
+  constructor db_name: str, the name of db file
+end note
+note right of BookManagementDB::create_table
+  returns: nothing stated
+  behaviour: Creates the book table in the database if it does not already exist.
+  examples:
+    >>> book_db = BookManagementDB("test.db")
+    >>> book_db.create_table()
+end note
+note right of BookManagementDB::add_book
+  title: str, book title
+  author: str, author name
+  returns: nothing stated
+  behaviour: Adds a book to the database with the specified title and author, setting its availability to 1 as free to borrow.
+  examples:
+    >>> book_db = BookManagementDB("test.db")
+    >>> book_db.create_table()
+    >>> book_db.add_book('book1', 'author')
+end note
+note right of BookManagementDB::remove_book
+  book_id: int
+  returns: nothing stated
+  behaviour: Removes a book from the database based on the given book ID.
+  examples:
+    >>> book_db = BookManagementDB("test.db")
+    >>> book_db.remove_book(1)
+end note
+note right of BookManagementDB::borrow_book
+  book_id: int
+  returns: nothing stated
+  behaviour: Marks a book as borrowed in the database based on the given book ID.
+  examples:
+    >>> book_db = BookManagementDB("test.db")
+    >>> book_db.borrow_book(1)
+end note
+note right of BookManagementDB::return_book
+  book_id: int
+  returns: nothing stated
+  behaviour: Marks a book as returned in the database based on the given book ID.
+  examples:
+    >>> book_db = BookManagementDB("test.db")
+    >>> book_db.return_book(1)
+end note
+note right of BookManagementDB::search_books
+  returns: nothing stated
+  behaviour: Retrieves all books from the database and returns their information. :return books: list[tuple], the information of all books in database
+  examples:
+    >>> book_db.search_books()
+    [(1, 'book1', 'author', 1)]
+end note
+@enduml

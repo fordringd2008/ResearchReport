@@ -1,0 +1,182 @@
+[
+  {
+    "type": "class name",
+    "value": "AreaCalculator"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class for calculating the area of different shapes, including circle, sphere, cylinder, sector and annulus."
+  },
+  {
+    "type": "import",
+    "value": "import math"
+  },
+  {
+    "type": "constructor parameter",
+    "value": "radius"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "float"
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize the radius for shapes."
+  },
+  {
+    "type": "field",
+    "value": "radius"
+  },
+  {
+    "type": "field start value",
+    "value": "radius"
+  },
+  {
+    "type": "method",
+    "value": "calculate_circle_area"
+  },
+  {
+    "type": "calculate_circle_area return",
+    "value": "area of circle, float"
+  },
+  {
+    "type": "calculate_circle_area behaviour",
+    "value": "calculate the area of circle based on self.radius"
+  },
+  {
+    "type": "calculate_circle_area example",
+    "value": ">>> areaCalculator = AreaCalculator(2)"
+  },
+  {
+    "type": "calculate_circle_area example",
+    "value": ">>> areaCalculator.calculate_circle_area()"
+  },
+  {
+    "type": "calculate_circle_area example",
+    "value": "12.566370614359172"
+  },
+  {
+    "type": "method",
+    "value": "calculate_sphere_area"
+  },
+  {
+    "type": "calculate_sphere_area return",
+    "value": "area of sphere, float"
+  },
+  {
+    "type": "calculate_sphere_area behaviour",
+    "value": "calculate the area of sphere based on self.radius"
+  },
+  {
+    "type": "calculate_sphere_area example",
+    "value": ">>> areaCalculator = AreaCalculator(2)"
+  },
+  {
+    "type": "calculate_sphere_area example",
+    "value": ">>> areaCalculator.calculate_sphere_area()"
+  },
+  {
+    "type": "calculate_sphere_area example",
+    "value": "50.26548245743669"
+  },
+  {
+    "type": "method",
+    "value": "calculate_cylinder_area"
+  },
+  {
+    "type": "calculate_cylinder_area parameter",
+    "value": "height"
+  },
+  {
+    "type": "calculate_cylinder_area parameter doc",
+    "value": "height of cylinder, float"
+  },
+  {
+    "type": "calculate_cylinder_area return",
+    "value": "area of cylinder, float"
+  },
+  {
+    "type": "calculate_cylinder_area behaviour",
+    "value": "calculate the area of cylinder based on self.radius and height"
+  },
+  {
+    "type": "calculate_cylinder_area example",
+    "value": ">>> areaCalculator = AreaCalculator(2)"
+  },
+  {
+    "type": "calculate_cylinder_area example",
+    "value": ">>> areaCalculator.calculate_cylinder_area(3)"
+  },
+  {
+    "type": "calculate_cylinder_area example",
+    "value": "62.83185307179586"
+  },
+  {
+    "type": "method",
+    "value": "calculate_sector_area"
+  },
+  {
+    "type": "calculate_sector_area parameter",
+    "value": "angle"
+  },
+  {
+    "type": "calculate_sector_area parameter doc",
+    "value": "angle of sector, float"
+  },
+  {
+    "type": "calculate_sector_area return",
+    "value": "area of sector, float"
+  },
+  {
+    "type": "calculate_sector_area behaviour",
+    "value": "calculate the area of sector based on self.radius and angle"
+  },
+  {
+    "type": "calculate_sector_area example",
+    "value": ">>> areaCalculator = AreaCalculator(2)"
+  },
+  {
+    "type": "calculate_sector_area example",
+    "value": ">>> areaCalculator.calculate_sector_area(math.pi)"
+  },
+  {
+    "type": "calculate_sector_area example",
+    "value": "6.283185307179586"
+  },
+  {
+    "type": "method",
+    "value": "calculate_annulus_area"
+  },
+  {
+    "type": "calculate_annulus_area parameter",
+    "value": "inner_radius"
+  },
+  {
+    "type": "calculate_annulus_area parameter doc",
+    "value": "inner radius of sector, float"
+  },
+  {
+    "type": "calculate_annulus_area parameter",
+    "value": "outer_radius"
+  },
+  {
+    "type": "calculate_annulus_area parameter doc",
+    "value": "outer radius of sector, float"
+  },
+  {
+    "type": "calculate_annulus_area return",
+    "value": "area of annulus, float"
+  },
+  {
+    "type": "calculate_annulus_area behaviour",
+    "value": "calculate the area of annulus based on inner_radius and out_radius"
+  },
+  {
+    "type": "calculate_annulus_area example",
+    "value": ">>> areaCalculator.calculate_annulus_area(2, 3)"
+  },
+  {
+    "type": "calculate_annulus_area example",
+    "value": "15.707963267948966"
+  }
+]

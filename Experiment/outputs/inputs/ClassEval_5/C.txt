@@ -1,0 +1,74 @@
+Text description:
+Requirements for the Python class `AutomaticGuitarSimulator`
+
+1. Purpose
+This class is an automatic guitar simulator that can interpret and play based on the input guitar sheet music.
+
+2. Imports the code may use
+- none
+
+3. Creating an object
+The constructor takes these parameters:
+- `text`: str, score to be played
+Initialize the score to be played
+When an object is created, it sets up these attributes:
+- `play_text`, starting value: text
+
+4. Methods
+
+4.1 Method `interpret`
+Parameters:
+- `display`: Bool, representing whether to print the interpreted score (default value False)
+Returns: list of dict, The dict includes two fields, Chord and Tune, which are letters and numbers, respectively. If the input is empty or contains only whitespace, an empty list is returned.
+Behaviour: Interpret the music score to be played
+Examples:
+    >>> context = AutomaticGuitarSimulator("C53231323 Em43231323 F43231323 G63231323")
+    >>> play_list = context.interpret(display = False)
+    [{'Chord': 'C', 'Tune': '53231323'}, {'Chord': 'Em', 'Tune': '43231323'}, {'Chord': 'F', 'Tune': '43231323'}, {'Chord': 'G', 'Tune': '63231323'}]
+
+4.2 Method `display`
+Parameters:
+- `key`: str, chord
+- `value`: str, play tune
+Returns: str
+Behaviour: Print out chord and play tune with following format: Normal Guitar Playing -- Chord: %s, Play Tune: %s
+Examples:
+    >>> context = AutomaticGuitarSimulator("C53231323 Em43231323 F43231323 G63231323")
+    >>> context.display("C", "53231323")
+    Normal Guitar Playing -- Chord: C, Play Tune: 53231323
+
+UML class model (PlantUML):
+@startuml
+class AutomaticGuitarSimulator {
+  + play_text = text
+  --
+  + <<create>> AutomaticGuitarSimulator(text)
+  + interpret(display = False)
+  + display(key, value)
+}
+note top of AutomaticGuitarSimulator
+  Purpose: This class is an automatic guitar simulator that can interpret and play based on the input guitar sheet music.
+  Imports: none
+  Constructor: Initialize the score to be played
+  constructor text: str, score to be played
+end note
+note right of AutomaticGuitarSimulator::interpret
+  display: Bool, representing whether to print the interpreted score
+  returns: list of dict, The dict includes two fields, Chord and Tune, which are letters and numbers, respectively. If the input is empty or contains only whitespace, an empty list is returned.
+  behaviour: Interpret the music score to be played
+  examples:
+    >>> context = AutomaticGuitarSimulator("C53231323 Em43231323 F43231323 G63231323")
+    >>> play_list = context.interpret(display = False)
+    [{'Chord': 'C', 'Tune': '53231323'}, {'Chord': 'Em', 'Tune': '43231323'}, {'Chord': 'F', 'Tune': '43231323'}, {'Chord': 'G', 'Tune': '63231323'}]
+end note
+note right of AutomaticGuitarSimulator::display
+  key: str, chord
+  value: str, play tune
+  returns: str
+  behaviour: Print out chord and play tune with following format: Normal Guitar Playing -- Chord: %s, Play Tune: %s
+  examples:
+    >>> context = AutomaticGuitarSimulator("C53231323 Em43231323 F43231323 G63231323")
+    >>> context.display("C", "53231323")
+    Normal Guitar Playing -- Chord: C, Play Tune: 53231323
+end note
+@enduml

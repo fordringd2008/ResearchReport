@@ -1,0 +1,77 @@
+Requirements for the Python class `RPGCharacter`
+
+1. Purpose
+The class represents a role-playing game character, which allows to attack other characters, heal, gain experience, level up, and check if the character is alive.
+
+2. Imports the code may use
+- none
+
+3. Creating an object
+The constructor takes these parameters:
+- `name`: strm, the name of the character.
+- `hp`: int, The health points of the character.
+- `attack_power`: int, the attack power of the character.
+- `defense`: int, the defense points of the character.
+- `level`: int, the level of the character. Default is 1. (default value 1)
+Initialize an RPG character object.
+When an object is created, it sets up these attributes:
+- `name`, starting value: name
+- `hp`, starting value: hp
+- `attack_power`, starting value: attack_power
+- `defense`, starting value: defense
+- `level`, starting value: level
+- `exp`, starting value: 0
+
+4. Methods
+
+4.1 Method `attack`
+Parameters:
+- `other_character`: str, The character being attacked.
+Returns: nothing stated
+Behaviour: Attack another character. The damage caused needs to offset the defense value.
+Examples:
+    >>> player_1 = RPGCharacter('player 1', 100, 10, 3)
+    >>> player_2 = RPGCharacter('player 2', 100, 7, 2)
+    >>> player_1.attack(player_2)
+    >>> player_2.hp
+    92
+
+4.2 Method `heal`
+Parameters: none
+Returns: int, the current health points after healing.
+Behaviour: Heal the character with 10 hp and the max hp is 100.
+Examples:
+    >>> player_1 = RPGCharacter('player 1', 93, 10, 3)
+    >>> player_1.heal()
+    100
+
+4.3 Method `gain_exp`
+Parameters:
+- `amount`: int, the amount of experience points to gain.
+Returns: nothing stated
+Behaviour: Gain experience points for the character and level_up when the exp has reached the values that is 100 times the current level The experience that overflows should be used to calculate the next leve up untill exhausts
+Examples:
+    >>> player_1 = RPGCharacter('player 1', 100, 10, 3)
+    >>> player_1.gain_exp(1100)
+    >>> player_1.exp
+    100
+    >>> player_1.level
+    5
+
+4.4 Method `level_up`
+Parameters: none
+Returns: tuple[int, int, int, int], the new level, health points, attack power, and defense points after leveling up.
+Behaviour: Level up the character and return to zero experience points, increase hp by 20 points, attack power and defense points by 5 points. max level is 100
+Examples:
+    >>> player_1 = RPGCharacter('player 1', 100, 10, 3)
+    >>> player_1.level_up()
+    (2, 120, 15, 8)
+
+4.5 Method `is_alive`
+Parameters: none
+Returns: True if the hp is larger than 0, or False otherwise.
+Behaviour: Check if player is alive.
+Examples:
+    >>> player_1 = RPGCharacter('player 1', 100, 10, 3)
+    >>> player_1.is_alive()
+    True

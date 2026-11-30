@@ -1,0 +1,132 @@
+Text description:
+Requirements for the Python class `ImageProcessor`
+
+1. Purpose
+This is a class to process image, including loading, saving, resizing, rotating, and adjusting the brightness of images.
+
+2. Imports the code may use
+- from PIL import Image, ImageEnhance, ImageChops
+
+3. Creating an object
+The constructor takes no parameters.
+Initialize self.image
+When an object is created, it sets up these attributes:
+- `image`, starting value: None
+
+4. Methods
+
+4.1 Method `load_image`
+Parameters:
+- `image_path`: str, path of image that is to be
+Returns: nothing stated
+Behaviour: Use Image util in PIL to open a image
+Examples:
+    >>> processor.load_image('test.jpg')
+    >>> processor.image
+    <PIL.JpegImagePlugin.JpegImageFile image mode=RGB size=3072x4096 at 0x194F2412A48>
+
+4.2 Method `save_image`
+Parameters:
+- `save_path`: str, the path that the image will be saved
+Returns: nothing stated
+Behaviour: Save image to a path if image has opened
+Examples:
+    >>> processor.load_image('test.jpg')
+    >>> processor.save_image('test2.jpg')
+
+4.3 Method `resize_image`
+Parameters:
+- `width`: int, the target width of image
+- `height`: int, the target height of image
+Returns: nothing stated
+Behaviour: Risize the image if image has opened.
+Examples:
+    >>> processor.load_image('test.jpg')
+    >>> processor.resize_image(300, 300)
+    >>> processor.image.width
+    300
+    >>> processor.image.height
+    300
+
+4.4 Method `rotate_image`
+Parameters:
+- `degrees`: float, the degrees that the image will be rotated
+Returns: nothing stated
+Behaviour: rotate image if image has opened
+Examples:
+    >>> processor.load_image('test.jpg')
+    >>> processor.resize_image(90)
+
+4.5 Method `adjust_brightness`
+Parameters:
+- `factor`: float, brightness of an image. A factor of 0.0 gives a black image. A factor of 1.0 gives the original image.
+Returns: nothing stated
+Behaviour: Adjust the brightness of image if image has opened.
+Examples:
+    >>> processor.load_image('test.jpg')
+    >>> processor.adjust_brightness(0.5)
+
+UML class model (PlantUML):
+@startuml
+class ImageProcessor {
+  + image = None
+  --
+  + <<create>> ImageProcessor()
+  + load_image(image_path)
+  + save_image(save_path)
+  + resize_image(width, height)
+  + rotate_image(degrees)
+  + adjust_brightness(factor)
+}
+note top of ImageProcessor
+  Purpose: This is a class to process image, including loading, saving, resizing, rotating, and adjusting the brightness of images.
+  Imports: from PIL import Image, ImageEnhance, ImageChops
+  Constructor: Initialize self.image
+end note
+note right of ImageProcessor::load_image
+  image_path: str, path of image that is to be
+  returns: nothing stated
+  behaviour: Use Image util in PIL to open a image
+  examples:
+    >>> processor.load_image('test.jpg')
+    >>> processor.image
+    <PIL.JpegImagePlugin.JpegImageFile image mode=RGB size=3072x4096 at 0x194F2412A48>
+end note
+note right of ImageProcessor::save_image
+  save_path: str, the path that the image will be saved
+  returns: nothing stated
+  behaviour: Save image to a path if image has opened
+  examples:
+    >>> processor.load_image('test.jpg')
+    >>> processor.save_image('test2.jpg')
+end note
+note right of ImageProcessor::resize_image
+  width: int, the target width of image
+  height: int, the target height of image
+  returns: nothing stated
+  behaviour: Risize the image if image has opened.
+  examples:
+    >>> processor.load_image('test.jpg')
+    >>> processor.resize_image(300, 300)
+    >>> processor.image.width
+    300
+    >>> processor.image.height
+    300
+end note
+note right of ImageProcessor::rotate_image
+  degrees: float, the degrees that the image will be rotated
+  returns: nothing stated
+  behaviour: rotate image if image has opened
+  examples:
+    >>> processor.load_image('test.jpg')
+    >>> processor.resize_image(90)
+end note
+note right of ImageProcessor::adjust_brightness
+  factor: float, brightness of an image. A factor of 0.0 gives a black image. A factor of 1.0 gives the original image.
+  returns: nothing stated
+  behaviour: Adjust the brightness of image if image has opened.
+  examples:
+    >>> processor.load_image('test.jpg')
+    >>> processor.adjust_brightness(0.5)
+end note
+@enduml

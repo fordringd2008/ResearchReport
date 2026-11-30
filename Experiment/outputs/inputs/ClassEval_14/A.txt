@@ -1,0 +1,71 @@
+Requirements for the Python class `BookManagementDB`
+
+1. Purpose
+This is a database class as a book management system, used to handle the operations of adding, removing, updating, and searching books.
+
+2. Imports the code may use
+- import sqlite3
+
+3. Creating an object
+The constructor takes these parameters:
+- `db_name`: str, the name of db file
+Initializes the class by creating a database connection and cursor, and creates the book table if it does not already exist
+When an object is created, it sets up these attributes:
+- `connection`, starting value: sqlite3.connect(db_name)
+- `cursor`, starting value: self.connection.cursor()
+
+4. Methods
+
+4.1 Method `create_table`
+Parameters: none
+Returns: nothing stated
+Behaviour: Creates the book table in the database if it does not already exist.
+Examples:
+    >>> book_db = BookManagementDB("test.db")
+    >>> book_db.create_table()
+
+4.2 Method `add_book`
+Parameters:
+- `title`: str, book title
+- `author`: str, author name
+Returns: nothing stated
+Behaviour: Adds a book to the database with the specified title and author, setting its availability to 1 as free to borrow.
+Examples:
+    >>> book_db = BookManagementDB("test.db")
+    >>> book_db.create_table()
+    >>> book_db.add_book('book1', 'author')
+
+4.3 Method `remove_book`
+Parameters:
+- `book_id`: int
+Returns: nothing stated
+Behaviour: Removes a book from the database based on the given book ID.
+Examples:
+    >>> book_db = BookManagementDB("test.db")
+    >>> book_db.remove_book(1)
+
+4.4 Method `borrow_book`
+Parameters:
+- `book_id`: int
+Returns: nothing stated
+Behaviour: Marks a book as borrowed in the database based on the given book ID.
+Examples:
+    >>> book_db = BookManagementDB("test.db")
+    >>> book_db.borrow_book(1)
+
+4.5 Method `return_book`
+Parameters:
+- `book_id`: int
+Returns: nothing stated
+Behaviour: Marks a book as returned in the database based on the given book ID.
+Examples:
+    >>> book_db = BookManagementDB("test.db")
+    >>> book_db.return_book(1)
+
+4.6 Method `search_books`
+Parameters: none
+Returns: nothing stated
+Behaviour: Retrieves all books from the database and returns their information. :return books: list[tuple], the information of all books in database
+Examples:
+    >>> book_db.search_books()
+    [(1, 'book1', 'author', 1)]

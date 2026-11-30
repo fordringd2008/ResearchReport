@@ -1,0 +1,66 @@
+Requirements for the Python class `ImageProcessor`
+
+1. Purpose
+This is a class to process image, including loading, saving, resizing, rotating, and adjusting the brightness of images.
+
+2. Imports the code may use
+- from PIL import Image, ImageEnhance, ImageChops
+
+3. Creating an object
+The constructor takes no parameters.
+Initialize self.image
+When an object is created, it sets up these attributes:
+- `image`, starting value: None
+
+4. Methods
+
+4.1 Method `load_image`
+Parameters:
+- `image_path`: str, path of image that is to be
+Returns: nothing stated
+Behaviour: Use Image util in PIL to open a image
+Examples:
+    >>> processor.load_image('test.jpg')
+    >>> processor.image
+    <PIL.JpegImagePlugin.JpegImageFile image mode=RGB size=3072x4096 at 0x194F2412A48>
+
+4.2 Method `save_image`
+Parameters:
+- `save_path`: str, the path that the image will be saved
+Returns: nothing stated
+Behaviour: Save image to a path if image has opened
+Examples:
+    >>> processor.load_image('test.jpg')
+    >>> processor.save_image('test2.jpg')
+
+4.3 Method `resize_image`
+Parameters:
+- `width`: int, the target width of image
+- `height`: int, the target height of image
+Returns: nothing stated
+Behaviour: Risize the image if image has opened.
+Examples:
+    >>> processor.load_image('test.jpg')
+    >>> processor.resize_image(300, 300)
+    >>> processor.image.width
+    300
+    >>> processor.image.height
+    300
+
+4.4 Method `rotate_image`
+Parameters:
+- `degrees`: float, the degrees that the image will be rotated
+Returns: nothing stated
+Behaviour: rotate image if image has opened
+Examples:
+    >>> processor.load_image('test.jpg')
+    >>> processor.resize_image(90)
+
+4.5 Method `adjust_brightness`
+Parameters:
+- `factor`: float, brightness of an image. A factor of 0.0 gives a black image. A factor of 1.0 gives the original image.
+Returns: nothing stated
+Behaviour: Adjust the brightness of image if image has opened.
+Examples:
+    >>> processor.load_image('test.jpg')
+    >>> processor.adjust_brightness(0.5)

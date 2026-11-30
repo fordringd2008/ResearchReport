@@ -1,0 +1,63 @@
+@startuml
+class XMLProcessor {
+  + file_name = file_name
+  + root = None
+  --
+  + <<create>> XMLProcessor(file_name)
+  + read_xml()
+  + write_xml(file_name)
+  + process_xml_data(file_name)
+  + find_element(element_name)
+}
+note top of XMLProcessor
+  Purpose: This is a class as XML files handler, including reading, writing, processing as well as finding elements in a XML file.
+  Imports: import xml.etree.ElementTree as ET
+  Constructor: Initialize the XMLProcessor object with the given file name.
+  constructor file_name: string, the name of the XML file to be processed.
+end note
+note right of XMLProcessor::read_xml
+  returns: Element, the root element of the XML file.
+  behaviour: Reads the XML file and returns the root element.
+  examples:
+    >>> xml_processor = XMLProcessor('test.xml')
+    >>> root_element = xml_processor.read_xml()
+    >>> print(root_element)
+    <Element 'root' at 0x7f8e3b7eb180>
+end note
+note right of XMLProcessor::write_xml
+  file_name: string, the name of the file to write the XML data.
+  returns: bool, True if the write operation is successful, False otherwise.
+  behaviour: Writes the XML data to the specified file.
+  examples:
+    >>> xml_processor = XMLProcessor('test.xml')
+    >>> root = xml_processor.read_xml()
+    >>> success = xml_processor.write_xml('output.xml')
+    >>> print(success)
+    True
+end note
+note right of XMLProcessor::process_xml_data
+  file_name: string, the name of the file to write the modified XML data.
+  returns: bool, True if the write operation is successful, False otherwise.
+  behaviour: Modifies the data in XML elements and writes the updated XML data to a new file.
+  examples:
+    >>> xml_processor = XMLProcessor('test.xml')
+    >>> root = xml_processor.read_xml()
+    >>> success = xml_processor.process_xml_data('processed.xml')
+    >>> print(success)
+    True
+end note
+note right of XMLProcessor::find_element
+  element_name: string, the name of the elements to find.
+  returns: list, a list of found elements with the specified name.
+  behaviour: Finds the XML elements with the specified name.
+  examples:
+    >>> xml_processor = XMLProcessor('test.xml')
+    >>> root = xml_processor.read_xml()
+    >>> items = xml_processor.find_element('item')
+    >>> for item in items:
+    >>>     print(item.text)
+    apple
+    banana
+    orange
+end note
+@enduml

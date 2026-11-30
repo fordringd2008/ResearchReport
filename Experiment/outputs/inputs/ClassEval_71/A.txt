@@ -1,0 +1,69 @@
+Requirements for the Python class `PushBoxGame`
+
+1. Purpose
+This class implements a functionality of a sokoban game, where the player needs to move boxes to designated targets in order to win.
+
+2. Imports the code may use
+- none
+
+3. Creating an object
+The constructor takes these parameters:
+- `map`: list[str], the map of the push box game, represented as a list of strings.
+Initialize the push box game with the map and various attributes. Each character on the map represents a different element, including the following: - '#' represents a wall that neither the player nor the box can pass through; - 'O' represents the initial position of the player; - 'G' represents the target position; - 'X' represents the initial position of the box.
+When an object is created, it sets up these attributes:
+- `map`, starting value: map
+- `player_row`, starting value: 0
+- `player_col`, starting value: 0
+- `targets`, starting value: []
+- `boxes`, starting value: []
+- `target_count`, starting value: 0
+- `is_game_over`, starting value: False
+
+4. Methods
+
+4.1 Method `init_game`
+Parameters: none
+Returns: nothing stated
+Behaviour: Initialize the game by setting the positions of the player, targets, and boxes based on the map.
+Examples:
+    >>> game = PushBoxGame(["#####", "#O  #", "# X #", "#  G#", "#####"])
+    >>> game.targets
+    [(3, 3)]
+    >>> game.boxes
+    [(2, 2)]
+    >>> game.player_row
+    1
+    >>> game.player_col
+    1
+
+4.2 Method `check_win`
+Parameters: none
+Returns: nothing stated
+Behaviour: Check if the game is won. The game is won when all the boxes are placed on target positions. And update the value of self.is_game_over. :return self.is_game_over: True if all the boxes are placed on target positions, or False otherwise.
+Examples:
+    >>> game = PushBoxGame(["#####", "#O  #", "# X #", "#  G#", "#####"])
+    >>> game.check_win()
+
+4.3 Method `move`
+Parameters:
+- `direction`: str, the direction of the player's movement.
+Returns: True if the game is won, False otherwise.
+Behaviour: Move the player based on the specified direction and check if the game is won. It can be 'w', 's', 'a', or 'd' representing up, down, left, or right respectively.
+Examples:
+    >>> game = PushBoxGame(["#####", "#O  #", "# X #", "#  G#", "#####"])
+    >>> game.print_map()
+    # # # # #
+    # O     #
+    #   X   #
+    #     G #
+    # # # # #
+    >>> game.move('d')
+    False
+    >>> game.move('s')
+    False
+    >>> game.move('a')
+    False
+    >>> game.move('s')
+    False
+    >>> game.move('d')
+    True

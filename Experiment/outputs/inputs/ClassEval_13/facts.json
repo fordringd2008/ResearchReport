@@ -1,0 +1,134 @@
+[
+  {
+    "type": "class name",
+    "value": "BookManagement"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class as managing books system, which supports to add and remove books from the inventory dict, view the inventory, and check the quantity of a specific book."
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize the inventory of Book Manager."
+  },
+  {
+    "type": "field",
+    "value": "inventory"
+  },
+  {
+    "type": "field start value",
+    "value": "{}"
+  },
+  {
+    "type": "method",
+    "value": "add_book"
+  },
+  {
+    "type": "add_book parameter",
+    "value": "title"
+  },
+  {
+    "type": "add_book parameter doc",
+    "value": "str, the book title"
+  },
+  {
+    "type": "add_book parameter",
+    "value": "quantity"
+  },
+  {
+    "type": "add_book default",
+    "value": "1"
+  },
+  {
+    "type": "add_book parameter doc",
+    "value": "int, default value is 1."
+  },
+  {
+    "type": "add_book behaviour",
+    "value": "Add one or several books to inventory which is sorted by book title."
+  },
+  {
+    "type": "method",
+    "value": "remove_book"
+  },
+  {
+    "type": "remove_book parameter",
+    "value": "title"
+  },
+  {
+    "type": "remove_book parameter doc",
+    "value": "str, the book title"
+  },
+  {
+    "type": "remove_book parameter",
+    "value": "quantity"
+  },
+  {
+    "type": "remove_book parameter doc",
+    "value": "int"
+  },
+  {
+    "type": "remove_book behaviour",
+    "value": "Remove one or several books from inventory which is sorted by book title. Raise false while get invalid input."
+  },
+  {
+    "type": "method",
+    "value": "view_inventory"
+  },
+  {
+    "type": "view_inventory behaviour",
+    "value": "Get the inventory of the Book Management. :return self.inventory: dictionary, {title(str): quantity(int), ...}"
+  },
+  {
+    "type": "view_inventory example",
+    "value": ">>> bookManagement = BookManagement()"
+  },
+  {
+    "type": "view_inventory example",
+    "value": ">>> bookManagement.add_book(\"book1\", 1)"
+  },
+  {
+    "type": "view_inventory example",
+    "value": ">>> bookManagement.add_book(\"book2\", 1)"
+  },
+  {
+    "type": "view_inventory example",
+    "value": ">>> bookManagement.view_inventory()"
+  },
+  {
+    "type": "view_inventory example",
+    "value": "{'book1': 1, 'book2': 1}"
+  },
+  {
+    "type": "method",
+    "value": "view_book_quantity"
+  },
+  {
+    "type": "view_book_quantity parameter",
+    "value": "title"
+  },
+  {
+    "type": "view_book_quantity parameter doc",
+    "value": "str, the title of the book."
+  },
+  {
+    "type": "view_book_quantity behaviour",
+    "value": "Get the quantity of a book. :return quantity: the quantity of this book title. return 0 when the title does not exist in self.invenroty"
+  },
+  {
+    "type": "view_book_quantity example",
+    "value": ">>> bookManagement = BookManagement()"
+  },
+  {
+    "type": "view_book_quantity example",
+    "value": ">>> bookManagement.add_book(\"book1\", 1)"
+  },
+  {
+    "type": "view_book_quantity example",
+    "value": ">>> bookManagement.view_book_quantity(\"book3\")"
+  },
+  {
+    "type": "view_book_quantity example",
+    "value": "0"
+  }
+]

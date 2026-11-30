@@ -1,0 +1,174 @@
+[
+  {
+    "type": "class name",
+    "value": "CurrencyConverter"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class for currency conversion, which supports to convert amounts between different currencies, retrieve supported currencies, add new currency rates, and update existing currency rates."
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize the exchange rate of the US dollar against various currencies"
+  },
+  {
+    "type": "field",
+    "value": "rates"
+  },
+  {
+    "type": "field start value",
+    "value": "{'USD': 1.0, 'EUR': 0.85, 'GBP': 0.72, 'JPY': 110.15, 'CAD': 1.23, 'AUD': 1.34, 'CNY': 6.4}"
+  },
+  {
+    "type": "method",
+    "value": "convert"
+  },
+  {
+    "type": "convert parameter",
+    "value": "amount"
+  },
+  {
+    "type": "convert parameter doc",
+    "value": "float, The value of a given currency"
+  },
+  {
+    "type": "convert parameter",
+    "value": "from_currency"
+  },
+  {
+    "type": "convert parameter doc",
+    "value": "string, source currency type"
+  },
+  {
+    "type": "convert parameter",
+    "value": "to_currency"
+  },
+  {
+    "type": "convert parameter doc",
+    "value": "string, target currency type"
+  },
+  {
+    "type": "convert return",
+    "value": "float, value converted to another currency type"
+  },
+  {
+    "type": "convert behaviour",
+    "value": "Convert the value of a given currency to another currency type"
+  },
+  {
+    "type": "convert example",
+    "value": ">>> cc = CurrencyConverter()"
+  },
+  {
+    "type": "convert example",
+    "value": ">>> cc.convert(64, 'CNY','USD')"
+  },
+  {
+    "type": "convert example",
+    "value": "10.0"
+  },
+  {
+    "type": "method",
+    "value": "get_supported_currencies"
+  },
+  {
+    "type": "get_supported_currencies return",
+    "value": "list, All supported currency types"
+  },
+  {
+    "type": "get_supported_currencies behaviour",
+    "value": "Returns a list of supported currency types"
+  },
+  {
+    "type": "get_supported_currencies example",
+    "value": ">>> cc = CurrencyConverter()"
+  },
+  {
+    "type": "get_supported_currencies example",
+    "value": ">>> cc.get_supported_currencies()"
+  },
+  {
+    "type": "get_supported_currencies example",
+    "value": "['USD','EUR','GBP','JPY','CAD','AUD','CNY']"
+  },
+  {
+    "type": "method",
+    "value": "add_currency_rate"
+  },
+  {
+    "type": "add_currency_rate parameter",
+    "value": "currency"
+  },
+  {
+    "type": "add_currency_rate parameter doc",
+    "value": "string, currency type to be added"
+  },
+  {
+    "type": "add_currency_rate parameter",
+    "value": "rate"
+  },
+  {
+    "type": "add_currency_rate parameter doc",
+    "value": "float, exchange rate for this type of currency"
+  },
+  {
+    "type": "add_currency_rate return",
+    "value": "If successful, returns None; if unsuccessful, returns False"
+  },
+  {
+    "type": "add_currency_rate behaviour",
+    "value": "Add a new supported currency type, return False if the currency type is already in the support list"
+  },
+  {
+    "type": "add_currency_rate example",
+    "value": ">>> cc = CurrencyConverter()"
+  },
+  {
+    "type": "add_currency_rate example",
+    "value": ">>> cc.add_currency_rate('KRW', 1308.84)"
+  },
+  {
+    "type": "add_currency_rate example",
+    "value": "self.rates['KRW'] = 1308.84"
+  },
+  {
+    "type": "method",
+    "value": "update_currency_rate"
+  },
+  {
+    "type": "update_currency_rate parameter",
+    "value": "currency"
+  },
+  {
+    "type": "update_currency_rate parameter doc",
+    "value": "string"
+  },
+  {
+    "type": "update_currency_rate parameter",
+    "value": "new_rate"
+  },
+  {
+    "type": "update_currency_rate parameter doc",
+    "value": "float"
+  },
+  {
+    "type": "update_currency_rate return",
+    "value": "If successful, returns None; if unsuccessful, returns False"
+  },
+  {
+    "type": "update_currency_rate behaviour",
+    "value": "Update the exchange rate for a certain currency"
+  },
+  {
+    "type": "update_currency_rate example",
+    "value": ">>> cc = CurrencyConverter()"
+  },
+  {
+    "type": "update_currency_rate example",
+    "value": ">>> cc.update_currency_rate('CNY', 7.18)"
+  },
+  {
+    "type": "update_currency_rate example",
+    "value": "self.rates['CNY'] = 7.18"
+  }
+]

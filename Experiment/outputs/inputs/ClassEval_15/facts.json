@@ -1,0 +1,118 @@
+[
+  {
+    "type": "class name",
+    "value": "BoyerMooreSearch"
+  },
+  {
+    "type": "purpose",
+    "value": "his is a class that implements the Boyer-Moore algorithm for string searching, which is used to find occurrences of a pattern within a given text."
+  },
+  {
+    "type": "constructor parameter",
+    "value": "text"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "The text to be searched, str."
+  },
+  {
+    "type": "constructor parameter",
+    "value": "pattern"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "The pattern to be searched for, str."
+  },
+  {
+    "type": "constructor description",
+    "value": "Initializes the BoyerMooreSearch class with the given text and pattern."
+  },
+  {
+    "type": "method",
+    "value": "match_in_pattern"
+  },
+  {
+    "type": "match_in_pattern parameter",
+    "value": "char"
+  },
+  {
+    "type": "match_in_pattern parameter doc",
+    "value": "The character to be searched for, str."
+  },
+  {
+    "type": "match_in_pattern return",
+    "value": "The index of the rightmost occurrence of the character in the pattern, int."
+  },
+  {
+    "type": "match_in_pattern behaviour",
+    "value": "Finds the rightmost occurrence of a character in the pattern."
+  },
+  {
+    "type": "match_in_pattern example",
+    "value": ">>> boyerMooreSearch = BoyerMooreSearch(\"ABAABA\", \"AB\")"
+  },
+  {
+    "type": "match_in_pattern example",
+    "value": ">>> boyerMooreSearch.match_in_pattern(\"A\")"
+  },
+  {
+    "type": "match_in_pattern example",
+    "value": "0"
+  },
+  {
+    "type": "method",
+    "value": "mismatch_in_text"
+  },
+  {
+    "type": "mismatch_in_text parameter",
+    "value": "currentPos"
+  },
+  {
+    "type": "mismatch_in_text parameter doc",
+    "value": "The current position in the text, int."
+  },
+  {
+    "type": "mismatch_in_text return",
+    "value": "The position of the first dismatch between the pattern and the text, int,otherwise -1."
+  },
+  {
+    "type": "mismatch_in_text behaviour",
+    "value": "Determines the position of the first dismatch between the pattern and the text."
+  },
+  {
+    "type": "mismatch_in_text example",
+    "value": ">>> boyerMooreSearch = BoyerMooreSearch(\"ABAABA\", \"ABC\")"
+  },
+  {
+    "type": "mismatch_in_text example",
+    "value": ">>> boyerMooreSearch.mismatch_in_text(0)"
+  },
+  {
+    "type": "mismatch_in_text example",
+    "value": "2"
+  },
+  {
+    "type": "method",
+    "value": "bad_character_heuristic"
+  },
+  {
+    "type": "bad_character_heuristic return",
+    "value": "A list of all positions of the pattern in the text, list."
+  },
+  {
+    "type": "bad_character_heuristic behaviour",
+    "value": "Finds all occurrences of the pattern in the text."
+  },
+  {
+    "type": "bad_character_heuristic example",
+    "value": ">>> boyerMooreSearch = BoyerMooreSearch(\"ABAABA\", \"AB\")"
+  },
+  {
+    "type": "bad_character_heuristic example",
+    "value": ">>> boyerMooreSearch.bad_character_heuristic()"
+  },
+  {
+    "type": "bad_character_heuristic example",
+    "value": "[0, 3]"
+  }
+]

@@ -1,0 +1,66 @@
+@startuml
+class NumberWordFormatter {
+  + NUMBER = ['', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE']
+  + NUMBER_TEEN = ['TEN', 'ELEVEN', 'TWELVE', 'THIRTEEN', 'FOURTEEN', 'FIFTEEN', 'SIXTEEN', 'SEVENTEEN', 'EIGHTEEN', 'NINETEEN']
+  + NUMBER_TEN = ['TEN', 'TWENTY', 'THIRTY', 'FORTY', 'FIFTY', 'SIXTY', 'SEVENTY', 'EIGHTY', 'NINETY']
+  + NUMBER_MORE = ['', 'THOUSAND', 'MILLION', 'BILLION']
+  + NUMBER_SUFFIX = ['k', 'w', '', 'm', '', '', 'b', '', '', 't', '', '', 'p', '', '', 'e']
+  --
+  + <<create>> NumberWordFormatter()
+  + format(x)
+  + format_string(x)
+  + trans_two(s)
+  + trans_three(s)
+  + parse_more(i)
+}
+note top of NumberWordFormatter
+  Purpose: This is a class that provides to convert numbers into their corresponding English word representation, including handling the conversion of both the integer and decimal parts, and incorporating appropriate connectors and units.
+  Imports: none
+  Constructor: Initialize NumberWordFormatter object.
+end note
+note right of NumberWordFormatter::format
+  x: int or float, the number to be converted into words format
+  returns: str, the number in words format
+  behaviour: Converts a number into words format
+  examples:
+    >>> formatter = NumberWordFormatter()
+    >>> formatter.format(123456)
+    "ONE HUNDRED AND TWENTY THREE THOUSAND FOUR HUNDRED AND FIFTY SIX ONLY"
+end note
+note right of NumberWordFormatter::format_string
+  x: str, the string representation of a number
+  returns: str, the number in words format
+  behaviour: Converts a string representation of a number into words format
+  examples:
+    >>> formatter = NumberWordFormatter()
+    >>> formatter.format_string("123456")
+    "ONE HUNDRED AND TWENTY THREE THOUSAND FOUR HUNDRED AND FIFTY SIX ONLY"
+end note
+note right of NumberWordFormatter::trans_two
+  s: str, the two-digit number
+  returns: str, the number in words format
+  behaviour: Converts a two-digit number into words format
+  examples:
+    >>> formatter = NumberWordFormatter()
+    >>> formatter.trans_two("23")
+    "TWENTY THREE"
+end note
+note right of NumberWordFormatter::trans_three
+  s: str, the three-digit number
+  returns: str, the number in words format
+  behaviour: Converts a three-digit number into words format
+  examples:
+    >>> formatter = NumberWordFormatter()
+    >>> formatter.trans_three("123")
+    "ONE HUNDRED AND TWENTY THREE"
+end note
+note right of NumberWordFormatter::parse_more
+  i: int, the index representing the magnitude (thousand, million, billion)
+  returns: str, the corresponding suffix for the magnitude
+  behaviour: Parses the thousand/million/billion suffix based on the index
+  examples:
+    >>> formatter = NumberWordFormatter()
+    >>> formatter.parse_more(1)
+    "THOUSAND"
+end note
+@enduml

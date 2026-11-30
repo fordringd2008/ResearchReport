@@ -1,0 +1,48 @@
+@startuml
+class BookManagement {
+  + inventory = {}
+  --
+  + <<create>> BookManagement()
+  + add_book(title, quantity = 1)
+  + remove_book(title, quantity)
+  + view_inventory()
+  + view_book_quantity(title)
+}
+note top of BookManagement
+  Purpose: This is a class as managing books system, which supports to add and remove books from the inventory dict, view the inventory, and check the quantity of a specific book.
+  Imports: none
+  Constructor: Initialize the inventory of Book Manager.
+end note
+note right of BookManagement::add_book
+  title: str, the book title
+  quantity: int, default value is 1.
+  returns: nothing stated
+  behaviour: Add one or several books to inventory which is sorted by book title.
+end note
+note right of BookManagement::remove_book
+  title: str, the book title
+  quantity: int
+  returns: nothing stated
+  behaviour: Remove one or several books from inventory which is sorted by book title. Raise false while get invalid input.
+end note
+note right of BookManagement::view_inventory
+  returns: nothing stated
+  behaviour: Get the inventory of the Book Management. :return self.inventory: dictionary, {title(str): quantity(int), ...}
+  examples:
+    >>> bookManagement = BookManagement()
+    >>> bookManagement.add_book("book1", 1)
+    >>> bookManagement.add_book("book2", 1)
+    >>> bookManagement.view_inventory()
+    {'book1': 1, 'book2': 1}
+end note
+note right of BookManagement::view_book_quantity
+  title: str, the title of the book.
+  returns: nothing stated
+  behaviour: Get the quantity of a book. :return quantity: the quantity of this book title. return 0 when the title does not exist in self.invenroty
+  examples:
+    >>> bookManagement = BookManagement()
+    >>> bookManagement.add_book("book1", 1)
+    >>> bookManagement.view_book_quantity("book3")
+    0
+end note
+@enduml

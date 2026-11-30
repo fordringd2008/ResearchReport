@@ -1,0 +1,102 @@
+[
+  {
+    "type": "class name",
+    "value": "SplitSentence"
+  },
+  {
+    "type": "purpose",
+    "value": "The class allows to split sentences, count words in a sentence, and process a text file to find the maximum word count."
+  },
+  {
+    "type": "import",
+    "value": "import re"
+  },
+  {
+    "type": "method",
+    "value": "split_sentences"
+  },
+  {
+    "type": "split_sentences parameter",
+    "value": "sentences_string"
+  },
+  {
+    "type": "split_sentences parameter doc",
+    "value": "string, string to split"
+  },
+  {
+    "type": "split_sentences return",
+    "value": "list, split sentence list"
+  },
+  {
+    "type": "split_sentences behaviour",
+    "value": "Split a string into a list of sentences. Sentences end with . or ? and with a space after that. Please note that Mr. also end with . but are not sentences."
+  },
+  {
+    "type": "split_sentences example",
+    "value": ">>> ss = SplitSentence()"
+  },
+  {
+    "type": "split_sentences example",
+    "value": ">>> ss.split_sentences(\"aaa aaaa. bb bbbb bbb? cccc cccc. dd ddd?\")"
+  },
+  {
+    "type": "split_sentences example",
+    "value": "['aaa aaaa.', 'bb bbbb bbb?', 'cccc cccc.', 'dd ddd?']"
+  },
+  {
+    "type": "method",
+    "value": "count_words"
+  },
+  {
+    "type": "count_words parameter",
+    "value": "sentence"
+  },
+  {
+    "type": "count_words parameter doc",
+    "value": "string, sentence to be counted, where words are separated by spaces"
+  },
+  {
+    "type": "count_words return",
+    "value": "int, number of words in the sentence"
+  },
+  {
+    "type": "count_words behaviour",
+    "value": "Count the number of words in a sentence. Note that words are separated by spaces and that punctuation marks and numbers are not counted as words."
+  },
+  {
+    "type": "count_words example",
+    "value": ">>> ss.count_words(\"abc def\")"
+  },
+  {
+    "type": "count_words example",
+    "value": "2"
+  },
+  {
+    "type": "method",
+    "value": "process_text_file"
+  },
+  {
+    "type": "process_text_file parameter",
+    "value": "sentences_string"
+  },
+  {
+    "type": "process_text_file parameter doc",
+    "value": "string, undivided long sentence"
+  },
+  {
+    "type": "process_text_file return",
+    "value": "int, the number of words in the longest sentence"
+  },
+  {
+    "type": "process_text_file behaviour",
+    "value": "Given a text, return the number of words in the longest sentence"
+  },
+  {
+    "type": "process_text_file example",
+    "value": ">>> ss.process_text_file(\"aaa aaaa. bb bbbb bbb? cccc ccccccc cc ccc. dd ddd?\")"
+  },
+  {
+    "type": "process_text_file example",
+    "value": "4"
+  }
+]

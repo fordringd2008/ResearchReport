@@ -1,0 +1,142 @@
+[
+  {
+    "type": "class name",
+    "value": "FitnessTracker"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class as fitness tracker that implements to calculate BMI (Body Mass Index) and calorie intake based on the user's height, weight, age, and sex."
+  },
+  {
+    "type": "constructor parameter",
+    "value": "height"
+  },
+  {
+    "type": "constructor parameter",
+    "value": "weight"
+  },
+  {
+    "type": "constructor parameter",
+    "value": "age"
+  },
+  {
+    "type": "constructor parameter",
+    "value": "sex"
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize the class with height, weight, age, and sex, and calculate the BMI standard based on sex, and male is 20-25, female is 19-24."
+  },
+  {
+    "type": "field",
+    "value": "height"
+  },
+  {
+    "type": "field start value",
+    "value": "height"
+  },
+  {
+    "type": "field",
+    "value": "weight"
+  },
+  {
+    "type": "field start value",
+    "value": "weight"
+  },
+  {
+    "type": "field",
+    "value": "age"
+  },
+  {
+    "type": "field start value",
+    "value": "age"
+  },
+  {
+    "type": "field",
+    "value": "sex"
+  },
+  {
+    "type": "field start value",
+    "value": "sex"
+  },
+  {
+    "type": "field",
+    "value": "BMI_std"
+  },
+  {
+    "type": "field start value",
+    "value": "[{'male': [20, 25]}, {'female': [19, 24]}]"
+  },
+  {
+    "type": "method",
+    "value": "get_BMI"
+  },
+  {
+    "type": "get_BMI return",
+    "value": "BMI,which is the weight divide by the square of height, float."
+  },
+  {
+    "type": "get_BMI behaviour",
+    "value": "Calculate the BMI based on the height and weight."
+  },
+  {
+    "type": "get_BMI example",
+    "value": ">>> fitnessTracker = FitnessTracker(1.8, 70, 20, \"male\")"
+  },
+  {
+    "type": "get_BMI example",
+    "value": ">>> fitnessTracker.get_BMI()"
+  },
+  {
+    "type": "get_BMI example",
+    "value": "21.604938271604937"
+  },
+  {
+    "type": "method",
+    "value": "condition_judge"
+  },
+  {
+    "type": "condition_judge return",
+    "value": "1 if the user is too fat, -1 if the user is too thin, 0 if the user is normal, int."
+  },
+  {
+    "type": "condition_judge behaviour",
+    "value": "Judge the condition of the user based on the BMI standard."
+  },
+  {
+    "type": "condition_judge example",
+    "value": ">>> fitnessTracker = FitnessTracker(1.8, 70, 20, \"male\")"
+  },
+  {
+    "type": "condition_judge example",
+    "value": ">>> fitnessTracker.condition_judge()"
+  },
+  {
+    "type": "condition_judge example",
+    "value": "-1"
+  },
+  {
+    "type": "method",
+    "value": "calculate_calorie_intake"
+  },
+  {
+    "type": "calculate_calorie_intake return",
+    "value": "calorie intake, float."
+  },
+  {
+    "type": "calculate_calorie_intake behaviour",
+    "value": "Calculate the calorie intake based on the user's condition and BMR (Basal Metabolic Rate),BMR is calculated based on the user's height, weight, age, and sex,male is10 * self.weight + 6.25 * self.height - 5 * self.age + 5,female is 10 * self.weight + 6.25 * self.height - 5 * self.age - 161, and the calorie intake is calculated based on the BMR and the user's condition,if the user is too fat, the calorie intake is BMR * 1.2, if the user is too thin, the calorie intake is BMR * 1.6, if the user is normal, the calorie intake is BMR * 1.4."
+  },
+  {
+    "type": "calculate_calorie_intake example",
+    "value": ">>> fitnessTracker = FitnessTracker(1.8, 70, 20, \"male\")"
+  },
+  {
+    "type": "calculate_calorie_intake example",
+    "value": ">>> fitnessTracker.calculate_calorie_intake()"
+  },
+  {
+    "type": "calculate_calorie_intake example",
+    "value": "986.0"
+  }
+]

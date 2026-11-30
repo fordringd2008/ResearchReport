@@ -1,0 +1,128 @@
+Text description:
+Requirements for the Python class `TextFileProcessor`
+
+1. Purpose
+The class handles reading, writing, and processing text files. It can read the file as JSON, read the raw text, write content to the file, and process the file by removing non-alphabetic characters.
+
+2. Imports the code may use
+- import json
+
+3. Creating an object
+The constructor takes these parameters:
+- `file_path`: str
+Initialize the file path.
+When an object is created, it sets up these attributes:
+- `file_path`, starting value: file_path
+
+4. Methods
+
+4.1 Method `read_file_as_json`
+Parameters: none
+Returns: nothing stated
+Behaviour: Read the self.file_path file as json format. if the file content doesn't obey json format, the code will raise error. :return data: dict if the file is stored as json format, or str/int/float.. according to the file content otherwise.
+Examples:
+    >>> textFileProcessor = TextFileProcessor('test.json')
+    >>> textFileProcessor.read_file_as_json()
+    {'name': 'test', 'age': 12}
+    >>> type(textFileProcessor.read_file_as_json())
+    <class 'dict'>
+
+4.2 Method `read_file`
+Parameters: none
+Returns: the same return as the read() method
+Behaviour: Read the return the content of self.file_path file.
+Examples:
+    >>> textFileProcessor = TextFileProcessor('test.json')
+    >>> textFileProcessor.read_file()
+    '{
+    "name": "test",
+    "age": 12
+    }'
+
+4.3 Method `write_file`
+Parameters:
+- `content`: any content
+Returns: nothing stated
+Behaviour: Write content into the self.file_path file, and overwrite if the file has already existed.
+Examples:
+    >>> textFileProcessor = TextFileProcessor('test.json')
+    >>> textFileProcessor.write_file('Hello world!')
+    >>> textFileProcessor.read_file()
+    'Hello world!'
+
+4.4 Method `process_file`
+Parameters: none
+Returns: nothing stated
+Behaviour: Read the self.file_path file and filter out non-alphabetic characters from the content string. Overwrite the after-processed data into the same self.file_path file.
+Examples:
+    >>> textFileProcessor = TextFileProcessor('test.json')
+    >>> textFileProcessor.read_file()
+    '{
+    "name": "test",
+    "age": 12
+    }'
+    >>> textFileProcessor.process_file()
+    'nametestage'
+
+UML class model (PlantUML):
+@startuml
+class TextFileProcessor {
+  + file_path = file_path
+  --
+  + <<create>> TextFileProcessor(file_path)
+  + read_file_as_json()
+  + read_file()
+  + write_file(content)
+  + process_file()
+}
+note top of TextFileProcessor
+  Purpose: The class handles reading, writing, and processing text files. It can read the file as JSON, read the raw text, write content to the file, and process the file by removing non-alphabetic characters.
+  Imports: import json
+  Constructor: Initialize the file path.
+  constructor file_path: str
+end note
+note right of TextFileProcessor::read_file_as_json
+  returns: nothing stated
+  behaviour: Read the self.file_path file as json format. if the file content doesn't obey json format, the code will raise error. :return data: dict if the file is stored as json format, or str/int/float.. according to the file content otherwise.
+  examples:
+    >>> textFileProcessor = TextFileProcessor('test.json')
+    >>> textFileProcessor.read_file_as_json()
+    {'name': 'test', 'age': 12}
+    >>> type(textFileProcessor.read_file_as_json())
+    <class 'dict'>
+end note
+note right of TextFileProcessor::read_file
+  returns: the same return as the read() method
+  behaviour: Read the return the content of self.file_path file.
+  examples:
+    >>> textFileProcessor = TextFileProcessor('test.json')
+    >>> textFileProcessor.read_file()
+    '{
+    "name": "test",
+    "age": 12
+    }'
+end note
+note right of TextFileProcessor::write_file
+  content: any content
+  returns: nothing stated
+  behaviour: Write content into the self.file_path file, and overwrite if the file has already existed.
+  examples:
+    >>> textFileProcessor = TextFileProcessor('test.json')
+    >>> textFileProcessor.write_file('Hello world!')
+    >>> textFileProcessor.read_file()
+    'Hello world!'
+end note
+note right of TextFileProcessor::process_file
+  returns: nothing stated
+  behaviour: Read the self.file_path file and filter out non-alphabetic characters from the content string. Overwrite the after-processed data into the same self.file_path file.
+  examples:
+    >>> textFileProcessor = TextFileProcessor('test.json')
+    >>> textFileProcessor.read_file()
+    '{
+    "name": "test",
+    "age": 12
+    }'
+    >>> textFileProcessor.process_file()
+    'nametestage'
+end note
+@enduml

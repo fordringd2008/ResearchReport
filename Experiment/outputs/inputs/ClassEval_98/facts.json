@@ -1,0 +1,202 @@
+[
+  {
+    "type": "class name",
+    "value": "XMLProcessor"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class as XML files handler, including reading, writing, processing as well as finding elements in a XML file."
+  },
+  {
+    "type": "import",
+    "value": "import xml.etree.ElementTree as ET"
+  },
+  {
+    "type": "constructor parameter",
+    "value": "file_name"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "string, the name of the XML file to be processed."
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize the XMLProcessor object with the given file name."
+  },
+  {
+    "type": "field",
+    "value": "file_name"
+  },
+  {
+    "type": "field start value",
+    "value": "file_name"
+  },
+  {
+    "type": "field",
+    "value": "root"
+  },
+  {
+    "type": "field start value",
+    "value": "None"
+  },
+  {
+    "type": "method",
+    "value": "read_xml"
+  },
+  {
+    "type": "read_xml return",
+    "value": "Element, the root element of the XML file."
+  },
+  {
+    "type": "read_xml behaviour",
+    "value": "Reads the XML file and returns the root element."
+  },
+  {
+    "type": "read_xml example",
+    "value": ">>> xml_processor = XMLProcessor('test.xml')"
+  },
+  {
+    "type": "read_xml example",
+    "value": ">>> root_element = xml_processor.read_xml()"
+  },
+  {
+    "type": "read_xml example",
+    "value": ">>> print(root_element)"
+  },
+  {
+    "type": "read_xml example",
+    "value": "<Element 'root' at 0x7f8e3b7eb180>"
+  },
+  {
+    "type": "method",
+    "value": "write_xml"
+  },
+  {
+    "type": "write_xml parameter",
+    "value": "file_name"
+  },
+  {
+    "type": "write_xml parameter doc",
+    "value": "string, the name of the file to write the XML data."
+  },
+  {
+    "type": "write_xml return",
+    "value": "bool, True if the write operation is successful, False otherwise."
+  },
+  {
+    "type": "write_xml behaviour",
+    "value": "Writes the XML data to the specified file."
+  },
+  {
+    "type": "write_xml example",
+    "value": ">>> xml_processor = XMLProcessor('test.xml')"
+  },
+  {
+    "type": "write_xml example",
+    "value": ">>> root = xml_processor.read_xml()"
+  },
+  {
+    "type": "write_xml example",
+    "value": ">>> success = xml_processor.write_xml('output.xml')"
+  },
+  {
+    "type": "write_xml example",
+    "value": ">>> print(success)"
+  },
+  {
+    "type": "write_xml example",
+    "value": "True"
+  },
+  {
+    "type": "method",
+    "value": "process_xml_data"
+  },
+  {
+    "type": "process_xml_data parameter",
+    "value": "file_name"
+  },
+  {
+    "type": "process_xml_data parameter doc",
+    "value": "string, the name of the file to write the modified XML data."
+  },
+  {
+    "type": "process_xml_data return",
+    "value": "bool, True if the write operation is successful, False otherwise."
+  },
+  {
+    "type": "process_xml_data behaviour",
+    "value": "Modifies the data in XML elements and writes the updated XML data to a new file."
+  },
+  {
+    "type": "process_xml_data example",
+    "value": ">>> xml_processor = XMLProcessor('test.xml')"
+  },
+  {
+    "type": "process_xml_data example",
+    "value": ">>> root = xml_processor.read_xml()"
+  },
+  {
+    "type": "process_xml_data example",
+    "value": ">>> success = xml_processor.process_xml_data('processed.xml')"
+  },
+  {
+    "type": "process_xml_data example",
+    "value": ">>> print(success)"
+  },
+  {
+    "type": "process_xml_data example",
+    "value": "True"
+  },
+  {
+    "type": "method",
+    "value": "find_element"
+  },
+  {
+    "type": "find_element parameter",
+    "value": "element_name"
+  },
+  {
+    "type": "find_element parameter doc",
+    "value": "string, the name of the elements to find."
+  },
+  {
+    "type": "find_element return",
+    "value": "list, a list of found elements with the specified name."
+  },
+  {
+    "type": "find_element behaviour",
+    "value": "Finds the XML elements with the specified name."
+  },
+  {
+    "type": "find_element example",
+    "value": ">>> xml_processor = XMLProcessor('test.xml')"
+  },
+  {
+    "type": "find_element example",
+    "value": ">>> root = xml_processor.read_xml()"
+  },
+  {
+    "type": "find_element example",
+    "value": ">>> items = xml_processor.find_element('item')"
+  },
+  {
+    "type": "find_element example",
+    "value": ">>> for item in items:"
+  },
+  {
+    "type": "find_element example",
+    "value": ">>>     print(item.text)"
+  },
+  {
+    "type": "find_element example",
+    "value": "apple"
+  },
+  {
+    "type": "find_element example",
+    "value": "banana"
+  },
+  {
+    "type": "find_element example",
+    "value": "orange"
+  }
+]

@@ -1,0 +1,78 @@
+[
+  {
+    "type": "class name",
+    "value": "NumberConverter"
+  },
+  {
+    "type": "purpose",
+    "value": "The class allows to convert decimal to binary, octal and hexadecimal repectively and contrarily"
+  },
+  {
+    "type": "method",
+    "value": "decimal_to_binary"
+  },
+  {
+    "type": "decimal_to_binary parameter",
+    "value": "decimal_num"
+  },
+  {
+    "type": "decimal_to_binary parameter doc",
+    "value": "int, decimal number"
+  },
+  {
+    "type": "decimal_to_binary return",
+    "value": "str, the binary representation of an integer."
+  },
+  {
+    "type": "decimal_to_binary behaviour",
+    "value": "Convert a number from decimal format to binary format."
+  },
+  {
+    "type": "decimal_to_binary example",
+    "value": ">>> NumberConverter.decimal_to_binary(42423)"
+  },
+  {
+    "type": "decimal_to_binary example",
+    "value": "'1010010110110111'"
+  },
+  {
+    "type": "method",
+    "value": "binary_to_decimal"
+  },
+  {
+    "type": "binary_to_decimal behaviour",
+    "value": "@staticmethod\n    def binary_to_decimal(binary_num):\n        \"\"\"\n        Convert a number from binary format to decimal format.\n        :param binary_num: str, binary number\n        :return: int, the decimal representation of binary number str.\n        >>> NumberConverter.binary_to_decimal('1010010110110111')\n        42423"
+  },
+  {
+    "type": "method",
+    "value": "decimal_to_octal"
+  },
+  {
+    "type": "decimal_to_octal behaviour",
+    "value": "@staticmethod\n    def decimal_to_octal(decimal_num):\n        \"\"\"\n        Convert a number from decimal format to octal format.\n        :param decimal_num: int, decimal number\n        :return: str, the octal representation of an integer.\n        >>> NumberConverter.decimal_to_octal(42423)\n        '122667'"
+  },
+  {
+    "type": "method",
+    "value": "octal_to_decimal"
+  },
+  {
+    "type": "octal_to_decimal behaviour",
+    "value": "@staticmethod\n    def octal_to_decimal(octal_num):\n        \"\"\"\n        Convert a number from octal format to decimal format.\n        :param octal_num: str, octal num\n        :return: int, the decimal representation of octal number str.\n        >>> NumberConverter.octal_to_decimal('122667')\n        42423"
+  },
+  {
+    "type": "method",
+    "value": "decimal_to_hex"
+  },
+  {
+    "type": "decimal_to_hex behaviour",
+    "value": "@staticmethod\n    def decimal_to_hex(decimal_num):\n        \"\"\"\n        Convert a number from decimal format to hex format.\n        :param decimal_num: int, decimal number\n        :return hex_num: str, the hex representation of an integer.\n        >>> NumberConverter.decimal_to_hex(42423)\n        'a5b7'"
+  },
+  {
+    "type": "method",
+    "value": "hex_to_decimal"
+  },
+  {
+    "type": "hex_to_decimal behaviour",
+    "value": "@staticmethod\n    def hex_to_decimal(hex_num):\n        \"\"\"\n        Convert a number from hex format to decimal format.\n        :param hex_num: str, hex num\n        :return: int, the decimal representation of hex number str.\n        >>> NumberConverter.hex_to_decimal('a5b7')\n        42423"
+  }
+]

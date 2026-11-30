@@ -1,0 +1,45 @@
+@startuml
+class DecryptionUtils {
+  + key = key
+  --
+  + <<create>> DecryptionUtils(key)
+  + caesar_decipher(ciphertext, shift)
+  + vigenere_decipher(ciphertext)
+  + rail_fence_decipher(encrypted_text, rails)
+}
+note top of DecryptionUtils
+  Purpose: This is a class that provides methods for decryption, including the Caesar cipher, Vigenere cipher, and Rail Fence cipher.
+  Imports: none
+  Constructor: Initializes the decryption utility with a key.
+  constructor key: The key to use for decryption,str.
+end note
+note right of DecryptionUtils::caesar_decipher
+  ciphertext: The ciphertext to decipher,str.
+  shift: The shift to use for decryption,int.
+  returns: The deciphered plaintext,str.
+  behaviour: Deciphers the given ciphertext using the Caesar cipher
+  examples:
+    >>> d = DecryptionUtils('key')
+    >>> d.caesar_decipher('ifmmp', 1)
+    'hello'
+end note
+note right of DecryptionUtils::vigenere_decipher
+  ciphertext: The ciphertext to decipher,str.
+  returns: The deciphered plaintext,str.
+  behaviour: Deciphers the given ciphertext using the Vigenere cipher
+  examples:
+    >>> d = DecryptionUtils('key')
+    >>> d.vigenere_decipher('ifmmp')
+    'ybocl'
+end note
+note right of DecryptionUtils::rail_fence_decipher
+  encrypted_text: The ciphertext to decipher,str.
+  rails: The number of rails to use for decryption,int.
+  returns: The deciphered plaintext,str.
+  behaviour: Deciphers the given ciphertext using the Rail Fence cipher
+  examples:
+    >>> d = DecryptionUtils('key')
+    >>> d.rail_fence_decipher('Hoo!el,Wrdl l', 3)
+    'Hello, World!'
+end note
+@enduml

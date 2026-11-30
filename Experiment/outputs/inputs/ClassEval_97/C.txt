@@ -1,0 +1,80 @@
+Text description:
+Requirements for the Python class `Words2Numbers`
+
+1. Purpose
+The class provides a text-to-number conversion utility, allowing conversion of written numbers (in words) to their numerical representation.
+
+2. Imports the code may use
+- none
+
+3. Creating an object
+The constructor takes no parameters.
+Initialize the word lists and dictionaries required for conversion
+When an object is created, it sets up these attributes:
+- `numwords`, starting value: {}
+- `units`, starting value: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen']
+- `tens`, starting value: ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']
+- `scales`, starting value: ['hundred', 'thousand', 'million', 'billion', 'trillion']
+- `ordinal_words`, starting value: {'first': 1, 'second': 2, 'third': 3, 'fifth': 5, 'eighth': 8, 'ninth': 9, 'twelfth': 12}
+- `ordinal_endings`, starting value: [('ieth', 'y'), ('th', '')]
+
+4. Methods
+
+4.1 Method `text2int`
+Parameters:
+- `textnum`: string, the word string to be converted
+Returns: string, the final converted integer string
+Behaviour: Convert the word string to the corresponding integer string
+Examples:
+    >>> w2n = Words2Numbers()
+    >>> w2n.text2int("thirty-two")
+    "32"
+
+4.2 Method `is_valid_input`
+Parameters:
+- `textnum`: The input text containing words representing numbers.
+Returns: True if input is valid, False otherwise.
+Behaviour: Check if the input text contains only valid words that can be converted into numbers.
+Examples:
+    >>> w2n = Words2Numbers()
+    >>> w2n.is_valid_input("thirty-two")
+    False
+
+UML class model (PlantUML):
+@startuml
+class Words2Numbers {
+  + numwords = {}
+  + units = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen']
+  + tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']
+  + scales = ['hundred', 'thousand', 'million', 'billion', 'trillion']
+  + ordinal_words = {'first': 1, 'second': 2, 'third': 3, 'fifth': 5, 'eighth': 8, 'ninth': 9, 'twelfth': 12}
+  + ordinal_endings = [('ieth', 'y'), ('th', '')]
+  --
+  + <<create>> Words2Numbers()
+  + text2int(textnum)
+  + is_valid_input(textnum)
+}
+note top of Words2Numbers
+  Purpose: The class provides a text-to-number conversion utility, allowing conversion of written numbers (in words) to their numerical representation.
+  Imports: none
+  Constructor: Initialize the word lists and dictionaries required for conversion
+end note
+note right of Words2Numbers::text2int
+  textnum: string, the word string to be converted
+  returns: string, the final converted integer string
+  behaviour: Convert the word string to the corresponding integer string
+  examples:
+    >>> w2n = Words2Numbers()
+    >>> w2n.text2int("thirty-two")
+    "32"
+end note
+note right of Words2Numbers::is_valid_input
+  textnum: The input text containing words representing numbers.
+  returns: True if input is valid, False otherwise.
+  behaviour: Check if the input text contains only valid words that can be converted into numbers.
+  examples:
+    >>> w2n = Words2Numbers()
+    >>> w2n.is_valid_input("thirty-two")
+    False
+end note
+@enduml

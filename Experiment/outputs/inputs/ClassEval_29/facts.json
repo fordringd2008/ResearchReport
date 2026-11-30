@@ -1,0 +1,110 @@
+[
+  {
+    "type": "class name",
+    "value": "DataStatistics"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class for performing data statistics, supporting to calculate the mean, median, and mode of a given data set."
+  },
+  {
+    "type": "import",
+    "value": "from collections import Counter"
+  },
+  {
+    "type": "method",
+    "value": "mean"
+  },
+  {
+    "type": "mean parameter",
+    "value": "data"
+  },
+  {
+    "type": "mean parameter doc",
+    "value": "list, data list"
+  },
+  {
+    "type": "mean return",
+    "value": "float, the mean value"
+  },
+  {
+    "type": "mean behaviour",
+    "value": "Calculate the average value of a group of data, accurate to two digits after the Decimal separator"
+  },
+  {
+    "type": "mean example",
+    "value": ">>> ds = DataStatistics()"
+  },
+  {
+    "type": "mean example",
+    "value": ">>> ds.mean([1, 2, 3, 4, 5])"
+  },
+  {
+    "type": "mean example",
+    "value": "3.00"
+  },
+  {
+    "type": "method",
+    "value": "median"
+  },
+  {
+    "type": "median parameter",
+    "value": "data"
+  },
+  {
+    "type": "median parameter doc",
+    "value": "list, data list"
+  },
+  {
+    "type": "median return",
+    "value": "float, the median value"
+  },
+  {
+    "type": "median behaviour",
+    "value": "Calculate the median of a group of data, accurate to two digits after the Decimal separator"
+  },
+  {
+    "type": "median example",
+    "value": ">>> ds = DataStatistics()"
+  },
+  {
+    "type": "median example",
+    "value": ">>> ds.median([2, 5, 1, 3, 4])"
+  },
+  {
+    "type": "median example",
+    "value": "3.00"
+  },
+  {
+    "type": "method",
+    "value": "mode"
+  },
+  {
+    "type": "mode parameter",
+    "value": "data"
+  },
+  {
+    "type": "mode parameter doc",
+    "value": "list, data list"
+  },
+  {
+    "type": "mode return",
+    "value": "float, the mode"
+  },
+  {
+    "type": "mode behaviour",
+    "value": "Calculate the mode of a set of data"
+  },
+  {
+    "type": "mode example",
+    "value": ">>> ds = DataStatistics()"
+  },
+  {
+    "type": "mode example",
+    "value": ">>> ds.mode([2, 2, 3, 3, 4])"
+  },
+  {
+    "type": "mode example",
+    "value": "[2, 3]"
+  }
+]

@@ -1,0 +1,148 @@
+Text description:
+Requirements for the Python class `SQLGenerator`
+
+1. Purpose
+This class generates SQL statements for common operations on a table, such as SELECT, INSERT, UPDATE, and DELETE.
+
+2. Imports the code may use
+- none
+
+3. Creating an object
+The constructor takes these parameters:
+- `table_name`: str
+Initialize the table name.
+When an object is created, it sets up these attributes:
+- `table_name`, starting value: table_name
+
+4. Methods
+
+4.1 Method `select`
+Parameters:
+- `fields`: list, optional. Default is None. The list of fields to be queried. (default value None)
+- `condition`: str, optional. Default is None. The condition expression for the query. (default value None)
+Returns: str. The generated SQL statement.
+Behaviour: Generates a SELECT SQL statement based on the specified fields and conditions.
+Examples:
+    >>> sql = SQLGenerator('table1')
+    >>> sql.select(['field1', 'field2'], 'filed3 = value1')
+    'SELECT field1, field2 FROM table1 WHERE filed3 = value1;'
+
+4.2 Method `insert`
+Parameters:
+- `data`: dict. The data to be inserted, in dictionary form where keys are field names and values are field values.
+Returns: str. The generated SQL statement.
+Behaviour: Generates an INSERT SQL statement based on the given data.
+Examples:
+    >>> sql.insert({'key1': 'value1', 'key2': 'value2'})
+    "INSERT INTO table1 (key1, key2) VALUES ('value1', 'value2');"
+
+4.3 Method `update`
+Parameters:
+- `data`: dict. The data to be updated, in dictionary form where keys are field names and values are new field values.
+- `condition`: str. The condition expression for the update.
+Returns: str. The generated SQL statement.
+Behaviour: Generates an UPDATE SQL statement based on the given data and condition.
+Examples:
+    >>> sql.update({'field1': 'new_value1', 'field2': 'new_value2'}, "field3 = value1")
+    "UPDATE table1 SET field1 = 'new_value1', field2 = 'new_value2' WHERE field3 = value1;"
+
+4.4 Method `delete`
+Parameters:
+- `condition`: str. The condition expression for the delete.
+Returns: str. The generated SQL statement.
+Behaviour: Generates a DELETE SQL statement based on the given condition.
+Examples:
+    >>> sql.delete("field1 = value1")
+    'DELETE FROM table1 WHERE field1 = value1;'
+
+4.5 Method `select_female_under_age`
+Parameters:
+- `age`: int. The specified age.
+Returns: str. The generated SQL statement.
+Behaviour: Generates a SQL statement to select females under a specified age.
+Examples:
+    >>> sql.select_female_under_age(30)
+    "SELECT * FROM table1 WHERE age < 30 AND gender = 'female';"
+
+4.6 Method `select_by_age_range`
+Parameters:
+- `min_age`: int. The minimum age.
+- `max_age`: int. The maximum age.
+Returns: str. The generated SQL statement.
+Behaviour: Generates a SQL statement to select records within a specified age range.
+Examples:
+    >>> sql.select_by_age_range(20, 30)
+    'SELECT * FROM table1 WHERE age BETWEEN 20 AND 30;'
+
+UML class model (PlantUML):
+@startuml
+class SQLGenerator {
+  + table_name = table_name
+  --
+  + <<create>> SQLGenerator(table_name)
+  + select(fields = None, condition = None)
+  + insert(data)
+  + update(data, condition)
+  + delete(condition)
+  + select_female_under_age(age)
+  + select_by_age_range(min_age, max_age)
+}
+note top of SQLGenerator
+  Purpose: This class generates SQL statements for common operations on a table, such as SELECT, INSERT, UPDATE, and DELETE.
+  Imports: none
+  Constructor: Initialize the table name.
+  constructor table_name: str
+end note
+note right of SQLGenerator::select
+  fields: list, optional. Default is None. The list of fields to be queried.
+  condition: str, optional. Default is None. The condition expression for the query.
+  returns: str. The generated SQL statement.
+  behaviour: Generates a SELECT SQL statement based on the specified fields and conditions.
+  examples:
+    >>> sql = SQLGenerator('table1')
+    >>> sql.select(['field1', 'field2'], 'filed3 = value1')
+    'SELECT field1, field2 FROM table1 WHERE filed3 = value1;'
+end note
+note right of SQLGenerator::insert
+  data: dict. The data to be inserted, in dictionary form where keys are field names and values are field values.
+  returns: str. The generated SQL statement.
+  behaviour: Generates an INSERT SQL statement based on the given data.
+  examples:
+    >>> sql.insert({'key1': 'value1', 'key2': 'value2'})
+    "INSERT INTO table1 (key1, key2) VALUES ('value1', 'value2');"
+end note
+note right of SQLGenerator::update
+  data: dict. The data to be updated, in dictionary form where keys are field names and values are new field values.
+  condition: str. The condition expression for the update.
+  returns: str. The generated SQL statement.
+  behaviour: Generates an UPDATE SQL statement based on the given data and condition.
+  examples:
+    >>> sql.update({'field1': 'new_value1', 'field2': 'new_value2'}, "field3 = value1")
+    "UPDATE table1 SET field1 = 'new_value1', field2 = 'new_value2' WHERE field3 = value1;"
+end note
+note right of SQLGenerator::delete
+  condition: str. The condition expression for the delete.
+  returns: str. The generated SQL statement.
+  behaviour: Generates a DELETE SQL statement based on the given condition.
+  examples:
+    >>> sql.delete("field1 = value1")
+    'DELETE FROM table1 WHERE field1 = value1;'
+end note
+note right of SQLGenerator::select_female_under_age
+  age: int. The specified age.
+  returns: str. The generated SQL statement.
+  behaviour: Generates a SQL statement to select females under a specified age.
+  examples:
+    >>> sql.select_female_under_age(30)
+    "SELECT * FROM table1 WHERE age < 30 AND gender = 'female';"
+end note
+note right of SQLGenerator::select_by_age_range
+  min_age: int. The minimum age.
+  max_age: int. The maximum age.
+  returns: str. The generated SQL statement.
+  behaviour: Generates a SQL statement to select records within a specified age range.
+  examples:
+    >>> sql.select_by_age_range(20, 30)
+    'SELECT * FROM table1 WHERE age BETWEEN 20 AND 30;'
+end note
+@enduml

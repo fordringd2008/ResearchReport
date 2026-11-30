@@ -1,0 +1,278 @@
+[
+  {
+    "type": "class name",
+    "value": "StockPortfolioTracker"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class as StockPortfolioTracker that allows to add stocks, remove stocks, buy stocks, sell stocks, calculate the total value of the portfolio, and obtain a summary of the portfolio."
+  },
+  {
+    "type": "constructor parameter",
+    "value": "cash_balance"
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize the StockPortfolioTracker class with a cash balance and an empty portfolio."
+  },
+  {
+    "type": "field",
+    "value": "portfolio"
+  },
+  {
+    "type": "field start value",
+    "value": "[]"
+  },
+  {
+    "type": "field",
+    "value": "cash_balance"
+  },
+  {
+    "type": "field start value",
+    "value": "cash_balance"
+  },
+  {
+    "type": "method",
+    "value": "add_stock"
+  },
+  {
+    "type": "add_stock parameter",
+    "value": "stock"
+  },
+  {
+    "type": "add_stock parameter doc",
+    "value": "a dictionary with keys \"name\", \"price\", and \"quantity\""
+  },
+  {
+    "type": "add_stock behaviour",
+    "value": "Add a stock to the portfolio."
+  },
+  {
+    "type": "add_stock example",
+    "value": ">>> tracker = StockPortfolioTracker(10000.0)"
+  },
+  {
+    "type": "add_stock example",
+    "value": ">>> tracker.add_stock({\"name\": \"AAPL\", \"price\": 150.0, \"quantity\": 10})"
+  },
+  {
+    "type": "add_stock example",
+    "value": ">>> tracker.portfolio"
+  },
+  {
+    "type": "add_stock example",
+    "value": "[{'name': 'AAPL', 'price': 150.0, 'quantity': 10}]"
+  },
+  {
+    "type": "method",
+    "value": "remove_stock"
+  },
+  {
+    "type": "remove_stock parameter",
+    "value": "stock"
+  },
+  {
+    "type": "remove_stock parameter doc",
+    "value": "a dictionary with keys \"name\", \"price\", and \"quantity\""
+  },
+  {
+    "type": "remove_stock behaviour",
+    "value": "Remove a stock from the portfolio."
+  },
+  {
+    "type": "remove_stock example",
+    "value": ">>> tracker = StockPortfolioTracker(10000.0)"
+  },
+  {
+    "type": "remove_stock example",
+    "value": ">>> tracker.portfolio = [{'name': 'AAPL', 'price': 150.0, 'quantity': 10}]"
+  },
+  {
+    "type": "remove_stock example",
+    "value": ">>> tracker.remove_stock({\"name\": \"AAPL\", \"price\": 150.0, \"quantity\": 10})"
+  },
+  {
+    "type": "remove_stock example",
+    "value": "True"
+  },
+  {
+    "type": "remove_stock example",
+    "value": ">>> tracker.portfolio"
+  },
+  {
+    "type": "remove_stock example",
+    "value": "[]"
+  },
+  {
+    "type": "method",
+    "value": "buy_stock"
+  },
+  {
+    "type": "buy_stock parameter",
+    "value": "stock"
+  },
+  {
+    "type": "buy_stock parameter doc",
+    "value": "a dictionary with keys \"name\", \"price\", and \"quantity\""
+  },
+  {
+    "type": "buy_stock return",
+    "value": "True if the stock was bought successfully, False if the cash balance is not enough."
+  },
+  {
+    "type": "buy_stock behaviour",
+    "value": "Buy a stock and add it to the portfolio."
+  },
+  {
+    "type": "buy_stock example",
+    "value": ">>> tracker = StockPortfolioTracker(10000.0)"
+  },
+  {
+    "type": "buy_stock example",
+    "value": ">>> tracker.buy_stock({\"name\": \"AAPL\", \"price\": 150.0, \"quantity\": 10})"
+  },
+  {
+    "type": "buy_stock example",
+    "value": "True"
+  },
+  {
+    "type": "buy_stock example",
+    "value": ">>> tracker.portfolio"
+  },
+  {
+    "type": "buy_stock example",
+    "value": "[{'name': 'AAPL', 'price': 150.0, 'quantity': 10}]"
+  },
+  {
+    "type": "method",
+    "value": "sell_stock"
+  },
+  {
+    "type": "sell_stock parameter",
+    "value": "stock"
+  },
+  {
+    "type": "sell_stock parameter doc",
+    "value": "a dictionary with keys \"name\", \"price\", and \"quantity\""
+  },
+  {
+    "type": "sell_stock return",
+    "value": "True if the stock was sold successfully, False if the quantity of the stock is not enough."
+  },
+  {
+    "type": "sell_stock behaviour",
+    "value": "Sell a stock and remove it from the portfolio and add the cash to the cash balance."
+  },
+  {
+    "type": "sell_stock example",
+    "value": ">>> tracker = StockPortfolioTracker(10000.0)"
+  },
+  {
+    "type": "sell_stock example",
+    "value": ">>> tracker.portfolio = [{'name': 'AAPL', 'price': 150.0, 'quantity': 10}]"
+  },
+  {
+    "type": "sell_stock example",
+    "value": ">>> tracker.sell_stock({\"name\": \"AAPL\", \"price\": 150.0, \"quantity\": 10})"
+  },
+  {
+    "type": "sell_stock example",
+    "value": "True"
+  },
+  {
+    "type": "sell_stock example",
+    "value": ">>> tracker.portfolio"
+  },
+  {
+    "type": "sell_stock example",
+    "value": "[]"
+  },
+  {
+    "type": "method",
+    "value": "calculate_portfolio_value"
+  },
+  {
+    "type": "calculate_portfolio_value return",
+    "value": "the total value of the portfolio, float."
+  },
+  {
+    "type": "calculate_portfolio_value behaviour",
+    "value": "Calculate the total value of the portfolio."
+  },
+  {
+    "type": "calculate_portfolio_value example",
+    "value": ">>> tracker = StockPortfolioTracker(10000.0)"
+  },
+  {
+    "type": "calculate_portfolio_value example",
+    "value": ">>> tracker.portfolio = [{'name': 'AAPL', 'price': 150.0, 'quantity': 10}]"
+  },
+  {
+    "type": "calculate_portfolio_value example",
+    "value": ">>> tracker.calculate_portfolio_value()"
+  },
+  {
+    "type": "calculate_portfolio_value example",
+    "value": "11500.0"
+  },
+  {
+    "type": "method",
+    "value": "get_portfolio_summary"
+  },
+  {
+    "type": "get_portfolio_summary return",
+    "value": "a tuple of the total value of the portfolio and a list of dictionaries with keys \"name\" and \"value\""
+  },
+  {
+    "type": "get_portfolio_summary behaviour",
+    "value": "Get a summary of the portfolio."
+  },
+  {
+    "type": "get_portfolio_summary example",
+    "value": ">>> tracker = StockPortfolioTracker(10000.0)"
+  },
+  {
+    "type": "get_portfolio_summary example",
+    "value": ">>> tracker.portfolio = [{'name': 'AAPL', 'price': 150.0, 'quantity': 10}]"
+  },
+  {
+    "type": "get_portfolio_summary example",
+    "value": ">>> tracker.get_portfolio_summary()"
+  },
+  {
+    "type": "get_portfolio_summary example",
+    "value": "(11500.0, [{'name': 'AAPL', 'value': 1500.0}])"
+  },
+  {
+    "type": "method",
+    "value": "get_stock_value"
+  },
+  {
+    "type": "get_stock_value parameter",
+    "value": "stock"
+  },
+  {
+    "type": "get_stock_value parameter doc",
+    "value": "a dictionary with keys \"name\", \"price\", and \"quantity\""
+  },
+  {
+    "type": "get_stock_value return",
+    "value": "the value of the stock, float."
+  },
+  {
+    "type": "get_stock_value behaviour",
+    "value": "Get the value of a stock."
+  },
+  {
+    "type": "get_stock_value example",
+    "value": ">>> tracker = StockPortfolioTracker(10000.0)"
+  },
+  {
+    "type": "get_stock_value example",
+    "value": ">>> tracker.get_stock_value({\"name\": \"AAPL\", \"price\": 150.0, \"quantity\": 10})"
+  },
+  {
+    "type": "get_stock_value example",
+    "value": "1500.0"
+  }
+]

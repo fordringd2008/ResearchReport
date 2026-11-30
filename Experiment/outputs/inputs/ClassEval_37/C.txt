@@ -1,0 +1,94 @@
+Text description:
+Requirements for the Python class `EncryptionUtils`
+
+1. Purpose
+This is a class that provides methods for encryption, including the Caesar cipher, Vigenere cipher, and Rail Fence cipher.
+
+2. Imports the code may use
+- none
+
+3. Creating an object
+The constructor takes these parameters:
+- `key`: The key to use for encryption, str.
+Initializes the class with a key.
+When an object is created, it sets up these attributes:
+- `key`, starting value: key
+
+4. Methods
+
+4.1 Method `caesar_cipher`
+Parameters:
+- `plaintext`: The plaintext to encrypt, str.
+- `shift`: The number of characters to shift each character in the plaintext, int.
+Returns: The ciphertext, str.
+Behaviour: Encrypts the plaintext using the Caesar cipher.
+Examples:
+    >>> e = EncryptionUtils("key")
+    >>> e.caesar_cipher("abc", 1)
+    'bcd'
+
+4.2 Method `vigenere_cipher`
+Parameters:
+- `plaintext`: The plaintext to encrypt, str.
+Returns: The ciphertext, str.
+Behaviour: Encrypts the plaintext using the Vigenere cipher.
+Examples:
+    >>> e = EncryptionUtils("key")
+    >>> e.vigenere_cipher("abc")
+    'kfa'
+
+4.3 Method `rail_fence_cipher`
+Parameters:
+- `plain_text`
+- `rails`
+Returns: The ciphertext, str.
+Behaviour: Encrypts the plaintext using the Rail Fence cipher.
+Examples:
+    >>> e = EncryptionUtils("key")
+    >>> e.rail_fence_cipher("abc", 2)
+    'acb'
+
+UML class model (PlantUML):
+@startuml
+class EncryptionUtils {
+  + key = key
+  --
+  + <<create>> EncryptionUtils(key)
+  + caesar_cipher(plaintext, shift)
+  + vigenere_cipher(plaintext)
+  + rail_fence_cipher(plain_text, rails)
+}
+note top of EncryptionUtils
+  Purpose: This is a class that provides methods for encryption, including the Caesar cipher, Vigenere cipher, and Rail Fence cipher.
+  Imports: none
+  Constructor: Initializes the class with a key.
+  constructor key: The key to use for encryption, str.
+end note
+note right of EncryptionUtils::caesar_cipher
+  plaintext: The plaintext to encrypt, str.
+  shift: The number of characters to shift each character in the plaintext, int.
+  returns: The ciphertext, str.
+  behaviour: Encrypts the plaintext using the Caesar cipher.
+  examples:
+    >>> e = EncryptionUtils("key")
+    >>> e.caesar_cipher("abc", 1)
+    'bcd'
+end note
+note right of EncryptionUtils::vigenere_cipher
+  plaintext: The plaintext to encrypt, str.
+  returns: The ciphertext, str.
+  behaviour: Encrypts the plaintext using the Vigenere cipher.
+  examples:
+    >>> e = EncryptionUtils("key")
+    >>> e.vigenere_cipher("abc")
+    'kfa'
+end note
+note right of EncryptionUtils::rail_fence_cipher
+  returns: The ciphertext, str.
+  behaviour: Encrypts the plaintext using the Rail Fence cipher.
+  examples:
+    >>> e = EncryptionUtils("key")
+    >>> e.rail_fence_cipher("abc", 2)
+    'acb'
+end note
+@enduml

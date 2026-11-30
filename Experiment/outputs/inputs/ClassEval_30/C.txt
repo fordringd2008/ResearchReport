@@ -1,0 +1,140 @@
+Text description:
+Requirements for the Python class `DataStatistics2`
+
+1. Purpose
+This is a class for performing data statistics, supporting to get the sum, minimum, maximum, variance, standard deviation, and correlation of a given dataset.
+
+2. Imports the code may use
+- import numpy as np
+
+3. Creating an object
+The constructor takes these parameters:
+- `data`: list
+Initialize Data List
+When an object is created, it sets up these attributes:
+- `data`, starting value: np.array(data)
+
+4. Methods
+
+4.1 Method `get_sum`
+Parameters: none
+Returns: float
+Behaviour: Calculate the sum of data
+Examples:
+    >>> ds2 = DataStatistics2([1, 2, 3, 4])
+    >>> ds2.get_sum()
+    10
+
+4.2 Method `get_min`
+Parameters: none
+Returns: float
+Behaviour: Calculate the minimum value in the data
+Examples:
+    >>> ds2 = DataStatistics2([1, 2, 3, 4])
+    >>> ds2.get_min()
+    1
+
+4.3 Method `get_max`
+Parameters: none
+Returns: float
+Behaviour: Calculate the maximum value in the data
+Examples:
+    >>> ds2 = DataStatistics2([1, 2, 3, 4])
+    >>> ds2.get_max()
+    4
+
+4.4 Method `get_variance`
+Parameters: none
+Returns: float
+Behaviour: Calculate variance, accurate to two digits after the Decimal separator
+Examples:
+    >>> ds2 = DataStatistics2([1, 2, 3, 4])
+    >>> ds2.get_variance()
+    1.25
+
+4.5 Method `get_std_deviation`
+Parameters: none
+Returns: float
+Behaviour: Calculate standard deviation, accurate to two digits after the Decimal separator
+Examples:
+    >>> ds2 = DataStatistics2([1, 2, 3, 4])
+    >>> ds2.get_std_deviation()
+    1.12
+
+4.6 Method `get_correlation`
+Parameters: none
+Returns: float
+Behaviour: Calculate correlation
+Examples:
+    >>> ds2 = DataStatistics2([1, 2, 3, 4])
+    >>> ds2.get_correlation()
+    1.0
+
+UML class model (PlantUML):
+@startuml
+class DataStatistics2 {
+  + data = np.array(data)
+  --
+  + <<create>> DataStatistics2(data)
+  + get_sum()
+  + get_min()
+  + get_max()
+  + get_variance()
+  + get_std_deviation()
+  + get_correlation()
+}
+note top of DataStatistics2
+  Purpose: This is a class for performing data statistics, supporting to get the sum, minimum, maximum, variance, standard deviation, and correlation of a given dataset.
+  Imports: import numpy as np
+  Constructor: Initialize Data List
+  constructor data: list
+end note
+note right of DataStatistics2::get_sum
+  returns: float
+  behaviour: Calculate the sum of data
+  examples:
+    >>> ds2 = DataStatistics2([1, 2, 3, 4])
+    >>> ds2.get_sum()
+    10
+end note
+note right of DataStatistics2::get_min
+  returns: float
+  behaviour: Calculate the minimum value in the data
+  examples:
+    >>> ds2 = DataStatistics2([1, 2, 3, 4])
+    >>> ds2.get_min()
+    1
+end note
+note right of DataStatistics2::get_max
+  returns: float
+  behaviour: Calculate the maximum value in the data
+  examples:
+    >>> ds2 = DataStatistics2([1, 2, 3, 4])
+    >>> ds2.get_max()
+    4
+end note
+note right of DataStatistics2::get_variance
+  returns: float
+  behaviour: Calculate variance, accurate to two digits after the Decimal separator
+  examples:
+    >>> ds2 = DataStatistics2([1, 2, 3, 4])
+    >>> ds2.get_variance()
+    1.25
+end note
+note right of DataStatistics2::get_std_deviation
+  returns: float
+  behaviour: Calculate standard deviation, accurate to two digits after the Decimal separator
+  examples:
+    >>> ds2 = DataStatistics2([1, 2, 3, 4])
+    >>> ds2.get_std_deviation()
+    1.12
+end note
+note right of DataStatistics2::get_correlation
+  returns: float
+  behaviour: Calculate correlation
+  examples:
+    >>> ds2 = DataStatistics2([1, 2, 3, 4])
+    >>> ds2.get_correlation()
+    1.0
+end note
+@enduml

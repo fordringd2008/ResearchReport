@@ -1,0 +1,48 @@
+Requirements for the Python class `DecryptionUtils`
+
+1. Purpose
+This is a class that provides methods for decryption, including the Caesar cipher, Vigenere cipher, and Rail Fence cipher.
+
+2. Imports the code may use
+- none
+
+3. Creating an object
+The constructor takes these parameters:
+- `key`: The key to use for decryption,str.
+Initializes the decryption utility with a key.
+When an object is created, it sets up these attributes:
+- `key`, starting value: key
+
+4. Methods
+
+4.1 Method `caesar_decipher`
+Parameters:
+- `ciphertext`: The ciphertext to decipher,str.
+- `shift`: The shift to use for decryption,int.
+Returns: The deciphered plaintext,str.
+Behaviour: Deciphers the given ciphertext using the Caesar cipher
+Examples:
+    >>> d = DecryptionUtils('key')
+    >>> d.caesar_decipher('ifmmp', 1)
+    'hello'
+
+4.2 Method `vigenere_decipher`
+Parameters:
+- `ciphertext`: The ciphertext to decipher,str.
+Returns: The deciphered plaintext,str.
+Behaviour: Deciphers the given ciphertext using the Vigenere cipher
+Examples:
+    >>> d = DecryptionUtils('key')
+    >>> d.vigenere_decipher('ifmmp')
+    'ybocl'
+
+4.3 Method `rail_fence_decipher`
+Parameters:
+- `encrypted_text`: The ciphertext to decipher,str.
+- `rails`: The number of rails to use for decryption,int.
+Returns: The deciphered plaintext,str.
+Behaviour: Deciphers the given ciphertext using the Rail Fence cipher
+Examples:
+    >>> d = DecryptionUtils('key')
+    >>> d.rail_fence_decipher('Hoo!el,Wrdl l', 3)
+    'Hello, World!'

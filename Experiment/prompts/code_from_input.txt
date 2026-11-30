@@ -1,0 +1,11 @@
+Write a complete Python class that meets the specification below.
+
+Rules:
+- Use exactly the class name, method names and parameters given in the specification.
+- Put any needed import statements at the top.
+- Implement every method fully. Do not leave placeholders.
+- Do not write tests, example usage or a main block.
+- Answer with one ```python code block and nothing else.
+
+Specification:
+{INPUT}

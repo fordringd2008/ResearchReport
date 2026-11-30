@@ -1,0 +1,126 @@
+[
+  {
+    "type": "class name",
+    "value": "CookiesUtil"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class as utility for managing and manipulating Cookies, including methods for retrieving, saving, and setting Cookies data."
+  },
+  {
+    "type": "import",
+    "value": "import json"
+  },
+  {
+    "type": "constructor parameter",
+    "value": "cookies_file"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "The cookies file to use, str."
+  },
+  {
+    "type": "constructor description",
+    "value": "Initializes the CookiesUtil with the specified cookies file."
+  },
+  {
+    "type": "field",
+    "value": "cookies_file"
+  },
+  {
+    "type": "field start value",
+    "value": "cookies_file"
+  },
+  {
+    "type": "field",
+    "value": "cookies"
+  },
+  {
+    "type": "field start value",
+    "value": "None"
+  },
+  {
+    "type": "method",
+    "value": "get_cookies"
+  },
+  {
+    "type": "get_cookies parameter",
+    "value": "reponse"
+  },
+  {
+    "type": "get_cookies parameter doc",
+    "value": "The response to get cookies from, dict."
+  },
+  {
+    "type": "get_cookies behaviour",
+    "value": "Gets the cookies from the specified response,and save it to cookies_file."
+  },
+  {
+    "type": "get_cookies example",
+    "value": ">>> cookies_util = CookiesUtil('cookies.json')"
+  },
+  {
+    "type": "get_cookies example",
+    "value": ">>> cookies_util.get_cookies({'cookies': {'key1': 'value1', 'key2': 'value2'}})"
+  },
+  {
+    "type": "get_cookies example",
+    "value": ">>> cookies_util.cookies"
+  },
+  {
+    "type": "get_cookies example",
+    "value": "{'key1': 'value1', 'key2': 'value2'}"
+  },
+  {
+    "type": "method",
+    "value": "load_cookies"
+  },
+  {
+    "type": "load_cookies return",
+    "value": "The cookies data, dict."
+  },
+  {
+    "type": "load_cookies behaviour",
+    "value": "Loads the cookies from the cookies_file to the cookies data."
+  },
+  {
+    "type": "load_cookies example",
+    "value": ">>> cookies_util = CookiesUtil('cookies.json')"
+  },
+  {
+    "type": "load_cookies example",
+    "value": ">>> cookies_util.load_cookies()"
+  },
+  {
+    "type": "load_cookies example",
+    "value": "{'key1': 'value1', 'key2': 'value2'}"
+  },
+  {
+    "type": "method",
+    "value": "_save_cookies"
+  },
+  {
+    "type": "_save_cookies return",
+    "value": "True if successful, False otherwise."
+  },
+  {
+    "type": "_save_cookies behaviour",
+    "value": "Saves the cookies to the cookies_file, and returns True if successful, False otherwise."
+  },
+  {
+    "type": "_save_cookies example",
+    "value": ">>> cookies_util = CookiesUtil('cookies.json')"
+  },
+  {
+    "type": "_save_cookies example",
+    "value": ">>> cookies_util.cookies = {'key1': 'value1', 'key2': 'value2'}"
+  },
+  {
+    "type": "_save_cookies example",
+    "value": ">>> cookies_util._save_cookies()"
+  },
+  {
+    "type": "_save_cookies example",
+    "value": "True"
+  }
+]

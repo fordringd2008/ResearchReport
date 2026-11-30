@@ -1,0 +1,57 @@
+@startuml
+class TriCalculator {
+  --
+  + <<create>> TriCalculator()
+  + cos(x)
+  + factorial(a)
+  + taylor(x, n)
+  + sin(x)
+  + tan(x)
+}
+note top of TriCalculator
+  Purpose: The class allows to calculate trigonometric values, including cosine, sine, and tangent, using Taylor series approximations.
+  Imports: from math import pi, fabs
+end note
+note right of TriCalculator::cos
+  x: float
+  returns: float
+  behaviour: Calculate the cos value of the x-degree angle
+  examples:
+    >>> tricalculator = TriCalculator()
+    >>> tricalculator.cos(60)
+    0.5
+end note
+note right of TriCalculator::factorial
+  a: int
+  returns: int
+  behaviour: Calculate the factorial of a
+  examples:
+    >>> tricalculator.factorial(5)
+    120
+end note
+note right of TriCalculator::taylor
+  x: int
+  n: int
+  returns: float
+  behaviour: Finding the n-order Taylor expansion value of cos (x/180 * pi)
+  examples:
+    >>> tricalculator.taylor(60, 50)
+    0.5000000000000001
+end note
+note right of TriCalculator::sin
+  x: float
+  returns: float
+  behaviour: Calculate the sin value of the x-degree angle
+  examples:
+    >>> tricalculator.sin(30)
+    0.5
+end note
+note right of TriCalculator::tan
+  x: float
+  returns: float
+  behaviour: Calculate the tan value of the x-degree angle
+  examples:
+    >>> tricalculator.tan(45)
+    1.0
+end note
+@enduml

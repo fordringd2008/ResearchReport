@@ -1,0 +1,102 @@
+[
+  {
+    "type": "class name",
+    "value": "Manacher"
+  },
+  {
+    "type": "purpose",
+    "value": "his is a class that implements a manacher algorithm to find the Longest palindromic substring in a given string."
+  },
+  {
+    "type": "constructor parameter",
+    "value": "input_string"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "The input_string to be searched, str."
+  },
+  {
+    "type": "constructor description",
+    "value": "Initializes the Manacher class with the given input_string."
+  },
+  {
+    "type": "field",
+    "value": "input_string"
+  },
+  {
+    "type": "field start value",
+    "value": "input_string"
+  },
+  {
+    "type": "method",
+    "value": "palindromic_length"
+  },
+  {
+    "type": "palindromic_length parameter",
+    "value": "center"
+  },
+  {
+    "type": "palindromic_length parameter doc",
+    "value": "The center of the palindromic substring, int."
+  },
+  {
+    "type": "palindromic_length parameter",
+    "value": "diff"
+  },
+  {
+    "type": "palindromic_length parameter doc",
+    "value": "The difference between the center and the current position, int."
+  },
+  {
+    "type": "palindromic_length parameter",
+    "value": "string"
+  },
+  {
+    "type": "palindromic_length parameter doc",
+    "value": "The string to be searched, str."
+  },
+  {
+    "type": "palindromic_length return",
+    "value": "The length of the palindromic substring, int."
+  },
+  {
+    "type": "palindromic_length behaviour",
+    "value": "Recursively calculates the length of the palindromic substring based on a given center, difference value, and input string."
+  },
+  {
+    "type": "palindromic_length example",
+    "value": ">>> manacher = Manacher('ababa')"
+  },
+  {
+    "type": "palindromic_length example",
+    "value": ">>> manacher.palindromic_length(2, 1, 'a|b|a|b|a')"
+  },
+  {
+    "type": "palindromic_length example",
+    "value": "2"
+  },
+  {
+    "type": "method",
+    "value": "palindromic_string"
+  },
+  {
+    "type": "palindromic_string return",
+    "value": "The longest palindromic substring, str."
+  },
+  {
+    "type": "palindromic_string behaviour",
+    "value": "Finds the longest palindromic substring in the given string."
+  },
+  {
+    "type": "palindromic_string example",
+    "value": ">>> manacher = Manacher('ababaxse')"
+  },
+  {
+    "type": "palindromic_string example",
+    "value": ">>> manacher.palindromic_string()"
+  },
+  {
+    "type": "palindromic_string example",
+    "value": "'ababa'"
+  }
+]

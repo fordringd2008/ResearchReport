@@ -1,0 +1,166 @@
+[
+  {
+    "type": "class name",
+    "value": "TriCalculator"
+  },
+  {
+    "type": "purpose",
+    "value": "The class allows to calculate trigonometric values, including cosine, sine, and tangent, using Taylor series approximations."
+  },
+  {
+    "type": "import",
+    "value": "from math import pi, fabs"
+  },
+  {
+    "type": "method",
+    "value": "cos"
+  },
+  {
+    "type": "cos parameter",
+    "value": "x"
+  },
+  {
+    "type": "cos parameter doc",
+    "value": "float"
+  },
+  {
+    "type": "cos return",
+    "value": "float"
+  },
+  {
+    "type": "cos behaviour",
+    "value": "Calculate the cos value of the x-degree angle"
+  },
+  {
+    "type": "cos example",
+    "value": ">>> tricalculator = TriCalculator()"
+  },
+  {
+    "type": "cos example",
+    "value": ">>> tricalculator.cos(60)"
+  },
+  {
+    "type": "cos example",
+    "value": "0.5"
+  },
+  {
+    "type": "method",
+    "value": "factorial"
+  },
+  {
+    "type": "factorial parameter",
+    "value": "a"
+  },
+  {
+    "type": "factorial parameter doc",
+    "value": "int"
+  },
+  {
+    "type": "factorial return",
+    "value": "int"
+  },
+  {
+    "type": "factorial behaviour",
+    "value": "Calculate the factorial of a"
+  },
+  {
+    "type": "factorial example",
+    "value": ">>> tricalculator.factorial(5)"
+  },
+  {
+    "type": "factorial example",
+    "value": "120"
+  },
+  {
+    "type": "method",
+    "value": "taylor"
+  },
+  {
+    "type": "taylor parameter",
+    "value": "x"
+  },
+  {
+    "type": "taylor parameter doc",
+    "value": "int"
+  },
+  {
+    "type": "taylor parameter",
+    "value": "n"
+  },
+  {
+    "type": "taylor parameter doc",
+    "value": "int"
+  },
+  {
+    "type": "taylor return",
+    "value": "float"
+  },
+  {
+    "type": "taylor behaviour",
+    "value": "Finding the n-order Taylor expansion value of cos (x/180 * pi)"
+  },
+  {
+    "type": "taylor example",
+    "value": ">>> tricalculator.taylor(60, 50)"
+  },
+  {
+    "type": "taylor example",
+    "value": "0.5000000000000001"
+  },
+  {
+    "type": "method",
+    "value": "sin"
+  },
+  {
+    "type": "sin parameter",
+    "value": "x"
+  },
+  {
+    "type": "sin parameter doc",
+    "value": "float"
+  },
+  {
+    "type": "sin return",
+    "value": "float"
+  },
+  {
+    "type": "sin behaviour",
+    "value": "Calculate the sin value of the x-degree angle"
+  },
+  {
+    "type": "sin example",
+    "value": ">>> tricalculator.sin(30)"
+  },
+  {
+    "type": "sin example",
+    "value": "0.5"
+  },
+  {
+    "type": "method",
+    "value": "tan"
+  },
+  {
+    "type": "tan parameter",
+    "value": "x"
+  },
+  {
+    "type": "tan parameter doc",
+    "value": "float"
+  },
+  {
+    "type": "tan return",
+    "value": "float"
+  },
+  {
+    "type": "tan behaviour",
+    "value": "Calculate the tan value of the x-degree angle"
+  },
+  {
+    "type": "tan example",
+    "value": ">>> tricalculator.tan(45)"
+  },
+  {
+    "type": "tan example",
+    "value": "1.0"
+  }
+]

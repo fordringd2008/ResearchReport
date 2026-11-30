@@ -1,0 +1,55 @@
+@startuml
+class CurrencyConverter {
+  + rates = {'USD': 1.0, 'EUR': 0.85, 'GBP': 0.72, 'JPY': 110.15, 'CAD': 1.23, 'AUD': 1.34, 'CNY': 6.4}
+  --
+  + <<create>> CurrencyConverter()
+  + convert(amount, from_currency, to_currency)
+  + get_supported_currencies()
+  + add_currency_rate(currency, rate)
+  + update_currency_rate(currency, new_rate)
+}
+note top of CurrencyConverter
+  Purpose: This is a class for currency conversion, which supports to convert amounts between different currencies, retrieve supported currencies, add new currency rates, and update existing currency rates.
+  Imports: none
+  Constructor: Initialize the exchange rate of the US dollar against various currencies
+end note
+note right of CurrencyConverter::convert
+  amount: float, The value of a given currency
+  from_currency: string, source currency type
+  to_currency: string, target currency type
+  returns: float, value converted to another currency type
+  behaviour: Convert the value of a given currency to another currency type
+  examples:
+    >>> cc = CurrencyConverter()
+    >>> cc.convert(64, 'CNY','USD')
+    10.0
+end note
+note right of CurrencyConverter::get_supported_currencies
+  returns: list, All supported currency types
+  behaviour: Returns a list of supported currency types
+  examples:
+    >>> cc = CurrencyConverter()
+    >>> cc.get_supported_currencies()
+    ['USD','EUR','GBP','JPY','CAD','AUD','CNY']
+end note
+note right of CurrencyConverter::add_currency_rate
+  currency: string, currency type to be added
+  rate: float, exchange rate for this type of currency
+  returns: If successful, returns None; if unsuccessful, returns False
+  behaviour: Add a new supported currency type, return False if the currency type is already in the support list
+  examples:
+    >>> cc = CurrencyConverter()
+    >>> cc.add_currency_rate('KRW', 1308.84)
+    self.rates['KRW'] = 1308.84
+end note
+note right of CurrencyConverter::update_currency_rate
+  currency: string
+  new_rate: float
+  returns: If successful, returns None; if unsuccessful, returns False
+  behaviour: Update the exchange rate for a certain currency
+  examples:
+    >>> cc = CurrencyConverter()
+    >>> cc.update_currency_rate('CNY', 7.18)
+    self.rates['CNY'] = 7.18
+end note
+@enduml

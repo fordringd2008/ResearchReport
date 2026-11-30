@@ -1,0 +1,82 @@
+[
+  {
+    "type": "class name",
+    "value": "SQLQueryBuilder"
+  },
+  {
+    "type": "purpose",
+    "value": "This class provides to build SQL queries, including SELECT, INSERT, UPDATE, and DELETE statements."
+  },
+  {
+    "type": "method",
+    "value": "select"
+  },
+  {
+    "type": "select parameter",
+    "value": "table"
+  },
+  {
+    "type": "select parameter doc",
+    "value": "str, the query table in database."
+  },
+  {
+    "type": "select parameter",
+    "value": "columns"
+  },
+  {
+    "type": "select default",
+    "value": "'*'"
+  },
+  {
+    "type": "select parameter doc",
+    "value": "list of str, ['col1', 'col2']."
+  },
+  {
+    "type": "select parameter",
+    "value": "where"
+  },
+  {
+    "type": "select default",
+    "value": "None"
+  },
+  {
+    "type": "select parameter doc",
+    "value": "dict, {key1: value1, key2: value2 ...}. The query condition."
+  },
+  {
+    "type": "select behaviour",
+    "value": "Generate the SELECT SQL statement from the given parameters. return query: str, the SQL query statement."
+  },
+  {
+    "type": "select example",
+    "value": ">>> SQLQueryBuilder.select('table1', columns = [\"col1\",\"col2\"], where = {\"age\": 15})"
+  },
+  {
+    "type": "select example",
+    "value": "\"SELECT col1, col2 FROM table1 WHERE age='15'\""
+  },
+  {
+    "type": "method",
+    "value": "insert"
+  },
+  {
+    "type": "insert behaviour",
+    "value": "@staticmethod\n    def insert(table, data):\n        \"\"\"\n        Generate the INSERT SQL statement from the given parameters.\n        :param table: str, the table to be inserted in database.\n        :param data: dict, the key and value in SQL insert statement\n        :return query: str, the SQL insert statement.\n        >>> SQLQueryBuilder.insert('table1', {'name': 'Test', 'age': 14})\n        \"INSERT INTO table1 (name, age) VALUES ('Test', '14')\""
+  },
+  {
+    "type": "method",
+    "value": "delete"
+  },
+  {
+    "type": "delete behaviour",
+    "value": "@staticmethod\n    def delete(table, where=None):\n        \"\"\"\n        Generate the DELETE SQL statement from the given parameters.\n        :param table: str, the table that will be excuted with DELETE operation in database\n        :param where: dict, {key1: value1, key2: value2 ...}. The query condition.\n        :return query: str, the SQL delete statement.\n        >>> SQLQueryBuilder.delete('table1', {'name': 'Test', 'age': 14})\n        \"DELETE FROM table1 WHERE name='Test' AND age='14'\""
+  },
+  {
+    "type": "method",
+    "value": "update"
+  },
+  {
+    "type": "update behaviour",
+    "value": "@staticmethod\n    def update(table, data, where=None):\n        \"\"\"\n        Generate the UPDATE SQL statement from the given parameters.\n        :param table: str, the table that will be excuted with UPDATE operation in database\n        :param data: dict, the key and value in SQL update statement\n        :param where: dict, {key1: value1, key2: value2 ...}. The query condition.\n        >>> SQLQueryBuilder.update('table1', {'name': 'Test2', 'age': 15}, where = {'name':'Test'})\n        \"UPDATE table1 SET name='Test2', age='15' WHERE name='Test'\""
+  }
+]

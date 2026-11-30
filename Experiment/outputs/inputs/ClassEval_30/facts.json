@@ -1,0 +1,178 @@
+[
+  {
+    "type": "class name",
+    "value": "DataStatistics2"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class for performing data statistics, supporting to get the sum, minimum, maximum, variance, standard deviation, and correlation of a given dataset."
+  },
+  {
+    "type": "import",
+    "value": "import numpy as np"
+  },
+  {
+    "type": "constructor parameter",
+    "value": "data"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "list"
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize Data List"
+  },
+  {
+    "type": "field",
+    "value": "data"
+  },
+  {
+    "type": "field start value",
+    "value": "np.array(data)"
+  },
+  {
+    "type": "method",
+    "value": "get_sum"
+  },
+  {
+    "type": "get_sum return",
+    "value": "float"
+  },
+  {
+    "type": "get_sum behaviour",
+    "value": "Calculate the sum of data"
+  },
+  {
+    "type": "get_sum example",
+    "value": ">>> ds2 = DataStatistics2([1, 2, 3, 4])"
+  },
+  {
+    "type": "get_sum example",
+    "value": ">>> ds2.get_sum()"
+  },
+  {
+    "type": "get_sum example",
+    "value": "10"
+  },
+  {
+    "type": "method",
+    "value": "get_min"
+  },
+  {
+    "type": "get_min return",
+    "value": "float"
+  },
+  {
+    "type": "get_min behaviour",
+    "value": "Calculate the minimum value in the data"
+  },
+  {
+    "type": "get_min example",
+    "value": ">>> ds2 = DataStatistics2([1, 2, 3, 4])"
+  },
+  {
+    "type": "get_min example",
+    "value": ">>> ds2.get_min()"
+  },
+  {
+    "type": "get_min example",
+    "value": "1"
+  },
+  {
+    "type": "method",
+    "value": "get_max"
+  },
+  {
+    "type": "get_max return",
+    "value": "float"
+  },
+  {
+    "type": "get_max behaviour",
+    "value": "Calculate the maximum value in the data"
+  },
+  {
+    "type": "get_max example",
+    "value": ">>> ds2 = DataStatistics2([1, 2, 3, 4])"
+  },
+  {
+    "type": "get_max example",
+    "value": ">>> ds2.get_max()"
+  },
+  {
+    "type": "get_max example",
+    "value": "4"
+  },
+  {
+    "type": "method",
+    "value": "get_variance"
+  },
+  {
+    "type": "get_variance return",
+    "value": "float"
+  },
+  {
+    "type": "get_variance behaviour",
+    "value": "Calculate variance, accurate to two digits after the Decimal separator"
+  },
+  {
+    "type": "get_variance example",
+    "value": ">>> ds2 = DataStatistics2([1, 2, 3, 4])"
+  },
+  {
+    "type": "get_variance example",
+    "value": ">>> ds2.get_variance()"
+  },
+  {
+    "type": "get_variance example",
+    "value": "1.25"
+  },
+  {
+    "type": "method",
+    "value": "get_std_deviation"
+  },
+  {
+    "type": "get_std_deviation return",
+    "value": "float"
+  },
+  {
+    "type": "get_std_deviation behaviour",
+    "value": "Calculate standard deviation, accurate to two digits after the Decimal separator"
+  },
+  {
+    "type": "get_std_deviation example",
+    "value": ">>> ds2 = DataStatistics2([1, 2, 3, 4])"
+  },
+  {
+    "type": "get_std_deviation example",
+    "value": ">>> ds2.get_std_deviation()"
+  },
+  {
+    "type": "get_std_deviation example",
+    "value": "1.12"
+  },
+  {
+    "type": "method",
+    "value": "get_correlation"
+  },
+  {
+    "type": "get_correlation return",
+    "value": "float"
+  },
+  {
+    "type": "get_correlation behaviour",
+    "value": "Calculate correlation"
+  },
+  {
+    "type": "get_correlation example",
+    "value": ">>> ds2 = DataStatistics2([1, 2, 3, 4])"
+  },
+  {
+    "type": "get_correlation example",
+    "value": ">>> ds2.get_correlation()"
+  },
+  {
+    "type": "get_correlation example",
+    "value": "1.0"
+  }
+]

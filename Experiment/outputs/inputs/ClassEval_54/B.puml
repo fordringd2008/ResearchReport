@@ -1,0 +1,89 @@
+@startuml
+class MahjongConnect {
+  + BOARD_SIZE = BOARD_SIZE
+  + ICONS = ICONS
+  + board = self.create_board()
+  --
+  + <<create>> MahjongConnect(BOARD_SIZE, ICONS)
+  + create_board()
+  + is_valid_move(pos1, pos2)
+  + has_path(pos1, pos2)
+  + remove_icons(pos1, pos2)
+  + is_game_over()
+}
+note top of MahjongConnect
+  Purpose: MahjongConnect is a class representing a game board for Mahjong Connect with features like creating the board, checking valid moves, finding paths, removing icons, and checking if the game is over.
+  Imports: import random
+  Constructor: initialize the board size and the icon list, create the game board
+  constructor BOARD_SIZE: list of two integer numbers, representing the number of rows and columns of the game board
+  constructor ICONS: list of string, representing the icons
+end note
+note right of MahjongConnect::create_board
+  returns: 2-dimensional list, the game board
+  behaviour: create the game board with the given board size and icons
+  examples:
+    >>> mc = MahjongConnect([4, 4], ['a', 'b', 'c'])
+    >>> mc.create_board()
+    mc.board = [['a', 'b', 'c', 'a'],
+    ['a', 'b', 'c', 'a'],
+    ['a', 'b', 'c', 'a'],
+    ['a', 'b', 'c', 'a']]
+end note
+note right of MahjongConnect::is_valid_move
+  pos1: position tuple(x, y) of the first icon
+  pos2: position tuple(x, y) of the second icon
+  returns: True or False ,representing whether the move of two icons is valid
+  behaviour: check if the move of two icons is valid (i.e. positions are within the game board range, the two positions are not the same, the two positions have the same icon, and there is a valid path between the two positions)
+  examples:
+    >>> mc = MahjongConnect([4, 4], ['a', 'b', 'c'])
+    mc.board = [['a', 'b', 'c', 'a'],
+    ['a', 'b', 'c', 'a'],
+    ['a', 'b', 'c', 'a'],
+    ['a', 'b', 'c', 'a']]
+    >>> mc.is_valid_move((0, 0), (1, 0))
+    True
+end note
+note right of MahjongConnect::has_path
+  pos1: position tuple(x, y) of the first icon
+  pos2: position tuple(x, y) of the second icon
+  returns: True or False ,representing whether there is a path between two icons
+  behaviour: check if there is a path between two icons
+  examples:
+    >>> mc = MahjongConnect([4, 4], ['a', 'b', 'c'])
+    mc.board = [['a', 'b', 'c', 'a'],
+    ['a', 'b', 'c', 'a'],
+    ['a', 'b', 'c', 'a'],
+    ['a', 'b', 'c', 'a']]
+    >>> mc.is_valid_move((0, 0), (1, 0))
+    True
+end note
+note right of MahjongConnect::remove_icons
+  pos1: position tuple(x, y) of the first icon to be removed
+  pos2: position tuple(x, y) of the second icon to be removed
+  returns: None
+  behaviour: remove the connected icons on the game board
+  examples:
+    >>> mc = MahjongConnect([4, 4], ['a', 'b', 'c'])
+    mc.board = [['a', 'b', 'c', 'a'],
+    ['a', 'b', 'c', 'a'],
+    ['a', 'b', 'c', 'a'],
+    ['a', 'b', 'c', 'a']]
+    >>> mc.remove_icons((0, 0), (1, 0))
+    mc.board = [[' ', 'b', 'c', 'a'],
+    [' ', 'b', 'c', 'a'],
+    ['a', 'b', 'c', 'a'],
+    ['a', 'b', 'c', 'a']]
+end note
+note right of MahjongConnect::is_game_over
+  returns: True or False ,representing whether the game is over
+  behaviour: Check if the game is over (i.e., if there are no more icons on the game board)
+  examples:
+    >>> mc = MahjongConnect([4, 4] ['a', 'b', 'c'])
+    >>> mc.board = [[' ', ' ', ' ', ' '],
+    >>>         [' ', ' ', ' ', ' '],
+    >>>         [' ', ' ', ' ', ' '],
+    >>>         [' ', ' ', ' ', ' ']]
+    >>> mc.is_game_over()
+    True
+end note
+@enduml

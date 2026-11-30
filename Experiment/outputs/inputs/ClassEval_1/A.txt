@@ -1,0 +1,64 @@
+Requirements for the Python class `AreaCalculator`
+
+1. Purpose
+This is a class for calculating the area of different shapes, including circle, sphere, cylinder, sector and annulus.
+
+2. Imports the code may use
+- import math
+
+3. Creating an object
+The constructor takes these parameters:
+- `radius`: float
+Initialize the radius for shapes.
+When an object is created, it sets up these attributes:
+- `radius`, starting value: radius
+
+4. Methods
+
+4.1 Method `calculate_circle_area`
+Parameters: none
+Returns: area of circle, float
+Behaviour: calculate the area of circle based on self.radius
+Examples:
+    >>> areaCalculator = AreaCalculator(2)
+    >>> areaCalculator.calculate_circle_area()
+    12.566370614359172
+
+4.2 Method `calculate_sphere_area`
+Parameters: none
+Returns: area of sphere, float
+Behaviour: calculate the area of sphere based on self.radius
+Examples:
+    >>> areaCalculator = AreaCalculator(2)
+    >>> areaCalculator.calculate_sphere_area()
+    50.26548245743669
+
+4.3 Method `calculate_cylinder_area`
+Parameters:
+- `height`: height of cylinder, float
+Returns: area of cylinder, float
+Behaviour: calculate the area of cylinder based on self.radius and height
+Examples:
+    >>> areaCalculator = AreaCalculator(2)
+    >>> areaCalculator.calculate_cylinder_area(3)
+    62.83185307179586
+
+4.4 Method `calculate_sector_area`
+Parameters:
+- `angle`: angle of sector, float
+Returns: area of sector, float
+Behaviour: calculate the area of sector based on self.radius and angle
+Examples:
+    >>> areaCalculator = AreaCalculator(2)
+    >>> areaCalculator.calculate_sector_area(math.pi)
+    6.283185307179586
+
+4.5 Method `calculate_annulus_area`
+Parameters:
+- `inner_radius`: inner radius of sector, float
+- `outer_radius`: outer radius of sector, float
+Returns: area of annulus, float
+Behaviour: calculate the area of annulus based on inner_radius and out_radius
+Examples:
+    >>> areaCalculator.calculate_annulus_area(2, 3)
+    15.707963267948966

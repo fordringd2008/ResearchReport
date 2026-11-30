@@ -1,0 +1,63 @@
+@startuml
+class Server {
+  + white_list = []
+  + send_struct = {}
+  + receive_struct = {}
+  --
+  + <<create>> Server()
+  + add_white_list(addr)
+  + del_white_list(addr)
+  + recv(info)
+  + send(info)
+  + show(type)
+}
+note top of Server
+  Purpose: This is a class as a server, which handles a white list, message sending and receiving, and information display.
+  Imports: none
+  Constructor: Initialize the whitelist as an empty list, and initialize the sending and receiving information as an empty dictionary
+end note
+note right of Server::add_white_list
+  addr: int, address to be added
+  returns: new whitelist, return False if the address already exists
+  behaviour: Add an address to the whitelist and do nothing if it already exists
+  examples:
+    >>> server = Server()
+    >>> server.add_white_list(88)
+    [88]
+end note
+note right of Server::del_white_list
+  addr: int, address to be deleted
+  returns: new whitelist, return False if the address does not exist
+  behaviour: Remove an address from the whitelist and do nothing if it does not exist
+  examples:
+    >>> server.add_white_list(88)
+    >>> server.del_white_list(88)
+    []
+end note
+note right of Server::recv
+  info: dict, information dictionary containing address and content
+  returns: if successfully received, return the content of the infomation; otherwise, return False
+  behaviour: Receive information containing address and content. If the address is on the whitelist, receive the content; otherwise, do not receive it
+  examples:
+    >>> server.recv({"addr":88,"content":"abc"})
+    abc
+end note
+note right of Server::send
+  info: dict, information dictionary containing address and content
+  returns: if successfully sent, return nothing; otherwise, return a string indicating an error message
+  behaviour: Send information containing address and content
+  examples:
+    >>> server.send({"addr":66,"content":"ABC"})
+    self.send_struct = {"addr":66,"content":"ABC"}
+end note
+note right of Server::show
+  type: string, the type of struct to be returned, which can be 'send' or 'receive'
+  returns: if type is equal to 'send' or 'receive', return the corresponding struct; otherwise, return False
+  behaviour: Returns struct of the specified type
+  examples:
+    >>> server.recv({"addr":88,"content":"abc"})
+    >>> server.send({"addr":66,"content":"ABC"})
+    >>> server.show("send")
+    {"addr":66,"content":"ABC"}
+end note
+@enduml

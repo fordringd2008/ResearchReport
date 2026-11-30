@@ -1,0 +1,49 @@
+@startuml
+class BinaryDataProcessor {
+  + binary_string = binary_string
+  --
+  + <<create>> BinaryDataProcessor(binary_string)
+  + clean_non_binary_chars()
+  + calculate_binary_info()
+  + convert_to_ascii()
+  + convert_to_utf8()
+}
+note top of BinaryDataProcessor
+  Purpose: This is a class used to process binary data, which includes functions such as clearing non 0 or 1 characters, counting binary string information, and converting to corresponding strings based on different encoding methods.
+  Imports: none
+  Constructor: Initialize the class with a binary string and clean it by removing all non 0 or 1 characters.
+end note
+note right of BinaryDataProcessor::clean_non_binary_chars
+  returns: nothing stated
+  behaviour: Clean the binary string by removing all non 0 or 1 characters.
+  examples:
+    >>> bdp = BinaryDataProcessor("01101000daf3e4r01100101011011000110110001101111")
+    >>> bdp.clean_non_binary_chars()
+    >>> bdp.binary_string
+    '0110100001100101011011000110110001101111'
+end note
+note right of BinaryDataProcessor::calculate_binary_info
+  returns: nothing stated
+  behaviour: Calculate the binary string information, including the percentage of 0 and 1, and the total length of the binary string.
+  examples:
+    >>> bdp = BinaryDataProcessor("0110100001100101011011000110110001101111")
+    >>> bdp.calculate_binary_info()
+    {'Zeroes': 0.475, 'Ones': 0.525, 'Bit length': 40}
+end note
+note right of BinaryDataProcessor::convert_to_ascii
+  returns: nothing stated
+  behaviour: Convert the binary string to ascii string.
+  examples:
+    >>> bdp = BinaryDataProcessor("0110100001100101011011000110110001101111")
+    >>> bdp.convert_to_ascii()
+    'hello'
+end note
+note right of BinaryDataProcessor::convert_to_utf8
+  returns: nothing stated
+  behaviour: Convert the binary string to utf-8 string.
+  examples:
+    >>> bdp = BinaryDataProcessor("0110100001100101011011000110110001101111")
+    >>> bdp.convert_to_utf8()
+    'hello'
+end note
+@enduml

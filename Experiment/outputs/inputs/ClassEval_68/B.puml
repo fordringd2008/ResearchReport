@@ -1,0 +1,60 @@
+@startuml
+class PageUtil {
+  + data = data
+  + page_size = page_size
+  + total_items = len(data)
+  + total_pages = (self.total_items + page_size - 1) // page_size
+  --
+  + <<create>> PageUtil(data, page_size)
+  + get_page(page_number)
+  + get_page_info(page_number)
+  + search(keyword)
+}
+note top of PageUtil
+  Purpose: PageUtil class is a versatile utility for handling pagination and search functionalities in an efficient and convenient manner.
+  Imports: none
+  Constructor: Initialize the PageUtil object with the given data and page size.
+  constructor data: list, the data to be paginated
+  constructor page_size: int, the number of items per page
+end note
+note right of PageUtil::get_page
+  page_number: int, the page number to fetch
+  returns: list, the data on the specified page
+  behaviour: Retrieve a specific page of data.
+  examples:
+    >>> page_util = PageUtil([1, 2, 3, 4], 1)
+    >>> page_util.get_page(1)
+    [1]
+end note
+note right of PageUtil::get_page_info
+  page_number: int, the page number to fetch information about
+  returns: dict, containing page information such as current page number, total pages, etc.
+  behaviour: Retrieve information about a specific page.
+  examples:
+    >>> page_util = PageUtil([1, 2, 3, 4], 1)
+    >>> page_util.get_page_info(1)
+    >>> {
+    >>>     "current_page": 1,
+    >>>     "per_page": 1,
+    >>>     "total_pages": 4,
+    >>>     "total_items": 4,
+    >>>     "has_previous": False,
+    >>>     "has_next": True,
+    >>>     "data": [1]
+    >>> }
+end note
+note right of PageUtil::search
+  keyword: str, the keyword to search for
+  returns: dict, containing search information such as total results and matching items
+  behaviour: Search for items in the data that contain the given keyword.
+  examples:
+    >>> page_util = PageUtil([1, 2, 3, 4], 1)
+    >>> page_util.search("1")
+    >>> search_info = {
+    >>>     "keyword": "1",
+    >>>     "total_results": 1,
+    >>>     "total_pages": 1,
+    >>>     "results": [1]
+    >>> }
+end note
+@enduml

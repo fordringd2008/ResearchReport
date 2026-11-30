@@ -1,0 +1,91 @@
+Requirements for the Python class `Warehouse`
+
+1. Purpose
+The class manages inventory and orders, including adding products, updating product quantities, retrieving product quantities, creating orders, changing order statuses, and tracking orders.
+
+2. Imports the code may use
+- none
+
+3. Creating an object
+The constructor takes no parameters.
+Initialize two fields. self.inventory is a dict that stores the products. self.inventory = {Product ID: Product} self.orders is a dict that stores the products in a order. self.orders = {Order ID: Order}
+When an object is created, it sets up these attributes:
+- `inventory`, starting value: {}
+- `orders`, starting value: {}
+
+4. Methods
+
+4.1 Method `add_product`
+Parameters:
+- `product_id`: int
+- `name`: str, product name
+- `quantity`: int, product quantity
+Returns: nothing stated
+Behaviour: Add product to inventory and plus the quantity if it has existed in inventory. Or just add new product to dict otherwise.
+Examples:
+    >>> warehouse.add_product(1, "product1", 3)
+    >>> warehouse.inventory
+    {1: {'name': 'product1', 'quantity': 3}}
+
+4.2 Method `update_product_quantity`
+Parameters:
+- `product_id`
+- `quantity`
+Returns: nothing stated
+Behaviour: According to product_id, add the quantity to the corresponding product in inventory.
+Examples:
+    >>> warehouse.add_product(1, "product1", 3)
+    >>> warehouse.update_product_quantity(1, -1)
+    >>> warehouse.inventory
+    {1: {'name': 'product1', 'quantity': 2}}
+
+4.3 Method `get_product_quantity`
+Parameters:
+- `product_id`
+Returns: if the product_id is in inventory then return the corresponding quantity,
+Behaviour: Get the quantity of specific product by product_id. :param product_id, int or False otherwise.
+Examples:
+    >>> warehouse.add_product(1, "product1", 3)
+    >>> warehouse.get_product_quantity(1)
+    3
+    >>> warehouse.get_product_quantity(2)
+    False
+
+4.4 Method `create_order`
+Parameters:
+- `order_id`: int
+- `product_id`: int
+- `quantity`: the quantity of product that be selected.
+Returns: nothing stated
+Behaviour: Create a order which includes the infomation of product, like id and quantity. And put the new order into self.orders. The default value of status is 'Shipped'. :return False: only if product_id is not in inventory or the quantity is not adequate
+Examples:
+    >>> warehouse.add_product(1, "product1", 3)
+    >>> warehouse.create_order(1, 1, 2)
+    >>> warehouse.orders
+    {1: {'product_id': 1, 'quantity': 2, 'status': 'Shipped'}}
+    >>> warehouse.create_order(1, 2, 2)
+    False
+
+4.5 Method `change_order_status`
+Parameters:
+- `order_id`: int
+- `status`: str, the state that is going to change to
+Returns: nothing stated
+Behaviour: Change the status of order if the input order_id is in self.orders. :return False: only if the order_id is not in self.orders
+Examples:
+    >>> warehouse.add_product(1, "product1", 3)
+    >>> warehouse.create_order(1, 1, 2)
+    >>> warehouse.change_order_status(1, "done")
+    >>> warehouse.orders
+    {1: {'product_id': 1, 'quantity': 2, 'status': 'done'}}
+
+4.6 Method `track_order`
+Parameters:
+- `order_id`: int
+Returns: nothing stated
+Behaviour: Get the status of specific order. :return False: only if the order_id is not in self.orders.
+Examples:
+    >>> warehouse.add_product(1, "product1", 3)
+    >>> warehouse.create_order(1, 1, 2)
+    >>> warehouse.track_order(1)
+    'Shipped'

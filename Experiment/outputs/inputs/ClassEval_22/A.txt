@@ -1,0 +1,73 @@
+Requirements for the Python class `ClassRegistrationSystem`
+
+1. Purpose
+This is a class as a class registration system, allowing to register students, register them for classes, retrieve students by major, get a list of all majors, and determine the most popular class within a specific major.
+
+2. Imports the code may use
+- none
+
+3. Creating an object
+The constructor takes no parameters.
+Initialize the registration system with the attribute students and students_registration_class. students is a list of student dictionaries, each student dictionary has the key of name and major. students_registration_class is a dictionaries, key is the student name, value is a list of class names
+When an object is created, it sets up these attributes:
+- `students`, starting value: []
+- `students_registration_classes`, starting value: {}
+
+4. Methods
+
+4.1 Method `register_student`
+Parameters:
+- `student`
+Returns: nothing stated
+Behaviour: register a student to the system, add the student to the students list, if the student is already registered, return 0, else return 1
+
+4.2 Method `register_class`
+Parameters: none
+Returns: nothing stated
+Behaviour: def register_class(self, student_name, class_name):
+        """
+        register a class to the student.
+        :param student_name: str
+        :param class_name: str
+        :return a list of class names that the student has registered
+        >>> registration_system = ClassRegistrationSystem()
+        >>> registration_system.register_class(student_name="John", class_name="CS101")
+        >>> registration_system.register_class(student_name="John", class_name="CS102")
+        ["CS101", "CS102"]
+
+4.3 Method `get_students_by_major`
+Parameters:
+- `major`: str
+Returns: nothing stated
+Behaviour: get all students in the major :return a list of student name
+Examples:
+    >>> registration_system = ClassRegistrationSystem()
+    >>> student1 = {"name": "John", "major": "Computer Science"}
+    >>> registration_system.register_student(student1)
+    >>> registration_system.get_students_by_major("Computer Science")
+    ["John"]
+
+4.4 Method `get_all_major`
+Parameters: none
+Returns: nothing stated
+Behaviour: get all majors in the system :return a list of majors
+Examples:
+    >>> registration_system = ClassRegistrationSystem()
+    >>> registration_system.students = [{"name": "John", "major": "Computer Science"}],
+    >>> registration_system.get_all_major(student1)
+    ["Computer Science"]
+
+4.5 Method `get_most_popular_class_in_major`
+Parameters:
+- `major`
+Returns: nothing stated
+Behaviour: get the class with the highest enrollment in the major. :return  a string of the most popular class in this major
+Examples:
+    >>> registration_system = ClassRegistrationSystem()
+    >>> registration_system.students = [{"name": "John", "major": "Computer Science"},
+    {"name": "Bob", "major": "Computer Science"},
+    {"name": "Alice", "major": "Computer Science"}]
+    >>> registration_system.students_registration_classes = {"John": ["Algorithms", "Data Structures"],
+    "Bob": ["Operating Systems", "Data Structures", "Algorithms"]}
+    >>> registration_system.get_most_popular_class_in_major("Computer Science")
+    "Data Structures"

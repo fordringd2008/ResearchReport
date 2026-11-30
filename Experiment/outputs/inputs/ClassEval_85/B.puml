@@ -1,0 +1,80 @@
+@startuml
+class Thermostat {
+  + current_temperature = current_temperature
+  + target_temperature = target_temperature
+  + mode = mode
+  --
+  + <<create>> Thermostat(current_temperature, target_temperature, mode)
+  + get_target_temperature()
+  + set_target_temperature(temperature)
+  + get_mode()
+  + set_mode(mode)
+  + auto_set_mode()
+  + auto_check_conflict()
+  + simulate_operation()
+}
+note top of Thermostat
+  Purpose: The class manages temperature control, including setting and retrieving the target temperature, adjusting the mode, and simulating temperature operation.
+  Imports: import time
+  Constructor: initialize instances of the Thermostat class, including the current temperature, target temperature, and operating mode.
+  constructor current_temperature: float
+  constructor target_temperature: float
+  constructor mode: str, the work mode
+end note
+note right of Thermostat::get_target_temperature
+  returns: nothing stated
+  behaviour: Get the target temperature of an instance of the Thermostat class. :return self.current_temperature: int
+  examples:
+    >>> thermostat.get_target_temperature()
+    37.5
+end note
+note right of Thermostat::set_target_temperature
+  temperature: float, the target temperature
+  returns: nothing stated
+  behaviour: Set the target temperature
+  examples:
+    >>> thermostat.set_target_temperature(37.6)
+    >>> thermostat.target_temperature
+    37.6
+end note
+note right of Thermostat::get_mode
+  returns: nothing stated
+  behaviour: Get the current work mode :return mode: str, working mode. only ['heat', 'cool']
+end note
+note right of Thermostat::set_mode
+  mode: str, working mode. only ['heat', 'cool']
+  returns: nothing stated
+  behaviour: Get the current work mode
+  examples:
+    >>> thermostat.set_mode('cool')
+    >>> thermostat.mode
+    'cool'
+end note
+note right of Thermostat::auto_set_mode
+  returns: nothing stated
+  behaviour: Automatically set the operating mode by comparing with the current temperature and target temperature. If the current temperature is lower than the target temperature, the operating mode is set to 'heat', otherwise it is set to 'cool'.
+  examples:
+    >>> thermostat = Thermostat(20.4, 37.5, 'cool')
+    >>> thermostat.auto_set_mode()
+    >>> thermostat.mode
+    'heat'
+end note
+note right of Thermostat::auto_check_conflict
+  returns: True if mode isn't conflict with the relationship between the current temperature and the target temperature, or False otherwise.
+  behaviour: Check if there is a conflict between the operating mode and the relationship between the current temperature and the target temperature. If there is a conflict, the operating mode will be adjusted automatically.
+  examples:
+    >>> thermostat = Thermostat(20.4, 37.5, 'cool')
+    >>> thermostat.auto_check_conflict()
+    False
+    >>> thermostat.mode
+    'heat'
+end note
+note right of Thermostat::simulate_operation
+  returns: nothing stated
+  behaviour: simulate the operation of Thermostat. It will automatically start the auto_set_mode method to set the operating mode, and then automatically adjust the current temperature according to the operating mode until the target temperature is reached. :return time: int, the time it took to complete the simulation.
+  examples:
+    >>> thermostat = Thermostat(20.4, 37.5, 'cool')
+    >>> thermostat.simulate_operation()
+    18
+end note
+@enduml

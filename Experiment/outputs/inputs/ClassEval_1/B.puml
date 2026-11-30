@@ -1,0 +1,61 @@
+@startuml
+class AreaCalculator {
+  + radius = radius
+  --
+  + <<create>> AreaCalculator(radius)
+  + calculate_circle_area()
+  + calculate_sphere_area()
+  + calculate_cylinder_area(height)
+  + calculate_sector_area(angle)
+  + calculate_annulus_area(inner_radius, outer_radius)
+}
+note top of AreaCalculator
+  Purpose: This is a class for calculating the area of different shapes, including circle, sphere, cylinder, sector and annulus.
+  Imports: import math
+  Constructor: Initialize the radius for shapes.
+  constructor radius: float
+end note
+note right of AreaCalculator::calculate_circle_area
+  returns: area of circle, float
+  behaviour: calculate the area of circle based on self.radius
+  examples:
+    >>> areaCalculator = AreaCalculator(2)
+    >>> areaCalculator.calculate_circle_area()
+    12.566370614359172
+end note
+note right of AreaCalculator::calculate_sphere_area
+  returns: area of sphere, float
+  behaviour: calculate the area of sphere based on self.radius
+  examples:
+    >>> areaCalculator = AreaCalculator(2)
+    >>> areaCalculator.calculate_sphere_area()
+    50.26548245743669
+end note
+note right of AreaCalculator::calculate_cylinder_area
+  height: height of cylinder, float
+  returns: area of cylinder, float
+  behaviour: calculate the area of cylinder based on self.radius and height
+  examples:
+    >>> areaCalculator = AreaCalculator(2)
+    >>> areaCalculator.calculate_cylinder_area(3)
+    62.83185307179586
+end note
+note right of AreaCalculator::calculate_sector_area
+  angle: angle of sector, float
+  returns: area of sector, float
+  behaviour: calculate the area of sector based on self.radius and angle
+  examples:
+    >>> areaCalculator = AreaCalculator(2)
+    >>> areaCalculator.calculate_sector_area(math.pi)
+    6.283185307179586
+end note
+note right of AreaCalculator::calculate_annulus_area
+  inner_radius: inner radius of sector, float
+  outer_radius: outer radius of sector, float
+  returns: area of annulus, float
+  behaviour: calculate the area of annulus based on inner_radius and out_radius
+  examples:
+    >>> areaCalculator.calculate_annulus_area(2, 3)
+    15.707963267948966
+end note
+@enduml

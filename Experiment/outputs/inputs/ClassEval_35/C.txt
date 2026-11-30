@@ -1,0 +1,110 @@
+Text description:
+Requirements for the Python class `EightPuzzle`
+
+1. Purpose
+This class is an implementation of the classic 8-puzzle game, including methods for finding the blank tile, making moves, getting possible moves, and solving the puzzle using a breadth-first search algorithm.
+
+2. Imports the code may use
+- none
+
+3. Creating an object
+The constructor takes these parameters:
+- `initial_state`: a 3*3 size list of Integer, stores the initial state
+Initializing the initial state of Eight Puzzle Game, stores in attribute self.initial_state. And set the goal state of this game, stores in self.goal_state. In this case, set the size as 3*3
+When an object is created, it sets up these attributes:
+- `initial_state`, starting value: initial_state
+- `goal_state`, starting value: [[1, 2, 3], [4, 5, 6], [7, 8, 0]]
+
+4. Methods
+
+4.1 Method `find_blank`
+Parameters:
+- `state`: a 3*3 size list of Integer, stores the current state.
+Returns: nothing stated
+Behaviour: Find the blank position of current state, which is the 0 element. :return i, j: two Integers, represent the coordinate of the blank block.
+Examples:
+    >>> eightPuzzle = EightPuzzle([[2, 3, 4], [5, 8, 1], [6, 0, 7]])
+    >>> eightPuzzle.find_blank([[2, 3, 4], [5, 8, 1], [6, 0, 7]])
+    (2, 1)
+
+4.2 Method `move`
+Parameters:
+- `state`: a 3*3 size list of Integer, stores the state before moving.
+- `direction`: str, only has 4 direction 'up', 'down', 'left', 'right'
+Returns: nothing stated
+Behaviour: Find the blank block, then makes the board moves forward the given direction. :return new_state: a 3*3 size list of Integer, stores the state after moving.
+Examples:
+    >>> eightPuzzle.move([[2, 3, 4], [5, 8, 1], [6, 0, 7]], 'left')
+    [[2, 3, 4], [5, 8, 1], [0, 6, 7]]
+
+4.3 Method `get_possible_moves`
+Parameters:
+- `state`: a 3*3 size list of Integer, stores the current state.
+Returns: nothing stated
+Behaviour: According the current state, find all the possible moving directions. Only has 4 direction 'up', 'down', 'left', 'right'. :return moves: a list of str, store all the possible moving directions according to the current state.
+Examples:
+    >>> eightPuzzle.get_possible_moves([[2, 3, 4], [5, 8, 1], [6, 0, 7]])
+    ['up', 'left', 'right']
+
+4.4 Method `solve`
+Parameters: none
+Returns: nothing stated
+Behaviour: Use BFS algorithm to find the path solution which makes the initial state to the goal method. Maintain a list as a queue, named as open_list, append the initial state. Always visit and pop the 0 index element, invoke get_possible_moves method find all the possible directions. Traversal the possible_moves list and invoke move method to get several new states.Then append them. redo the above steps until the open_list is empty or the state has changed to the goal state. :return path: list of str, the solution to the goal state.
+Examples:
+    >>> eightPuzzle = EightPuzzle([[1, 2, 3], [4, 5, 6], [7, 0, 8]])
+    >>> eightPuzzle.solve()
+    ['right']
+
+UML class model (PlantUML):
+@startuml
+class EightPuzzle {
+  + initial_state = initial_state
+  + goal_state = [[1, 2, 3], [4, 5, 6], [7, 8, 0]]
+  --
+  + <<create>> EightPuzzle(initial_state)
+  + find_blank(state)
+  + move(state, direction)
+  + get_possible_moves(state)
+  + solve()
+}
+note top of EightPuzzle
+  Purpose: This class is an implementation of the classic 8-puzzle game, including methods for finding the blank tile, making moves, getting possible moves, and solving the puzzle using a breadth-first search algorithm.
+  Imports: none
+  Constructor: Initializing the initial state of Eight Puzzle Game, stores in attribute self.initial_state. And set the goal state of this game, stores in self.goal_state. In this case, set the size as 3*3
+  constructor initial_state: a 3*3 size list of Integer, stores the initial state
+end note
+note right of EightPuzzle::find_blank
+  state: a 3*3 size list of Integer, stores the current state.
+  returns: nothing stated
+  behaviour: Find the blank position of current state, which is the 0 element. :return i, j: two Integers, represent the coordinate of the blank block.
+  examples:
+    >>> eightPuzzle = EightPuzzle([[2, 3, 4], [5, 8, 1], [6, 0, 7]])
+    >>> eightPuzzle.find_blank([[2, 3, 4], [5, 8, 1], [6, 0, 7]])
+    (2, 1)
+end note
+note right of EightPuzzle::move
+  state: a 3*3 size list of Integer, stores the state before moving.
+  direction: str, only has 4 direction 'up', 'down', 'left', 'right'
+  returns: nothing stated
+  behaviour: Find the blank block, then makes the board moves forward the given direction. :return new_state: a 3*3 size list of Integer, stores the state after moving.
+  examples:
+    >>> eightPuzzle.move([[2, 3, 4], [5, 8, 1], [6, 0, 7]], 'left')
+    [[2, 3, 4], [5, 8, 1], [0, 6, 7]]
+end note
+note right of EightPuzzle::get_possible_moves
+  state: a 3*3 size list of Integer, stores the current state.
+  returns: nothing stated
+  behaviour: According the current state, find all the possible moving directions. Only has 4 direction 'up', 'down', 'left', 'right'. :return moves: a list of str, store all the possible moving directions according to the current state.
+  examples:
+    >>> eightPuzzle.get_possible_moves([[2, 3, 4], [5, 8, 1], [6, 0, 7]])
+    ['up', 'left', 'right']
+end note
+note right of EightPuzzle::solve
+  returns: nothing stated
+  behaviour: Use BFS algorithm to find the path solution which makes the initial state to the goal method. Maintain a list as a queue, named as open_list, append the initial state. Always visit and pop the 0 index element, invoke get_possible_moves method find all the possible directions. Traversal the possible_moves list and invoke move method to get several new states.Then append them. redo the above steps until the open_list is empty or the state has changed to the goal state. :return path: list of str, the solution to the goal state.
+  examples:
+    >>> eightPuzzle = EightPuzzle([[1, 2, 3], [4, 5, 6], [7, 0, 8]])
+    >>> eightPuzzle.solve()
+    ['right']
+end note
+@enduml

@@ -1,0 +1,302 @@
+[
+  {
+    "type": "class name",
+    "value": "MusicPlayer"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class as a music player that provides to play, stop, add songs, remove songs, set volume, shuffle, and switch to the next or previous song."
+  },
+  {
+    "type": "import",
+    "value": "import random"
+  },
+  {
+    "type": "constructor description",
+    "value": "Initializes the music player with an empty playlist, no current song, and a default volume of 50."
+  },
+  {
+    "type": "field",
+    "value": "playlist"
+  },
+  {
+    "type": "field start value",
+    "value": "[]"
+  },
+  {
+    "type": "field",
+    "value": "current_song"
+  },
+  {
+    "type": "field start value",
+    "value": "None"
+  },
+  {
+    "type": "field",
+    "value": "volume"
+  },
+  {
+    "type": "field start value",
+    "value": "50"
+  },
+  {
+    "type": "method",
+    "value": "add_song"
+  },
+  {
+    "type": "add_song parameter",
+    "value": "song"
+  },
+  {
+    "type": "add_song parameter doc",
+    "value": "The song to add to the playlist, str."
+  },
+  {
+    "type": "add_song behaviour",
+    "value": "Adds a song to the playlist."
+  },
+  {
+    "type": "add_song example",
+    "value": ">>> musicPlayer = MusicPlayer()"
+  },
+  {
+    "type": "add_song example",
+    "value": ">>> musicPlayer.add_song(\"song1\")"
+  },
+  {
+    "type": "add_song example",
+    "value": ">>> musicPlayer.playlist"
+  },
+  {
+    "type": "add_song example",
+    "value": "['song1']"
+  },
+  {
+    "type": "method",
+    "value": "remove_song"
+  },
+  {
+    "type": "remove_song parameter",
+    "value": "song"
+  },
+  {
+    "type": "remove_song parameter doc",
+    "value": "The song to remove from the playlist, str."
+  },
+  {
+    "type": "remove_song behaviour",
+    "value": "Removes a song from the playlist."
+  },
+  {
+    "type": "remove_song example",
+    "value": ">>> musicPlayer = MusicPlayer()"
+  },
+  {
+    "type": "remove_song example",
+    "value": ">>> musicPlayer.playlist = [\"song1\", \"song2\"]"
+  },
+  {
+    "type": "remove_song example",
+    "value": ">>> musicPlayer.remove_song(\"song1\")"
+  },
+  {
+    "type": "remove_song example",
+    "value": ">>> musicPlayer.playlist"
+  },
+  {
+    "type": "remove_song example",
+    "value": "['song2']"
+  },
+  {
+    "type": "method",
+    "value": "play"
+  },
+  {
+    "type": "play return",
+    "value": "The current song in the playlist, or False if there is no current song."
+  },
+  {
+    "type": "play behaviour",
+    "value": "Plays the current song in the playlist."
+  },
+  {
+    "type": "play example",
+    "value": ">>> musicPlayer = MusicPlayer()"
+  },
+  {
+    "type": "play example",
+    "value": ">>> musicPlayer.playlist = [\"song1\", \"song2\"]"
+  },
+  {
+    "type": "play example",
+    "value": ">>> musicPlayer.current_song = \"song1\""
+  },
+  {
+    "type": "play example",
+    "value": ">>> musicPlayer.play()"
+  },
+  {
+    "type": "play example",
+    "value": "'song1'"
+  },
+  {
+    "type": "method",
+    "value": "stop"
+  },
+  {
+    "type": "stop return",
+    "value": "True if the current song was stopped, False if there was no current song."
+  },
+  {
+    "type": "stop behaviour",
+    "value": "Stops the current song in the playlist."
+  },
+  {
+    "type": "stop example",
+    "value": ">>> musicPlayer = MusicPlayer()"
+  },
+  {
+    "type": "stop example",
+    "value": ">>> musicPlayer.playlist = [\"song1\", \"song2\"]"
+  },
+  {
+    "type": "stop example",
+    "value": ">>> musicPlayer.current_song = \"song1\""
+  },
+  {
+    "type": "stop example",
+    "value": ">>> musicPlayer.stop()"
+  },
+  {
+    "type": "stop example",
+    "value": "True"
+  },
+  {
+    "type": "method",
+    "value": "switch_song"
+  },
+  {
+    "type": "switch_song return",
+    "value": "True if the next song was switched to, False if there was no next song."
+  },
+  {
+    "type": "switch_song behaviour",
+    "value": "Switches to the next song in the playlist."
+  },
+  {
+    "type": "switch_song example",
+    "value": ">>> musicPlayer = MusicPlayer()"
+  },
+  {
+    "type": "switch_song example",
+    "value": ">>> musicPlayer.playlist = [\"song1\", \"song2\"]"
+  },
+  {
+    "type": "switch_song example",
+    "value": ">>> musicPlayer.current_song = \"song1\""
+  },
+  {
+    "type": "switch_song example",
+    "value": ">>> musicPlayer.switch_song()"
+  },
+  {
+    "type": "switch_song example",
+    "value": "True"
+  },
+  {
+    "type": "method",
+    "value": "previous_song"
+  },
+  {
+    "type": "previous_song return",
+    "value": "True if the previous song was switched to, False if there was no previous song."
+  },
+  {
+    "type": "previous_song behaviour",
+    "value": "Switches to the previous song in the playlist."
+  },
+  {
+    "type": "previous_song example",
+    "value": ">>> musicPlayer = MusicPlayer()"
+  },
+  {
+    "type": "previous_song example",
+    "value": ">>> musicPlayer.playlist = [\"song1\", \"song2\"]"
+  },
+  {
+    "type": "previous_song example",
+    "value": ">>> musicPlayer.current_song = \"song2\""
+  },
+  {
+    "type": "previous_song example",
+    "value": ">>> musicPlayer.previous_song()"
+  },
+  {
+    "type": "previous_song example",
+    "value": "True"
+  },
+  {
+    "type": "method",
+    "value": "set_volume"
+  },
+  {
+    "type": "set_volume parameter",
+    "value": "volume"
+  },
+  {
+    "type": "set_volume parameter doc",
+    "value": "The volume to set the music player to,int."
+  },
+  {
+    "type": "set_volume return",
+    "value": "True if the volume was set, False if the volume was invalid."
+  },
+  {
+    "type": "set_volume behaviour",
+    "value": "Sets the volume of the music player,ifthe volume is between 0 and 100 is valid."
+  },
+  {
+    "type": "set_volume example",
+    "value": ">>> musicPlayer = MusicPlayer()"
+  },
+  {
+    "type": "set_volume example",
+    "value": ">>> musicPlayer.set_volume(50)"
+  },
+  {
+    "type": "set_volume example",
+    "value": ">>> musicPlayer.volume"
+  },
+  {
+    "type": "set_volume example",
+    "value": "50"
+  },
+  {
+    "type": "method",
+    "value": "shuffle"
+  },
+  {
+    "type": "shuffle return",
+    "value": "True if the playlist was shuffled, False if the playlist was empty."
+  },
+  {
+    "type": "shuffle behaviour",
+    "value": "Shuffles the playlist."
+  },
+  {
+    "type": "shuffle example",
+    "value": ">>> musicPlayer = MusicPlayer()"
+  },
+  {
+    "type": "shuffle example",
+    "value": ">>> musicPlayer.playlist = [\"song1\", \"song2\"]"
+  },
+  {
+    "type": "shuffle example",
+    "value": ">>> musicPlayer.shuffle()"
+  },
+  {
+    "type": "shuffle example",
+    "value": "True"
+  }
+]

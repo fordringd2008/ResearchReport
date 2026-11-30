@@ -1,0 +1,69 @@
+Requirements for the Python class `Chat`
+
+1. Purpose
+This is a chat class with the functions of adding users, removing users, sending messages, and obtaining messages.
+
+2. Imports the code may use
+- from datetime import datetime
+
+3. Creating an object
+The constructor takes no parameters.
+Initialize the Chat with an attribute users, which is an empty dictionary.
+When an object is created, it sets up these attributes:
+- `users`, starting value: {}
+
+4. Methods
+
+4.1 Method `add_user`
+Parameters:
+- `username`: The user's name, str.
+Returns: If the user is already in the Chat, returns False, otherwise, returns True.
+Behaviour: Add a new user to the Chat.
+Examples:
+    >>> chat = Chat()
+    >>> chat.add_user('John')
+    True
+    self.users = {'John': []}
+    >>> chat.add_user('John')
+    False
+
+4.2 Method `remove_user`
+Parameters:
+- `username`: The user's name, str.
+Returns: If the user is already in the Chat, returns True, otherwise, returns False.
+Behaviour: Remove a user from the Chat.
+Examples:
+    >>> chat = Chat()
+    >>> chat.users = {'John': []}
+    >>> chat.remove_user('John')
+    True
+    >>> chat.remove_user('John')
+    False
+
+4.3 Method `send_message`
+Parameters:
+- `sender`: The sender's name, str.
+- `receiver`: The receiver's name, str.
+- `message`: The message, str.
+Returns: If the sender or the receiver is not in the Chat, returns False, otherwise, returns True.
+Behaviour: Send a message from a user to another user.
+Examples:
+    >>> chat = Chat()
+    >>> chat.users = {'John': [], 'Mary': []}
+    >>> chat.send_message('John', 'Mary', 'Hello')
+    True
+    >>> chat.send_message('John', 'Tom', 'Hello')
+    False
+
+4.4 Method `get_messages`
+Parameters:
+- `username`: The user's name, str.
+Returns: A list of messages, each message is a dictionary with keys 'sender', 'receiver', 'message', 'timestamp'.
+Behaviour: Get all the messages of a user from the Chat.
+Examples:
+    >>> chat = Chat()
+    >>> chat.users = {'John': [{'sender': 'John', 'receiver': 'Mary', 'message': 'Hello', 'timestamp': '2023-01-01 00:00:00'}]}
+    >>> chat.get_messages('John')
+    [{'sender': 'John', 'receiver': 'Mary', 'message': 'Hello', 'timestamp': '2023-01-01 00:00:00'}]
+    >>> chat.get_messages('Mary')
+    []

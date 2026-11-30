@@ -1,0 +1,230 @@
+[
+  {
+    "type": "class name",
+    "value": "AssessmentSystem"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class as an student assessment system, which supports add student, add course score, calculate GPA, and other functions for students and courses."
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize the students dict in assessment system."
+  },
+  {
+    "type": "field",
+    "value": "students"
+  },
+  {
+    "type": "field start value",
+    "value": "{}"
+  },
+  {
+    "type": "method",
+    "value": "add_student"
+  },
+  {
+    "type": "add_student parameter",
+    "value": "name"
+  },
+  {
+    "type": "add_student parameter doc",
+    "value": "str, student name"
+  },
+  {
+    "type": "add_student parameter",
+    "value": "grade"
+  },
+  {
+    "type": "add_student parameter doc",
+    "value": "int, student grade"
+  },
+  {
+    "type": "add_student parameter",
+    "value": "major"
+  },
+  {
+    "type": "add_student parameter doc",
+    "value": "str, student major"
+  },
+  {
+    "type": "add_student behaviour",
+    "value": "Add a new student into self.students dict"
+  },
+  {
+    "type": "add_student example",
+    "value": ">>> system.add_student('student 1', 3, 'SE')"
+  },
+  {
+    "type": "add_student example",
+    "value": ">>> system.students"
+  },
+  {
+    "type": "add_student example",
+    "value": "{'student 1': {'name': 'student 1', 'grade': 3, 'major': 'SE', 'courses': {}}}"
+  },
+  {
+    "type": "method",
+    "value": "add_course_score"
+  },
+  {
+    "type": "add_course_score parameter",
+    "value": "name"
+  },
+  {
+    "type": "add_course_score parameter doc",
+    "value": "str, student name"
+  },
+  {
+    "type": "add_course_score parameter",
+    "value": "course"
+  },
+  {
+    "type": "add_course_score parameter",
+    "value": "score"
+  },
+  {
+    "type": "add_course_score parameter doc",
+    "value": "int, cource score"
+  },
+  {
+    "type": "add_course_score behaviour",
+    "value": "Add score of specific course for student in self.students"
+  },
+  {
+    "type": "add_course_score example",
+    "value": ">>> system.add_student('student 1', 3, 'SE')"
+  },
+  {
+    "type": "add_course_score example",
+    "value": ">>> system.add_course_score('student 1', 'math', 94)"
+  },
+  {
+    "type": "add_course_score example",
+    "value": ">>> system.students"
+  },
+  {
+    "type": "add_course_score example",
+    "value": "{'student 1': {'name': 'student 1', 'grade': 3, 'major': 'SE', 'courses': {'math': 94}}}"
+  },
+  {
+    "type": "method",
+    "value": "get_gpa"
+  },
+  {
+    "type": "get_gpa parameter",
+    "value": "name"
+  },
+  {
+    "type": "get_gpa parameter doc",
+    "value": "str, student name"
+  },
+  {
+    "type": "get_gpa return",
+    "value": "if name is in students and this students have courses grade, return average grade(float)"
+  },
+  {
+    "type": "get_gpa behaviour",
+    "value": "Get average grade of one student. or None otherwise"
+  },
+  {
+    "type": "get_gpa example",
+    "value": ">>> system.add_student('student 1', 3, 'SE')"
+  },
+  {
+    "type": "get_gpa example",
+    "value": ">>> system.add_course_score('student 1', 'math', 94)"
+  },
+  {
+    "type": "get_gpa example",
+    "value": ">>> system.add_course_score('student 1', 'Computer Network', 92)"
+  },
+  {
+    "type": "get_gpa example",
+    "value": ">>> system.get_gpa('student 1')"
+  },
+  {
+    "type": "get_gpa example",
+    "value": "93.0"
+  },
+  {
+    "type": "method",
+    "value": "get_all_students_with_fail_course"
+  },
+  {
+    "type": "get_all_students_with_fail_course return",
+    "value": "list of str ,student name"
+  },
+  {
+    "type": "get_all_students_with_fail_course behaviour",
+    "value": "Get all students who have any score blow 60"
+  },
+  {
+    "type": "get_all_students_with_fail_course example",
+    "value": ">>> system.add_course_score('student 1', 'Society', 59)"
+  },
+  {
+    "type": "get_all_students_with_fail_course example",
+    "value": ">>> system.get_all_students_with_fail_course()"
+  },
+  {
+    "type": "get_all_students_with_fail_course example",
+    "value": "['student 1']"
+  },
+  {
+    "type": "method",
+    "value": "get_course_average"
+  },
+  {
+    "type": "get_course_average parameter",
+    "value": "course"
+  },
+  {
+    "type": "get_course_average parameter doc",
+    "value": "str, course name"
+  },
+  {
+    "type": "get_course_average return",
+    "value": "float, average scores of this course if anyone have score of this course, or None if nobody have records."
+  },
+  {
+    "type": "get_course_average behaviour",
+    "value": "Get the average score of a specific course."
+  },
+  {
+    "type": "method",
+    "value": "get_top_student"
+  },
+  {
+    "type": "get_top_student return",
+    "value": "str, name of student whose gpa is highest"
+  },
+  {
+    "type": "get_top_student behaviour",
+    "value": "Calculate every student's gpa with get_gpa method, and find the student with highest gpa"
+  },
+  {
+    "type": "get_top_student example",
+    "value": ">>> system.add_student('student 1', 3, 'SE')"
+  },
+  {
+    "type": "get_top_student example",
+    "value": ">>> system.add_student('student 2', 2, 'SE')"
+  },
+  {
+    "type": "get_top_student example",
+    "value": ">>> system.add_course_score('student 1', 'Computer Network', 92)"
+  },
+  {
+    "type": "get_top_student example",
+    "value": ">>> system.add_course_score('student 2', 'Computer Network', 97)"
+  },
+  {
+    "type": "get_top_student example",
+    "value": ">>> system.get_top_student()"
+  },
+  {
+    "type": "get_top_student example",
+    "value": "'student 2'"
+  }
+]

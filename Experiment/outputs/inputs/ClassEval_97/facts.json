@@ -1,0 +1,126 @@
+[
+  {
+    "type": "class name",
+    "value": "Words2Numbers"
+  },
+  {
+    "type": "purpose",
+    "value": "The class provides a text-to-number conversion utility, allowing conversion of written numbers (in words) to their numerical representation."
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize the word lists and dictionaries required for conversion"
+  },
+  {
+    "type": "field",
+    "value": "numwords"
+  },
+  {
+    "type": "field start value",
+    "value": "{}"
+  },
+  {
+    "type": "field",
+    "value": "units"
+  },
+  {
+    "type": "field start value",
+    "value": "['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen']"
+  },
+  {
+    "type": "field",
+    "value": "tens"
+  },
+  {
+    "type": "field start value",
+    "value": "['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']"
+  },
+  {
+    "type": "field",
+    "value": "scales"
+  },
+  {
+    "type": "field start value",
+    "value": "['hundred', 'thousand', 'million', 'billion', 'trillion']"
+  },
+  {
+    "type": "field",
+    "value": "ordinal_words"
+  },
+  {
+    "type": "field start value",
+    "value": "{'first': 1, 'second': 2, 'third': 3, 'fifth': 5, 'eighth': 8, 'ninth': 9, 'twelfth': 12}"
+  },
+  {
+    "type": "field",
+    "value": "ordinal_endings"
+  },
+  {
+    "type": "field start value",
+    "value": "[('ieth', 'y'), ('th', '')]"
+  },
+  {
+    "type": "method",
+    "value": "text2int"
+  },
+  {
+    "type": "text2int parameter",
+    "value": "textnum"
+  },
+  {
+    "type": "text2int parameter doc",
+    "value": "string, the word string to be converted"
+  },
+  {
+    "type": "text2int return",
+    "value": "string, the final converted integer string"
+  },
+  {
+    "type": "text2int behaviour",
+    "value": "Convert the word string to the corresponding integer string"
+  },
+  {
+    "type": "text2int example",
+    "value": ">>> w2n = Words2Numbers()"
+  },
+  {
+    "type": "text2int example",
+    "value": ">>> w2n.text2int(\"thirty-two\")"
+  },
+  {
+    "type": "text2int example",
+    "value": "\"32\""
+  },
+  {
+    "type": "method",
+    "value": "is_valid_input"
+  },
+  {
+    "type": "is_valid_input parameter",
+    "value": "textnum"
+  },
+  {
+    "type": "is_valid_input parameter doc",
+    "value": "The input text containing words representing numbers."
+  },
+  {
+    "type": "is_valid_input return",
+    "value": "True if input is valid, False otherwise."
+  },
+  {
+    "type": "is_valid_input behaviour",
+    "value": "Check if the input text contains only valid words that can be converted into numbers."
+  },
+  {
+    "type": "is_valid_input example",
+    "value": ">>> w2n = Words2Numbers()"
+  },
+  {
+    "type": "is_valid_input example",
+    "value": ">>> w2n.is_valid_input(\"thirty-two\")"
+  },
+  {
+    "type": "is_valid_input example",
+    "value": "False"
+  }
+]

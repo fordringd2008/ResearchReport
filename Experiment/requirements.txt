@@ -1,0 +1,10 @@
+# Python 3.9+ is needed. Install with:  pip install -r requirements.txt
+pyyaml>=6.0
+pandas>=1.5
+numpy>=1.23
+scipy>=1.9
+matplotlib>=3.6
+# No API client library is needed: the scripts call the LLM API with the Python standard library.
+# Some ClassEval tasks import extra libraries. 01_prepare_data.py only keeps tasks whose imports work
+# on your machine, so you do not have to install them. To keep more tasks, you can also install:
+# numpy  python-docx  openpyxl  PyPDF2  Pillow

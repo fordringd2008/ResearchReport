@@ -1,0 +1,106 @@
+[
+  {
+    "type": "class name",
+    "value": "AutomaticGuitarSimulator"
+  },
+  {
+    "type": "purpose",
+    "value": "This class is an automatic guitar simulator that can interpret and play based on the input guitar sheet music."
+  },
+  {
+    "type": "constructor parameter",
+    "value": "text"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "str, score to be played"
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize the score to be played"
+  },
+  {
+    "type": "field",
+    "value": "play_text"
+  },
+  {
+    "type": "field start value",
+    "value": "text"
+  },
+  {
+    "type": "method",
+    "value": "interpret"
+  },
+  {
+    "type": "interpret parameter",
+    "value": "display"
+  },
+  {
+    "type": "interpret default",
+    "value": "False"
+  },
+  {
+    "type": "interpret parameter doc",
+    "value": "Bool, representing whether to print the interpreted score"
+  },
+  {
+    "type": "interpret return",
+    "value": "list of dict, The dict includes two fields, Chord and Tune, which are letters and numbers, respectively. If the input is empty or contains only whitespace, an empty list is returned."
+  },
+  {
+    "type": "interpret behaviour",
+    "value": "Interpret the music score to be played"
+  },
+  {
+    "type": "interpret example",
+    "value": ">>> context = AutomaticGuitarSimulator(\"C53231323 Em43231323 F43231323 G63231323\")"
+  },
+  {
+    "type": "interpret example",
+    "value": ">>> play_list = context.interpret(display = False)"
+  },
+  {
+    "type": "interpret example",
+    "value": "[{'Chord': 'C', 'Tune': '53231323'}, {'Chord': 'Em', 'Tune': '43231323'}, {'Chord': 'F', 'Tune': '43231323'}, {'Chord': 'G', 'Tune': '63231323'}]"
+  },
+  {
+    "type": "method",
+    "value": "display"
+  },
+  {
+    "type": "display parameter",
+    "value": "key"
+  },
+  {
+    "type": "display parameter doc",
+    "value": "str, chord"
+  },
+  {
+    "type": "display parameter",
+    "value": "value"
+  },
+  {
+    "type": "display parameter doc",
+    "value": "str, play tune"
+  },
+  {
+    "type": "display return",
+    "value": "str"
+  },
+  {
+    "type": "display behaviour",
+    "value": "Print out chord and play tune with following format: Normal Guitar Playing -- Chord: %s, Play Tune: %s"
+  },
+  {
+    "type": "display example",
+    "value": ">>> context = AutomaticGuitarSimulator(\"C53231323 Em43231323 F43231323 G63231323\")"
+  },
+  {
+    "type": "display example",
+    "value": ">>> context.display(\"C\", \"53231323\")"
+  },
+  {
+    "type": "display example",
+    "value": "Normal Guitar Playing -- Chord: C, Play Tune: 53231323"
+  }
+]

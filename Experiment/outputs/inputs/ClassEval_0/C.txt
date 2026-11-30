@@ -1,0 +1,106 @@
+Text description:
+Requirements for the Python class `AccessGatewayFilter`
+
+1. Purpose
+This class is a filter used for accessing gateway filtering, primarily for authentication and access log recording.
+
+2. Imports the code may use
+- import logging
+- import datetime
+
+3. Creating an object
+The constructor takes no parameters.
+
+4. Methods
+
+4.1 Method `filter`
+Parameters:
+- `request`: dict, the incoming request details
+Returns: bool, True if the request is allowed, False otherwise
+Behaviour: Filter the incoming request based on certain rules and conditions.
+Examples:
+    >>> filter = AccessGatewayFilter()
+    >>> filter.filter({'path': '/login', 'method': 'POST'})
+    True
+
+4.2 Method `is_start_with`
+Parameters:
+- `request_uri`: str, the URI of the request
+Returns: bool, True if the URI starts with certain prefixes, False otherwise
+Behaviour: Check if the request URI starts with certain prefixes. Currently, the prefixes being checked are "/api" and "/login".
+Examples:
+    >>> filter = AccessGatewayFilter()
+    >>> filter.is_start_with('/api/data')
+    True
+
+4.3 Method `get_jwt_user`
+Parameters:
+- `request`: dict, the incoming request details
+Returns: dict or None, the user information if the token is valid, None otherwise
+Behaviour: Get the user information from the JWT token in the request.
+Examples:
+    >>> filter = AccessGatewayFilter()
+    >>> filter.get_jwt_user({'headers': {'Authorization': {'user': {'name': 'user1'}, 'jwt': 'user1'+str(datetime.date.today())}}})
+    {'user': {'name': 'user1'}
+
+4.4 Method `set_current_user_info_and_log`
+Parameters:
+- `user`: dict, the user information
+Returns: None
+Behaviour: Set the current user information and log the access.
+Examples:
+    >>> filter = AccessGatewayFilter()
+    >>> user = {'name': 'user1', 'address': '127.0.0.1'}
+    >>> filter.set_current_user_info_and_log(user)
+
+UML class model (PlantUML):
+@startuml
+class AccessGatewayFilter {
+  --
+  + <<create>> AccessGatewayFilter()
+  + filter(request)
+  + is_start_with(request_uri)
+  + get_jwt_user(request)
+  + set_current_user_info_and_log(user)
+}
+note top of AccessGatewayFilter
+  Purpose: This class is a filter used for accessing gateway filtering, primarily for authentication and access log recording.
+  Imports: import logging; import datetime
+end note
+note right of AccessGatewayFilter::filter
+  request: dict, the incoming request details
+  returns: bool, True if the request is allowed, False otherwise
+  behaviour: Filter the incoming request based on certain rules and conditions.
+  examples:
+    >>> filter = AccessGatewayFilter()
+    >>> filter.filter({'path': '/login', 'method': 'POST'})
+    True
+end note
+note right of AccessGatewayFilter::is_start_with
+  request_uri: str, the URI of the request
+  returns: bool, True if the URI starts with certain prefixes, False otherwise
+  behaviour: Check if the request URI starts with certain prefixes. Currently, the prefixes being checked are "/api" and "/login".
+  examples:
+    >>> filter = AccessGatewayFilter()
+    >>> filter.is_start_with('/api/data')
+    True
+end note
+note right of AccessGatewayFilter::get_jwt_user
+  request: dict, the incoming request details
+  returns: dict or None, the user information if the token is valid, None otherwise
+  behaviour: Get the user information from the JWT token in the request.
+  examples:
+    >>> filter = AccessGatewayFilter()
+    >>> filter.get_jwt_user({'headers': {'Authorization': {'user': {'name': 'user1'}, 'jwt': 'user1'+str(datetime.date.today())}}})
+    {'user': {'name': 'user1'}
+end note
+note right of AccessGatewayFilter::set_current_user_info_and_log
+  user: dict, the user information
+  returns: None
+  behaviour: Set the current user information and log the access.
+  examples:
+    >>> filter = AccessGatewayFilter()
+    >>> user = {'name': 'user1', 'address': '127.0.0.1'}
+    >>> filter.set_current_user_info_and_log(user)
+end note
+@enduml

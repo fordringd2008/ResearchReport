@@ -1,0 +1,222 @@
+[
+  {
+    "type": "class name",
+    "value": "Thermostat"
+  },
+  {
+    "type": "purpose",
+    "value": "The class manages temperature control, including setting and retrieving the target temperature, adjusting the mode, and simulating temperature operation."
+  },
+  {
+    "type": "import",
+    "value": "import time"
+  },
+  {
+    "type": "constructor parameter",
+    "value": "current_temperature"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "float"
+  },
+  {
+    "type": "constructor parameter",
+    "value": "target_temperature"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "float"
+  },
+  {
+    "type": "constructor parameter",
+    "value": "mode"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "str, the work mode"
+  },
+  {
+    "type": "constructor description",
+    "value": "initialize instances of the Thermostat class, including the current temperature, target temperature, and operating mode."
+  },
+  {
+    "type": "field",
+    "value": "current_temperature"
+  },
+  {
+    "type": "field start value",
+    "value": "current_temperature"
+  },
+  {
+    "type": "field",
+    "value": "target_temperature"
+  },
+  {
+    "type": "field start value",
+    "value": "target_temperature"
+  },
+  {
+    "type": "field",
+    "value": "mode"
+  },
+  {
+    "type": "field start value",
+    "value": "mode"
+  },
+  {
+    "type": "method",
+    "value": "get_target_temperature"
+  },
+  {
+    "type": "get_target_temperature behaviour",
+    "value": "Get the target temperature of an instance of the Thermostat class. :return self.current_temperature: int"
+  },
+  {
+    "type": "get_target_temperature example",
+    "value": ">>> thermostat.get_target_temperature()"
+  },
+  {
+    "type": "get_target_temperature example",
+    "value": "37.5"
+  },
+  {
+    "type": "method",
+    "value": "set_target_temperature"
+  },
+  {
+    "type": "set_target_temperature parameter",
+    "value": "temperature"
+  },
+  {
+    "type": "set_target_temperature parameter doc",
+    "value": "float, the target temperature"
+  },
+  {
+    "type": "set_target_temperature behaviour",
+    "value": "Set the target temperature"
+  },
+  {
+    "type": "set_target_temperature example",
+    "value": ">>> thermostat.set_target_temperature(37.6)"
+  },
+  {
+    "type": "set_target_temperature example",
+    "value": ">>> thermostat.target_temperature"
+  },
+  {
+    "type": "set_target_temperature example",
+    "value": "37.6"
+  },
+  {
+    "type": "method",
+    "value": "get_mode"
+  },
+  {
+    "type": "get_mode behaviour",
+    "value": "Get the current work mode :return mode: str, working mode. only ['heat', 'cool']"
+  },
+  {
+    "type": "method",
+    "value": "set_mode"
+  },
+  {
+    "type": "set_mode parameter",
+    "value": "mode"
+  },
+  {
+    "type": "set_mode parameter doc",
+    "value": "str, working mode. only ['heat', 'cool']"
+  },
+  {
+    "type": "set_mode behaviour",
+    "value": "Get the current work mode"
+  },
+  {
+    "type": "set_mode example",
+    "value": ">>> thermostat.set_mode('cool')"
+  },
+  {
+    "type": "set_mode example",
+    "value": ">>> thermostat.mode"
+  },
+  {
+    "type": "set_mode example",
+    "value": "'cool'"
+  },
+  {
+    "type": "method",
+    "value": "auto_set_mode"
+  },
+  {
+    "type": "auto_set_mode behaviour",
+    "value": "Automatically set the operating mode by comparing with the current temperature and target temperature. If the current temperature is lower than the target temperature, the operating mode is set to 'heat', otherwise it is set to 'cool'."
+  },
+  {
+    "type": "auto_set_mode example",
+    "value": ">>> thermostat = Thermostat(20.4, 37.5, 'cool')"
+  },
+  {
+    "type": "auto_set_mode example",
+    "value": ">>> thermostat.auto_set_mode()"
+  },
+  {
+    "type": "auto_set_mode example",
+    "value": ">>> thermostat.mode"
+  },
+  {
+    "type": "auto_set_mode example",
+    "value": "'heat'"
+  },
+  {
+    "type": "method",
+    "value": "auto_check_conflict"
+  },
+  {
+    "type": "auto_check_conflict return",
+    "value": "True if mode isn't conflict with the relationship between the current temperature and the target temperature, or False otherwise."
+  },
+  {
+    "type": "auto_check_conflict behaviour",
+    "value": "Check if there is a conflict between the operating mode and the relationship between the current temperature and the target temperature. If there is a conflict, the operating mode will be adjusted automatically."
+  },
+  {
+    "type": "auto_check_conflict example",
+    "value": ">>> thermostat = Thermostat(20.4, 37.5, 'cool')"
+  },
+  {
+    "type": "auto_check_conflict example",
+    "value": ">>> thermostat.auto_check_conflict()"
+  },
+  {
+    "type": "auto_check_conflict example",
+    "value": "False"
+  },
+  {
+    "type": "auto_check_conflict example",
+    "value": ">>> thermostat.mode"
+  },
+  {
+    "type": "auto_check_conflict example",
+    "value": "'heat'"
+  },
+  {
+    "type": "method",
+    "value": "simulate_operation"
+  },
+  {
+    "type": "simulate_operation behaviour",
+    "value": "simulate the operation of Thermostat. It will automatically start the auto_set_mode method to set the operating mode, and then automatically adjust the current temperature according to the operating mode until the target temperature is reached. :return time: int, the time it took to complete the simulation."
+  },
+  {
+    "type": "simulate_operation example",
+    "value": ">>> thermostat = Thermostat(20.4, 37.5, 'cool')"
+  },
+  {
+    "type": "simulate_operation example",
+    "value": ">>> thermostat.simulate_operation()"
+  },
+  {
+    "type": "simulate_operation example",
+    "value": "18"
+  }
+]

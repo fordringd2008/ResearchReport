@@ -1,0 +1,194 @@
+[
+  {
+    "type": "class name",
+    "value": "Server"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class as a server, which handles a white list, message sending and receiving, and information display."
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize the whitelist as an empty list, and initialize the sending and receiving information as an empty dictionary"
+  },
+  {
+    "type": "field",
+    "value": "white_list"
+  },
+  {
+    "type": "field start value",
+    "value": "[]"
+  },
+  {
+    "type": "field",
+    "value": "send_struct"
+  },
+  {
+    "type": "field start value",
+    "value": "{}"
+  },
+  {
+    "type": "field",
+    "value": "receive_struct"
+  },
+  {
+    "type": "field start value",
+    "value": "{}"
+  },
+  {
+    "type": "method",
+    "value": "add_white_list"
+  },
+  {
+    "type": "add_white_list parameter",
+    "value": "addr"
+  },
+  {
+    "type": "add_white_list parameter doc",
+    "value": "int, address to be added"
+  },
+  {
+    "type": "add_white_list return",
+    "value": "new whitelist, return False if the address already exists"
+  },
+  {
+    "type": "add_white_list behaviour",
+    "value": "Add an address to the whitelist and do nothing if it already exists"
+  },
+  {
+    "type": "add_white_list example",
+    "value": ">>> server = Server()"
+  },
+  {
+    "type": "add_white_list example",
+    "value": ">>> server.add_white_list(88)"
+  },
+  {
+    "type": "add_white_list example",
+    "value": "[88]"
+  },
+  {
+    "type": "method",
+    "value": "del_white_list"
+  },
+  {
+    "type": "del_white_list parameter",
+    "value": "addr"
+  },
+  {
+    "type": "del_white_list parameter doc",
+    "value": "int, address to be deleted"
+  },
+  {
+    "type": "del_white_list return",
+    "value": "new whitelist, return False if the address does not exist"
+  },
+  {
+    "type": "del_white_list behaviour",
+    "value": "Remove an address from the whitelist and do nothing if it does not exist"
+  },
+  {
+    "type": "del_white_list example",
+    "value": ">>> server.add_white_list(88)"
+  },
+  {
+    "type": "del_white_list example",
+    "value": ">>> server.del_white_list(88)"
+  },
+  {
+    "type": "del_white_list example",
+    "value": "[]"
+  },
+  {
+    "type": "method",
+    "value": "recv"
+  },
+  {
+    "type": "recv parameter",
+    "value": "info"
+  },
+  {
+    "type": "recv parameter doc",
+    "value": "dict, information dictionary containing address and content"
+  },
+  {
+    "type": "recv return",
+    "value": "if successfully received, return the content of the infomation; otherwise, return False"
+  },
+  {
+    "type": "recv behaviour",
+    "value": "Receive information containing address and content. If the address is on the whitelist, receive the content; otherwise, do not receive it"
+  },
+  {
+    "type": "recv example",
+    "value": ">>> server.recv({\"addr\":88,\"content\":\"abc\"})"
+  },
+  {
+    "type": "recv example",
+    "value": "abc"
+  },
+  {
+    "type": "method",
+    "value": "send"
+  },
+  {
+    "type": "send parameter",
+    "value": "info"
+  },
+  {
+    "type": "send parameter doc",
+    "value": "dict, information dictionary containing address and content"
+  },
+  {
+    "type": "send return",
+    "value": "if successfully sent, return nothing; otherwise, return a string indicating an error message"
+  },
+  {
+    "type": "send behaviour",
+    "value": "Send information containing address and content"
+  },
+  {
+    "type": "send example",
+    "value": ">>> server.send({\"addr\":66,\"content\":\"ABC\"})"
+  },
+  {
+    "type": "send example",
+    "value": "self.send_struct = {\"addr\":66,\"content\":\"ABC\"}"
+  },
+  {
+    "type": "method",
+    "value": "show"
+  },
+  {
+    "type": "show parameter",
+    "value": "type"
+  },
+  {
+    "type": "show parameter doc",
+    "value": "string, the type of struct to be returned, which can be 'send' or 'receive'"
+  },
+  {
+    "type": "show return",
+    "value": "if type is equal to 'send' or 'receive', return the corresponding struct; otherwise, return False"
+  },
+  {
+    "type": "show behaviour",
+    "value": "Returns struct of the specified type"
+  },
+  {
+    "type": "show example",
+    "value": ">>> server.recv({\"addr\":88,\"content\":\"abc\"})"
+  },
+  {
+    "type": "show example",
+    "value": ">>> server.send({\"addr\":66,\"content\":\"ABC\"})"
+  },
+  {
+    "type": "show example",
+    "value": ">>> server.show(\"send\")"
+  },
+  {
+    "type": "show example",
+    "value": "{\"addr\":66,\"content\":\"ABC\"}"
+  }
+]

@@ -1,0 +1,130 @@
+[
+  {
+    "type": "class name",
+    "value": "CSVProcessor"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class for processing CSV files, including readring and writing CSV data, as well as processing specific operations and saving as a new CSV file."
+  },
+  {
+    "type": "import",
+    "value": "import csv"
+  },
+  {
+    "type": "method",
+    "value": "read_csv"
+  },
+  {
+    "type": "read_csv parameter",
+    "value": "file_name"
+  },
+  {
+    "type": "read_csv parameter doc",
+    "value": "str, name of the csv file"
+  },
+  {
+    "type": "read_csv behaviour",
+    "value": "Read the csv file by file_name, get the title and data from it :return title, data: (list, list), first row is title, the rest is data"
+  },
+  {
+    "type": "read_csv example",
+    "value": ">>> csvProcessor = CSVProcessor()"
+  },
+  {
+    "type": "read_csv example",
+    "value": ">>> csvProcessor.read_csv('read_test.csv')"
+  },
+  {
+    "type": "read_csv example",
+    "value": "(['a', 'b', 'c', 'd'], [['hElLo', 'YoU', 'ME', 'LoW']])"
+  },
+  {
+    "type": "method",
+    "value": "write_csv"
+  },
+  {
+    "type": "write_csv parameter",
+    "value": "data"
+  },
+  {
+    "type": "write_csv parameter",
+    "value": "file_name"
+  },
+  {
+    "type": "write_csv parameter doc",
+    "value": "str, name of the csv file"
+  },
+  {
+    "type": "write_csv return",
+    "value": "int, if success return 1, or 0 otherwise"
+  },
+  {
+    "type": "write_csv behaviour",
+    "value": "Write data into a csv file."
+  },
+  {
+    "type": "write_csv example",
+    "value": ">>> csvProcessor = CSVProcessor()"
+  },
+  {
+    "type": "write_csv example",
+    "value": ">>> csvProcessor.write_csv([['a', 'b', 'c', 'd'], ['1', '2', '3', '4']], 'write_test.csv')"
+  },
+  {
+    "type": "write_csv example",
+    "value": "1"
+  },
+  {
+    "type": "method",
+    "value": "process_csv_data"
+  },
+  {
+    "type": "process_csv_data parameter",
+    "value": "N"
+  },
+  {
+    "type": "process_csv_data parameter doc",
+    "value": "int, the N th column(from 0)"
+  },
+  {
+    "type": "process_csv_data parameter",
+    "value": "save_file_name"
+  },
+  {
+    "type": "process_csv_data return",
+    "value": "int, if success return 1, or 0 otherwise"
+  },
+  {
+    "type": "process_csv_data behaviour",
+    "value": "Read a csv file into variable title and data. Only remain the N th (from 0) column data and Capitalize them, store the title and new data into a new csv file. Add '_process' suffix after old file name, as a new file name. :param save_file_name, the name of file that needs to be processed."
+  },
+  {
+    "type": "process_csv_data example",
+    "value": ">>> csvProcessor = CSVProcessor()"
+  },
+  {
+    "type": "process_csv_data example",
+    "value": ">>> csvProcessor.read_csv('read_test.csv')"
+  },
+  {
+    "type": "process_csv_data example",
+    "value": "(['a', 'b', 'c', 'd'], [['hElLo', 'YoU', 'ME', 'LoW']])"
+  },
+  {
+    "type": "process_csv_data example",
+    "value": ">>> csvProcessor.process_csv_data(0, 'read_test.csv')"
+  },
+  {
+    "type": "process_csv_data example",
+    "value": "1"
+  },
+  {
+    "type": "process_csv_data example",
+    "value": ">>> csvProcessor.read_csv('read_test_process.csv')"
+  },
+  {
+    "type": "process_csv_data example",
+    "value": "(['a', 'b', 'c', 'd'], [['HELLO']])"
+  }
+]

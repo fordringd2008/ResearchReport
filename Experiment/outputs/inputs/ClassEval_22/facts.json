@@ -1,0 +1,154 @@
+[
+  {
+    "type": "class name",
+    "value": "ClassRegistrationSystem"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class as a class registration system, allowing to register students, register them for classes, retrieve students by major, get a list of all majors, and determine the most popular class within a specific major."
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize the registration system with the attribute students and students_registration_class. students is a list of student dictionaries, each student dictionary has the key of name and major. students_registration_class is a dictionaries, key is the student name, value is a list of class names"
+  },
+  {
+    "type": "field",
+    "value": "students"
+  },
+  {
+    "type": "field start value",
+    "value": "[]"
+  },
+  {
+    "type": "field",
+    "value": "students_registration_classes"
+  },
+  {
+    "type": "field start value",
+    "value": "{}"
+  },
+  {
+    "type": "method",
+    "value": "register_student"
+  },
+  {
+    "type": "register_student parameter",
+    "value": "student"
+  },
+  {
+    "type": "register_student behaviour",
+    "value": "register a student to the system, add the student to the students list, if the student is already registered, return 0, else return 1"
+  },
+  {
+    "type": "method",
+    "value": "register_class"
+  },
+  {
+    "type": "register_class behaviour",
+    "value": "def register_class(self, student_name, class_name):\n        \"\"\"\n        register a class to the student.\n        :param student_name: str\n        :param class_name: str\n        :return a list of class names that the student has registered\n        >>> registration_system = ClassRegistrationSystem()\n        >>> registration_system.register_class(student_name=\"John\", class_name=\"CS101\")\n        >>> registration_system.register_class(student_name=\"John\", class_name=\"CS102\")\n        [\"CS101\", \"CS102\"]"
+  },
+  {
+    "type": "method",
+    "value": "get_students_by_major"
+  },
+  {
+    "type": "get_students_by_major parameter",
+    "value": "major"
+  },
+  {
+    "type": "get_students_by_major parameter doc",
+    "value": "str"
+  },
+  {
+    "type": "get_students_by_major behaviour",
+    "value": "get all students in the major :return a list of student name"
+  },
+  {
+    "type": "get_students_by_major example",
+    "value": ">>> registration_system = ClassRegistrationSystem()"
+  },
+  {
+    "type": "get_students_by_major example",
+    "value": ">>> student1 = {\"name\": \"John\", \"major\": \"Computer Science\"}"
+  },
+  {
+    "type": "get_students_by_major example",
+    "value": ">>> registration_system.register_student(student1)"
+  },
+  {
+    "type": "get_students_by_major example",
+    "value": ">>> registration_system.get_students_by_major(\"Computer Science\")"
+  },
+  {
+    "type": "get_students_by_major example",
+    "value": "[\"John\"]"
+  },
+  {
+    "type": "method",
+    "value": "get_all_major"
+  },
+  {
+    "type": "get_all_major behaviour",
+    "value": "get all majors in the system :return a list of majors"
+  },
+  {
+    "type": "get_all_major example",
+    "value": ">>> registration_system = ClassRegistrationSystem()"
+  },
+  {
+    "type": "get_all_major example",
+    "value": ">>> registration_system.students = [{\"name\": \"John\", \"major\": \"Computer Science\"}],"
+  },
+  {
+    "type": "get_all_major example",
+    "value": ">>> registration_system.get_all_major(student1)"
+  },
+  {
+    "type": "get_all_major example",
+    "value": "[\"Computer Science\"]"
+  },
+  {
+    "type": "method",
+    "value": "get_most_popular_class_in_major"
+  },
+  {
+    "type": "get_most_popular_class_in_major parameter",
+    "value": "major"
+  },
+  {
+    "type": "get_most_popular_class_in_major behaviour",
+    "value": "get the class with the highest enrollment in the major. :return  a string of the most popular class in this major"
+  },
+  {
+    "type": "get_most_popular_class_in_major example",
+    "value": ">>> registration_system = ClassRegistrationSystem()"
+  },
+  {
+    "type": "get_most_popular_class_in_major example",
+    "value": ">>> registration_system.students = [{\"name\": \"John\", \"major\": \"Computer Science\"},"
+  },
+  {
+    "type": "get_most_popular_class_in_major example",
+    "value": "{\"name\": \"Bob\", \"major\": \"Computer Science\"},"
+  },
+  {
+    "type": "get_most_popular_class_in_major example",
+    "value": "{\"name\": \"Alice\", \"major\": \"Computer Science\"}]"
+  },
+  {
+    "type": "get_most_popular_class_in_major example",
+    "value": ">>> registration_system.students_registration_classes = {\"John\": [\"Algorithms\", \"Data Structures\"],"
+  },
+  {
+    "type": "get_most_popular_class_in_major example",
+    "value": "\"Bob\": [\"Operating Systems\", \"Data Structures\", \"Algorithms\"]}"
+  },
+  {
+    "type": "get_most_popular_class_in_major example",
+    "value": ">>> registration_system.get_most_popular_class_in_major(\"Computer Science\")"
+  },
+  {
+    "type": "get_most_popular_class_in_major example",
+    "value": "\"Data Structures\""
+  }
+]

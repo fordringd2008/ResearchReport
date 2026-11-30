@@ -1,0 +1,162 @@
+[
+  {
+    "type": "class name",
+    "value": "ExpressionCalculator"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class in Python that can perform calculations with basic arithmetic operations, including addition, subtraction, multiplication, division, and modulo."
+  },
+  {
+    "type": "import",
+    "value": "import re"
+  },
+  {
+    "type": "import",
+    "value": "from collections import deque"
+  },
+  {
+    "type": "import",
+    "value": "from decimal import Decimal"
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize the expression calculator"
+  },
+  {
+    "type": "field",
+    "value": "postfix_stack"
+  },
+  {
+    "type": "field start value",
+    "value": "deque()"
+  },
+  {
+    "type": "field",
+    "value": "operat_priority"
+  },
+  {
+    "type": "field start value",
+    "value": "[0, 3, 2, 1, -1, 1, 0, 2]"
+  },
+  {
+    "type": "method",
+    "value": "calculate"
+  },
+  {
+    "type": "calculate parameter",
+    "value": "expression"
+  },
+  {
+    "type": "calculate parameter doc",
+    "value": "string, the postfix expression to be calculated"
+  },
+  {
+    "type": "calculate return",
+    "value": "float, the calculated result"
+  },
+  {
+    "type": "calculate behaviour",
+    "value": "Calculate the result of the given postfix expression"
+  },
+  {
+    "type": "calculate example",
+    "value": ">>> expression_calculator = ExpressionCalculator()"
+  },
+  {
+    "type": "calculate example",
+    "value": ">>> expression_calculator.calculate(\"2 + 3 * 4\")"
+  },
+  {
+    "type": "calculate example",
+    "value": "14.0"
+  },
+  {
+    "type": "method",
+    "value": "prepare"
+  },
+  {
+    "type": "prepare parameter",
+    "value": "expression"
+  },
+  {
+    "type": "prepare parameter doc",
+    "value": "string, the infix expression to be prepared"
+  },
+  {
+    "type": "prepare behaviour",
+    "value": "Prepare the infix expression for conversion to postfix notation expression_calculator.postfix_stack = ['2', '3', '4', '*', '+']"
+  },
+  {
+    "type": "prepare example",
+    "value": ">>> expression_calculator = ExpressionCalculator()"
+  },
+  {
+    "type": "prepare example",
+    "value": ">>> expression_calculator.prepare(\"2+3*4\")"
+  },
+  {
+    "type": "method",
+    "value": "is_operator"
+  },
+  {
+    "type": "is_operator behaviour",
+    "value": "@staticmethod\n    def is_operator(c):\n        \"\"\"\n        Check if a character is an operator in {'+', '-', '*', '/', '(', ')', '%'}\n        :param c: string, the character to be checked\n        :return: bool, True if the character is an operator, False otherwise\n        >>> expression_calculator = ExpressionCalculator()\n        >>> expression_calculator.is_operator(\"+\")\n        True"
+  },
+  {
+    "type": "method",
+    "value": "compare"
+  },
+  {
+    "type": "compare parameter",
+    "value": "cur"
+  },
+  {
+    "type": "compare parameter doc",
+    "value": "string, the current operator"
+  },
+  {
+    "type": "compare parameter",
+    "value": "peek"
+  },
+  {
+    "type": "compare parameter doc",
+    "value": "string, the operator at the top of the operator stack"
+  },
+  {
+    "type": "compare return",
+    "value": "bool, True if the current operator has higher or equal precedence, False otherwise"
+  },
+  {
+    "type": "compare behaviour",
+    "value": "Compare the precedence of two operators"
+  },
+  {
+    "type": "compare example",
+    "value": ">>> expression_calculator = ExpressionCalculator()"
+  },
+  {
+    "type": "compare example",
+    "value": ">>> expression_calculator.compare(\"+\", \"-\")"
+  },
+  {
+    "type": "compare example",
+    "value": "True"
+  },
+  {
+    "type": "method",
+    "value": "_calculate"
+  },
+  {
+    "type": "_calculate behaviour",
+    "value": "@staticmethod\n    def _calculate(first_value, second_value, current_op):\n        \"\"\"\n        Perform the mathematical calculation based on the given operands and operator\n        :param first_value: string, the first operand\n        :param second_value: string, the second operand\n        :param current_op: string, the operator\n        :return: decimal.Decimal, the calculated result\n        >>> expression_calculator = ExpressionCalculator()\n        >>> expression_calculator._calculate(\"2\", \"3\", \"+\")\n        5.0"
+  },
+  {
+    "type": "method",
+    "value": "transform"
+  },
+  {
+    "type": "transform behaviour",
+    "value": "@staticmethod\n    def transform(expression):\n        \"\"\"\n        Transform the infix expression to a format suitable for conversion\n        :param expression: string, the infix expression to be transformed\n        :return: string, the transformed expression\n        >>> expression_calculator = ExpressionCalculator()\n        >>> expression_calculator.transform(\"2 + 3 * 4\")\n        \"2+3*4\""
+  }
+]

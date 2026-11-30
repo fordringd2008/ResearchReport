@@ -1,0 +1,110 @@
+[
+  {
+    "type": "class name",
+    "value": "BinaryDataProcessor"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class used to process binary data, which includes functions such as clearing non 0 or 1 characters, counting binary string information, and converting to corresponding strings based on different encoding methods."
+  },
+  {
+    "type": "constructor parameter",
+    "value": "binary_string"
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize the class with a binary string and clean it by removing all non 0 or 1 characters."
+  },
+  {
+    "type": "field",
+    "value": "binary_string"
+  },
+  {
+    "type": "field start value",
+    "value": "binary_string"
+  },
+  {
+    "type": "method",
+    "value": "clean_non_binary_chars"
+  },
+  {
+    "type": "clean_non_binary_chars behaviour",
+    "value": "Clean the binary string by removing all non 0 or 1 characters."
+  },
+  {
+    "type": "clean_non_binary_chars example",
+    "value": ">>> bdp = BinaryDataProcessor(\"01101000daf3e4r01100101011011000110110001101111\")"
+  },
+  {
+    "type": "clean_non_binary_chars example",
+    "value": ">>> bdp.clean_non_binary_chars()"
+  },
+  {
+    "type": "clean_non_binary_chars example",
+    "value": ">>> bdp.binary_string"
+  },
+  {
+    "type": "clean_non_binary_chars example",
+    "value": "'0110100001100101011011000110110001101111'"
+  },
+  {
+    "type": "method",
+    "value": "calculate_binary_info"
+  },
+  {
+    "type": "calculate_binary_info behaviour",
+    "value": "Calculate the binary string information, including the percentage of 0 and 1, and the total length of the binary string."
+  },
+  {
+    "type": "calculate_binary_info example",
+    "value": ">>> bdp = BinaryDataProcessor(\"0110100001100101011011000110110001101111\")"
+  },
+  {
+    "type": "calculate_binary_info example",
+    "value": ">>> bdp.calculate_binary_info()"
+  },
+  {
+    "type": "calculate_binary_info example",
+    "value": "{'Zeroes': 0.475, 'Ones': 0.525, 'Bit length': 40}"
+  },
+  {
+    "type": "method",
+    "value": "convert_to_ascii"
+  },
+  {
+    "type": "convert_to_ascii behaviour",
+    "value": "Convert the binary string to ascii string."
+  },
+  {
+    "type": "convert_to_ascii example",
+    "value": ">>> bdp = BinaryDataProcessor(\"0110100001100101011011000110110001101111\")"
+  },
+  {
+    "type": "convert_to_ascii example",
+    "value": ">>> bdp.convert_to_ascii()"
+  },
+  {
+    "type": "convert_to_ascii example",
+    "value": "'hello'"
+  },
+  {
+    "type": "method",
+    "value": "convert_to_utf8"
+  },
+  {
+    "type": "convert_to_utf8 behaviour",
+    "value": "Convert the binary string to utf-8 string."
+  },
+  {
+    "type": "convert_to_utf8 example",
+    "value": ">>> bdp = BinaryDataProcessor(\"0110100001100101011011000110110001101111\")"
+  },
+  {
+    "type": "convert_to_utf8 example",
+    "value": ">>> bdp.convert_to_utf8()"
+  },
+  {
+    "type": "convert_to_utf8 example",
+    "value": "'hello'"
+  }
+]

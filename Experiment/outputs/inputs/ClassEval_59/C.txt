@@ -1,0 +1,117 @@
+Text description:
+Requirements for the Python class `MovieBookingSystem`
+
+1. Purpose
+this is a class as movie booking system, which allows to add movies, book tickets and check the available movies within a given time range.
+
+2. Imports the code may use
+- from datetime import datetime
+- import numpy as np
+
+3. Creating an object
+The constructor takes no parameters.
+Initialize movies contains the information about movies
+When an object is created, it sets up these attributes:
+- `movies`, starting value: []
+
+4. Methods
+
+4.1 Method `add_movie`
+Parameters:
+- `name`: str, movie name
+- `price`: float, price for one ticket
+- `start_time`: str
+- `end_time`: str
+- `n`: int, the size of seats(n*n)
+Returns: nothing stated
+Behaviour: Add a new movie into self.movies
+Examples:
+    >>> system.add_movie('Batman', 49.9, '17:05', '19:25', 3)
+    >>> system.movies
+    [{'name': 'Batman', 'price': 49.9, 'start_time': datetime.datetime(1900, 1, 1, 17, 5), 'end_time': datetime.datetime(1900, 1, 1, 19, 25),
+    'seats': array([[0., 0., 0.],
+    [0., 0., 0.],
+    [0., 0., 0.]])}]
+
+4.2 Method `book_ticket`
+Parameters:
+- `name`: str, movie name
+- `seats_to_book`: list of tuples, representing seats to book [(row1, col1), (row2, col2), ...]
+Returns: str, booking status message. "Movie not found." for no such movie.
+Behaviour: Book tickets for a movie. Change the seats value in self.movies if book successfully. "Booking success." for successfully booking, or "Booking failed." otherwise
+Examples:
+    >>> system.add_movie('Batman', 49.9, '17:05', '19:25', 3)
+    >>> system.book_ticket('Batman', [(0, 0), (0, 1)])
+    'Booking success.'
+    >>> system.book_ticket('Batman', [(0, 0)])
+    'Booking failed.'
+    >>> system.book_ticket('batman', [(0, 0)])
+    'Movie not found.'
+
+4.3 Method `available_movies`
+Parameters:
+- `start_time`: str, start time in HH:MM format
+- `end_time`: str, end time in HH:MM format
+Returns: list of str, names of available movies
+Behaviour: Get a list of available movies within the specified time range
+Examples:
+    >>> system.add_movie('Batman', 49.9, '17:05', '19:25', 3)
+    >>> system.available_movies('12:00', '22:00')
+    ['Batman']
+
+UML class model (PlantUML):
+@startuml
+class MovieBookingSystem {
+  + movies = []
+  --
+  + <<create>> MovieBookingSystem()
+  + add_movie(name, price, start_time, end_time, n)
+  + book_ticket(name, seats_to_book)
+  + available_movies(start_time, end_time)
+}
+note top of MovieBookingSystem
+  Purpose: this is a class as movie booking system, which allows to add movies, book tickets and check the available movies within a given time range.
+  Imports: from datetime import datetime; import numpy as np
+  Constructor: Initialize movies contains the information about movies
+end note
+note right of MovieBookingSystem::add_movie
+  name: str, movie name
+  price: float, price for one ticket
+  start_time: str
+  end_time: str
+  n: int, the size of seats(n*n)
+  returns: nothing stated
+  behaviour: Add a new movie into self.movies
+  examples:
+    >>> system.add_movie('Batman', 49.9, '17:05', '19:25', 3)
+    >>> system.movies
+    [{'name': 'Batman', 'price': 49.9, 'start_time': datetime.datetime(1900, 1, 1, 17, 5), 'end_time': datetime.datetime(1900, 1, 1, 19, 25),
+    'seats': array([[0., 0., 0.],
+    [0., 0., 0.],
+    [0., 0., 0.]])}]
+end note
+note right of MovieBookingSystem::book_ticket
+  name: str, movie name
+  seats_to_book: list of tuples, representing seats to book [(row1, col1), (row2, col2), ...]
+  returns: str, booking status message. "Movie not found." for no such movie.
+  behaviour: Book tickets for a movie. Change the seats value in self.movies if book successfully. "Booking success." for successfully booking, or "Booking failed." otherwise
+  examples:
+    >>> system.add_movie('Batman', 49.9, '17:05', '19:25', 3)
+    >>> system.book_ticket('Batman', [(0, 0), (0, 1)])
+    'Booking success.'
+    >>> system.book_ticket('Batman', [(0, 0)])
+    'Booking failed.'
+    >>> system.book_ticket('batman', [(0, 0)])
+    'Movie not found.'
+end note
+note right of MovieBookingSystem::available_movies
+  start_time: str, start time in HH:MM format
+  end_time: str, end time in HH:MM format
+  returns: list of str, names of available movies
+  behaviour: Get a list of available movies within the specified time range
+  examples:
+    >>> system.add_movie('Batman', 49.9, '17:05', '19:25', 3)
+    >>> system.available_movies('12:00', '22:00')
+    ['Batman']
+end note
+@enduml

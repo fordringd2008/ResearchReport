@@ -1,0 +1,214 @@
+[
+  {
+    "type": "class name",
+    "value": "SignInSystem"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class as sigin in system, including adding users, signing in/out, checking sign-in status, and retrieving signed-in/not signed-in users."
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize the sign-in system."
+  },
+  {
+    "type": "field",
+    "value": "users"
+  },
+  {
+    "type": "field start value",
+    "value": "{}"
+  },
+  {
+    "type": "method",
+    "value": "add_user"
+  },
+  {
+    "type": "add_user parameter",
+    "value": "username"
+  },
+  {
+    "type": "add_user parameter doc",
+    "value": "str, the username to be added."
+  },
+  {
+    "type": "add_user return",
+    "value": "bool, True if the user is added successfully, False if the user already exists."
+  },
+  {
+    "type": "add_user behaviour",
+    "value": "Add a user to the sign-in system if the user wasn't in the self.users. And the initial state is False."
+  },
+  {
+    "type": "add_user example",
+    "value": ">>> signInSystem.add_user(\"mike\")"
+  },
+  {
+    "type": "add_user example",
+    "value": "True"
+  },
+  {
+    "type": "add_user example",
+    "value": ">>> signInSystem.add_user(\"mike\")"
+  },
+  {
+    "type": "add_user example",
+    "value": "False"
+  },
+  {
+    "type": "method",
+    "value": "sign_in"
+  },
+  {
+    "type": "sign_in parameter",
+    "value": "username"
+  },
+  {
+    "type": "sign_in parameter doc",
+    "value": "str, the username to be signed in."
+  },
+  {
+    "type": "sign_in return",
+    "value": "bool, True if the user is signed in successfully, False if the user does not exist."
+  },
+  {
+    "type": "sign_in behaviour",
+    "value": "Sign in a user if the user was in the self.users and change the state to True."
+  },
+  {
+    "type": "sign_in example",
+    "value": ">>> signInSystem.sign_in(\"mike\")"
+  },
+  {
+    "type": "sign_in example",
+    "value": "True"
+  },
+  {
+    "type": "sign_in example",
+    "value": ">>> signInSystem.sign_in(\"mik\")"
+  },
+  {
+    "type": "sign_in example",
+    "value": "False"
+  },
+  {
+    "type": "method",
+    "value": "check_sign_in"
+  },
+  {
+    "type": "check_sign_in parameter",
+    "value": "username"
+  },
+  {
+    "type": "check_sign_in parameter doc",
+    "value": "str, the username to be checked."
+  },
+  {
+    "type": "check_sign_in return",
+    "value": "bool, True if the user is signed in, False if the user does not exist or is not signed in."
+  },
+  {
+    "type": "check_sign_in behaviour",
+    "value": "Check if a user is signed in."
+  },
+  {
+    "type": "check_sign_in example",
+    "value": ">>> signInSystem.check_sign_in(\"jack\")"
+  },
+  {
+    "type": "check_sign_in example",
+    "value": "False"
+  },
+  {
+    "type": "check_sign_in example",
+    "value": ">>> signInSystem.add_user(\"jack\")"
+  },
+  {
+    "type": "check_sign_in example",
+    "value": ">>> signInSystem.check_sign_in(\"jack\")"
+  },
+  {
+    "type": "check_sign_in example",
+    "value": ">>> signInSystem.sign_in(\"jack\")"
+  },
+  {
+    "type": "check_sign_in example",
+    "value": ">>> signInSystem.check_sign_in(\"jack\")"
+  },
+  {
+    "type": "check_sign_in example",
+    "value": "True"
+  },
+  {
+    "type": "method",
+    "value": "all_signed_in"
+  },
+  {
+    "type": "all_signed_in return",
+    "value": "bool, True if all users are signed in, False otherwise."
+  },
+  {
+    "type": "all_signed_in behaviour",
+    "value": "Check if all users are signed in."
+  },
+  {
+    "type": "all_signed_in example",
+    "value": ">>> signInSystem.add_user(\"jack\")"
+  },
+  {
+    "type": "all_signed_in example",
+    "value": "True"
+  },
+  {
+    "type": "all_signed_in example",
+    "value": ">>> signInSystem.sign_in(\"jack\")"
+  },
+  {
+    "type": "all_signed_in example",
+    "value": ">>> signInSystem.all_signed_in()"
+  },
+  {
+    "type": "all_signed_in example",
+    "value": "True"
+  },
+  {
+    "type": "method",
+    "value": "all_not_signed_in"
+  },
+  {
+    "type": "all_not_signed_in return",
+    "value": "list[str], a list of usernames that are not signed in."
+  },
+  {
+    "type": "all_not_signed_in behaviour",
+    "value": "Get a list of usernames that are not signed in."
+  },
+  {
+    "type": "all_not_signed_in example",
+    "value": ">>> signInSystem = SignInSystem()"
+  },
+  {
+    "type": "all_not_signed_in example",
+    "value": ">>> signInSystem.add_user(\"a\")"
+  },
+  {
+    "type": "all_not_signed_in example",
+    "value": "True"
+  },
+  {
+    "type": "all_not_signed_in example",
+    "value": ">>> signInSystem.add_user(\"b\")"
+  },
+  {
+    "type": "all_not_signed_in example",
+    "value": "True"
+  },
+  {
+    "type": "all_not_signed_in example",
+    "value": ">>> signInSystem.all_not_signed_in()"
+  },
+  {
+    "type": "all_not_signed_in example",
+    "value": "['a', 'b']"
+  }
+]

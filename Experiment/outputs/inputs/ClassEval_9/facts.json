@@ -1,0 +1,66 @@
+[
+  {
+    "type": "class name",
+    "value": "BigNumCalculator"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class that implements big number calculations, including adding, subtracting and multiplying."
+  },
+  {
+    "type": "method",
+    "value": "add"
+  },
+  {
+    "type": "add parameter",
+    "value": "num1"
+  },
+  {
+    "type": "add parameter doc",
+    "value": "The first number to add,str."
+  },
+  {
+    "type": "add parameter",
+    "value": "num2"
+  },
+  {
+    "type": "add parameter doc",
+    "value": "The second number to add,str."
+  },
+  {
+    "type": "add return",
+    "value": "The sum of the two numbers,str."
+  },
+  {
+    "type": "add behaviour",
+    "value": "Adds two big numbers."
+  },
+  {
+    "type": "add example",
+    "value": ">>> bigNum = BigNumCalculator()"
+  },
+  {
+    "type": "add example",
+    "value": ">>> bigNum.add(\"12345678901234567890\", \"98765432109876543210\")"
+  },
+  {
+    "type": "add example",
+    "value": "'111111111011111111100'"
+  },
+  {
+    "type": "method",
+    "value": "subtract"
+  },
+  {
+    "type": "subtract behaviour",
+    "value": "@staticmethod\n    def subtract(num1, num2):\n        \"\"\"\n        Subtracts two big numbers.\n        :param num1: The first number to subtract,str.\n        :param num2: The second number to subtract,str.\n        :return: The difference of the two numbers,str.\n        >>> bigNum = BigNumCalculator()\n        >>> bigNum.subtract(\"12345678901234567890\", \"98765432109876543210\")\n        '-86419753208641975320'"
+  },
+  {
+    "type": "method",
+    "value": "multiply"
+  },
+  {
+    "type": "multiply behaviour",
+    "value": "@staticmethod\n    def multiply(num1, num2):\n        \"\"\"\n        Multiplies two big numbers.\n        :param num1: The first number to multiply,str.\n        :param num2: The second number to multiply,str.\n        :return: The product of the two numbers,str.\n        >>> bigNum = BigNumCalculator()\n        >>> bigNum.multiply(\"12345678901234567890\", \"98765432109876543210\")\n        '1219326311370217952237463801111263526900'"
+  }
+]

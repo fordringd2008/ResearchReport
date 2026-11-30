@@ -1,0 +1,66 @@
+Requirements for the Python class `XMLProcessor`
+
+1. Purpose
+This is a class as XML files handler, including reading, writing, processing as well as finding elements in a XML file.
+
+2. Imports the code may use
+- import xml.etree.ElementTree as ET
+
+3. Creating an object
+The constructor takes these parameters:
+- `file_name`: string, the name of the XML file to be processed.
+Initialize the XMLProcessor object with the given file name.
+When an object is created, it sets up these attributes:
+- `file_name`, starting value: file_name
+- `root`, starting value: None
+
+4. Methods
+
+4.1 Method `read_xml`
+Parameters: none
+Returns: Element, the root element of the XML file.
+Behaviour: Reads the XML file and returns the root element.
+Examples:
+    >>> xml_processor = XMLProcessor('test.xml')
+    >>> root_element = xml_processor.read_xml()
+    >>> print(root_element)
+    <Element 'root' at 0x7f8e3b7eb180>
+
+4.2 Method `write_xml`
+Parameters:
+- `file_name`: string, the name of the file to write the XML data.
+Returns: bool, True if the write operation is successful, False otherwise.
+Behaviour: Writes the XML data to the specified file.
+Examples:
+    >>> xml_processor = XMLProcessor('test.xml')
+    >>> root = xml_processor.read_xml()
+    >>> success = xml_processor.write_xml('output.xml')
+    >>> print(success)
+    True
+
+4.3 Method `process_xml_data`
+Parameters:
+- `file_name`: string, the name of the file to write the modified XML data.
+Returns: bool, True if the write operation is successful, False otherwise.
+Behaviour: Modifies the data in XML elements and writes the updated XML data to a new file.
+Examples:
+    >>> xml_processor = XMLProcessor('test.xml')
+    >>> root = xml_processor.read_xml()
+    >>> success = xml_processor.process_xml_data('processed.xml')
+    >>> print(success)
+    True
+
+4.4 Method `find_element`
+Parameters:
+- `element_name`: string, the name of the elements to find.
+Returns: list, a list of found elements with the specified name.
+Behaviour: Finds the XML elements with the specified name.
+Examples:
+    >>> xml_processor = XMLProcessor('test.xml')
+    >>> root = xml_processor.read_xml()
+    >>> items = xml_processor.find_element('item')
+    >>> for item in items:
+    >>>     print(item.text)
+    apple
+    banana
+    orange

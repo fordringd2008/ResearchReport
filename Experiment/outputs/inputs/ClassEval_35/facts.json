@@ -1,0 +1,142 @@
+[
+  {
+    "type": "class name",
+    "value": "EightPuzzle"
+  },
+  {
+    "type": "purpose",
+    "value": "This class is an implementation of the classic 8-puzzle game, including methods for finding the blank tile, making moves, getting possible moves, and solving the puzzle using a breadth-first search algorithm."
+  },
+  {
+    "type": "constructor parameter",
+    "value": "initial_state"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "a 3*3 size list of Integer, stores the initial state"
+  },
+  {
+    "type": "constructor description",
+    "value": "Initializing the initial state of Eight Puzzle Game, stores in attribute self.initial_state. And set the goal state of this game, stores in self.goal_state. In this case, set the size as 3*3"
+  },
+  {
+    "type": "field",
+    "value": "initial_state"
+  },
+  {
+    "type": "field start value",
+    "value": "initial_state"
+  },
+  {
+    "type": "field",
+    "value": "goal_state"
+  },
+  {
+    "type": "field start value",
+    "value": "[[1, 2, 3], [4, 5, 6], [7, 8, 0]]"
+  },
+  {
+    "type": "method",
+    "value": "find_blank"
+  },
+  {
+    "type": "find_blank parameter",
+    "value": "state"
+  },
+  {
+    "type": "find_blank parameter doc",
+    "value": "a 3*3 size list of Integer, stores the current state."
+  },
+  {
+    "type": "find_blank behaviour",
+    "value": "Find the blank position of current state, which is the 0 element. :return i, j: two Integers, represent the coordinate of the blank block."
+  },
+  {
+    "type": "find_blank example",
+    "value": ">>> eightPuzzle = EightPuzzle([[2, 3, 4], [5, 8, 1], [6, 0, 7]])"
+  },
+  {
+    "type": "find_blank example",
+    "value": ">>> eightPuzzle.find_blank([[2, 3, 4], [5, 8, 1], [6, 0, 7]])"
+  },
+  {
+    "type": "find_blank example",
+    "value": "(2, 1)"
+  },
+  {
+    "type": "method",
+    "value": "move"
+  },
+  {
+    "type": "move parameter",
+    "value": "state"
+  },
+  {
+    "type": "move parameter doc",
+    "value": "a 3*3 size list of Integer, stores the state before moving."
+  },
+  {
+    "type": "move parameter",
+    "value": "direction"
+  },
+  {
+    "type": "move parameter doc",
+    "value": "str, only has 4 direction 'up', 'down', 'left', 'right'"
+  },
+  {
+    "type": "move behaviour",
+    "value": "Find the blank block, then makes the board moves forward the given direction. :return new_state: a 3*3 size list of Integer, stores the state after moving."
+  },
+  {
+    "type": "move example",
+    "value": ">>> eightPuzzle.move([[2, 3, 4], [5, 8, 1], [6, 0, 7]], 'left')"
+  },
+  {
+    "type": "move example",
+    "value": "[[2, 3, 4], [5, 8, 1], [0, 6, 7]]"
+  },
+  {
+    "type": "method",
+    "value": "get_possible_moves"
+  },
+  {
+    "type": "get_possible_moves parameter",
+    "value": "state"
+  },
+  {
+    "type": "get_possible_moves parameter doc",
+    "value": "a 3*3 size list of Integer, stores the current state."
+  },
+  {
+    "type": "get_possible_moves behaviour",
+    "value": "According the current state, find all the possible moving directions. Only has 4 direction 'up', 'down', 'left', 'right'. :return moves: a list of str, store all the possible moving directions according to the current state."
+  },
+  {
+    "type": "get_possible_moves example",
+    "value": ">>> eightPuzzle.get_possible_moves([[2, 3, 4], [5, 8, 1], [6, 0, 7]])"
+  },
+  {
+    "type": "get_possible_moves example",
+    "value": "['up', 'left', 'right']"
+  },
+  {
+    "type": "method",
+    "value": "solve"
+  },
+  {
+    "type": "solve behaviour",
+    "value": "Use BFS algorithm to find the path solution which makes the initial state to the goal method. Maintain a list as a queue, named as open_list, append the initial state. Always visit and pop the 0 index element, invoke get_possible_moves method find all the possible directions. Traversal the possible_moves list and invoke move method to get several new states.Then append them. redo the above steps until the open_list is empty or the state has changed to the goal state. :return path: list of str, the solution to the goal state."
+  },
+  {
+    "type": "solve example",
+    "value": ">>> eightPuzzle = EightPuzzle([[1, 2, 3], [4, 5, 6], [7, 0, 8]])"
+  },
+  {
+    "type": "solve example",
+    "value": ">>> eightPuzzle.solve()"
+  },
+  {
+    "type": "solve example",
+    "value": "['right']"
+  }
+]

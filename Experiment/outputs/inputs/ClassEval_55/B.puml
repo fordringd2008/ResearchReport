@@ -1,0 +1,34 @@
+@startuml
+class Manacher {
+  + input_string = input_string
+  --
+  + <<create>> Manacher(input_string)
+  + palindromic_length(center, diff, string)
+  + palindromic_string()
+}
+note top of Manacher
+  Purpose: his is a class that implements a manacher algorithm to find the Longest palindromic substring in a given string.
+  Imports: none
+  Constructor: Initializes the Manacher class with the given input_string.
+  constructor input_string: The input_string to be searched, str.
+end note
+note right of Manacher::palindromic_length
+  center: The center of the palindromic substring, int.
+  diff: The difference between the center and the current position, int.
+  string: The string to be searched, str.
+  returns: The length of the palindromic substring, int.
+  behaviour: Recursively calculates the length of the palindromic substring based on a given center, difference value, and input string.
+  examples:
+    >>> manacher = Manacher('ababa')
+    >>> manacher.palindromic_length(2, 1, 'a|b|a|b|a')
+    2
+end note
+note right of Manacher::palindromic_string
+  returns: The longest palindromic substring, str.
+  behaviour: Finds the longest palindromic substring in the given string.
+  examples:
+    >>> manacher = Manacher('ababaxse')
+    >>> manacher.palindromic_string()
+    'ababa'
+end note
+@enduml

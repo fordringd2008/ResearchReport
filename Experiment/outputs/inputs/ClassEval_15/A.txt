@@ -1,0 +1,44 @@
+Requirements for the Python class `BoyerMooreSearch`
+
+1. Purpose
+his is a class that implements the Boyer-Moore algorithm for string searching, which is used to find occurrences of a pattern within a given text.
+
+2. Imports the code may use
+- none
+
+3. Creating an object
+The constructor takes these parameters:
+- `text`: The text to be searched, str.
+- `pattern`: The pattern to be searched for, str.
+Initializes the BoyerMooreSearch class with the given text and pattern.
+
+4. Methods
+
+4.1 Method `match_in_pattern`
+Parameters:
+- `char`: The character to be searched for, str.
+Returns: The index of the rightmost occurrence of the character in the pattern, int.
+Behaviour: Finds the rightmost occurrence of a character in the pattern.
+Examples:
+    >>> boyerMooreSearch = BoyerMooreSearch("ABAABA", "AB")
+    >>> boyerMooreSearch.match_in_pattern("A")
+    0
+
+4.2 Method `mismatch_in_text`
+Parameters:
+- `currentPos`: The current position in the text, int.
+Returns: The position of the first dismatch between the pattern and the text, int,otherwise -1.
+Behaviour: Determines the position of the first dismatch between the pattern and the text.
+Examples:
+    >>> boyerMooreSearch = BoyerMooreSearch("ABAABA", "ABC")
+    >>> boyerMooreSearch.mismatch_in_text(0)
+    2
+
+4.3 Method `bad_character_heuristic`
+Parameters: none
+Returns: A list of all positions of the pattern in the text, list.
+Behaviour: Finds all occurrences of the pattern in the text.
+Examples:
+    >>> boyerMooreSearch = BoyerMooreSearch("ABAABA", "AB")
+    >>> boyerMooreSearch.bad_character_heuristic()
+    [0, 3]

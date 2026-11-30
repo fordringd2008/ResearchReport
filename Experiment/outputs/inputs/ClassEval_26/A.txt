@@ -1,0 +1,48 @@
+Requirements for the Python class `CSVProcessor`
+
+1. Purpose
+This is a class for processing CSV files, including readring and writing CSV data, as well as processing specific operations and saving as a new CSV file.
+
+2. Imports the code may use
+- import csv
+
+3. Creating an object
+The constructor takes no parameters.
+
+4. Methods
+
+4.1 Method `read_csv`
+Parameters:
+- `file_name`: str, name of the csv file
+Returns: nothing stated
+Behaviour: Read the csv file by file_name, get the title and data from it :return title, data: (list, list), first row is title, the rest is data
+Examples:
+    >>> csvProcessor = CSVProcessor()
+    >>> csvProcessor.read_csv('read_test.csv')
+    (['a', 'b', 'c', 'd'], [['hElLo', 'YoU', 'ME', 'LoW']])
+
+4.2 Method `write_csv`
+Parameters:
+- `data`
+- `file_name`: str, name of the csv file
+Returns: int, if success return 1, or 0 otherwise
+Behaviour: Write data into a csv file.
+Examples:
+    >>> csvProcessor = CSVProcessor()
+    >>> csvProcessor.write_csv([['a', 'b', 'c', 'd'], ['1', '2', '3', '4']], 'write_test.csv')
+    1
+
+4.3 Method `process_csv_data`
+Parameters:
+- `N`: int, the N th column(from 0)
+- `save_file_name`
+Returns: int, if success return 1, or 0 otherwise
+Behaviour: Read a csv file into variable title and data. Only remain the N th (from 0) column data and Capitalize them, store the title and new data into a new csv file. Add '_process' suffix after old file name, as a new file name. :param save_file_name, the name of file that needs to be processed.
+Examples:
+    >>> csvProcessor = CSVProcessor()
+    >>> csvProcessor.read_csv('read_test.csv')
+    (['a', 'b', 'c', 'd'], [['hElLo', 'YoU', 'ME', 'LoW']])
+    >>> csvProcessor.process_csv_data(0, 'read_test.csv')
+    1
+    >>> csvProcessor.read_csv('read_test_process.csv')
+    (['a', 'b', 'c', 'd'], [['HELLO']])

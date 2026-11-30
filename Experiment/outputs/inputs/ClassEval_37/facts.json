@@ -1,0 +1,134 @@
+[
+  {
+    "type": "class name",
+    "value": "EncryptionUtils"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class that provides methods for encryption, including the Caesar cipher, Vigenere cipher, and Rail Fence cipher."
+  },
+  {
+    "type": "constructor parameter",
+    "value": "key"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "The key to use for encryption, str."
+  },
+  {
+    "type": "constructor description",
+    "value": "Initializes the class with a key."
+  },
+  {
+    "type": "field",
+    "value": "key"
+  },
+  {
+    "type": "field start value",
+    "value": "key"
+  },
+  {
+    "type": "method",
+    "value": "caesar_cipher"
+  },
+  {
+    "type": "caesar_cipher parameter",
+    "value": "plaintext"
+  },
+  {
+    "type": "caesar_cipher parameter doc",
+    "value": "The plaintext to encrypt, str."
+  },
+  {
+    "type": "caesar_cipher parameter",
+    "value": "shift"
+  },
+  {
+    "type": "caesar_cipher parameter doc",
+    "value": "The number of characters to shift each character in the plaintext, int."
+  },
+  {
+    "type": "caesar_cipher return",
+    "value": "The ciphertext, str."
+  },
+  {
+    "type": "caesar_cipher behaviour",
+    "value": "Encrypts the plaintext using the Caesar cipher."
+  },
+  {
+    "type": "caesar_cipher example",
+    "value": ">>> e = EncryptionUtils(\"key\")"
+  },
+  {
+    "type": "caesar_cipher example",
+    "value": ">>> e.caesar_cipher(\"abc\", 1)"
+  },
+  {
+    "type": "caesar_cipher example",
+    "value": "'bcd'"
+  },
+  {
+    "type": "method",
+    "value": "vigenere_cipher"
+  },
+  {
+    "type": "vigenere_cipher parameter",
+    "value": "plaintext"
+  },
+  {
+    "type": "vigenere_cipher parameter doc",
+    "value": "The plaintext to encrypt, str."
+  },
+  {
+    "type": "vigenere_cipher return",
+    "value": "The ciphertext, str."
+  },
+  {
+    "type": "vigenere_cipher behaviour",
+    "value": "Encrypts the plaintext using the Vigenere cipher."
+  },
+  {
+    "type": "vigenere_cipher example",
+    "value": ">>> e = EncryptionUtils(\"key\")"
+  },
+  {
+    "type": "vigenere_cipher example",
+    "value": ">>> e.vigenere_cipher(\"abc\")"
+  },
+  {
+    "type": "vigenere_cipher example",
+    "value": "'kfa'"
+  },
+  {
+    "type": "method",
+    "value": "rail_fence_cipher"
+  },
+  {
+    "type": "rail_fence_cipher parameter",
+    "value": "plain_text"
+  },
+  {
+    "type": "rail_fence_cipher parameter",
+    "value": "rails"
+  },
+  {
+    "type": "rail_fence_cipher return",
+    "value": "The ciphertext, str."
+  },
+  {
+    "type": "rail_fence_cipher behaviour",
+    "value": "Encrypts the plaintext using the Rail Fence cipher."
+  },
+  {
+    "type": "rail_fence_cipher example",
+    "value": ">>> e = EncryptionUtils(\"key\")"
+  },
+  {
+    "type": "rail_fence_cipher example",
+    "value": ">>> e.rail_fence_cipher(\"abc\", 2)"
+  },
+  {
+    "type": "rail_fence_cipher example",
+    "value": "'acb'"
+  }
+]

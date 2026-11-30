@@ -1,0 +1,210 @@
+[
+  {
+    "type": "class name",
+    "value": "PageUtil"
+  },
+  {
+    "type": "purpose",
+    "value": "PageUtil class is a versatile utility for handling pagination and search functionalities in an efficient and convenient manner."
+  },
+  {
+    "type": "constructor parameter",
+    "value": "data"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "list, the data to be paginated"
+  },
+  {
+    "type": "constructor parameter",
+    "value": "page_size"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "int, the number of items per page"
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize the PageUtil object with the given data and page size."
+  },
+  {
+    "type": "field",
+    "value": "data"
+  },
+  {
+    "type": "field start value",
+    "value": "data"
+  },
+  {
+    "type": "field",
+    "value": "page_size"
+  },
+  {
+    "type": "field start value",
+    "value": "page_size"
+  },
+  {
+    "type": "field",
+    "value": "total_items"
+  },
+  {
+    "type": "field start value",
+    "value": "len(data)"
+  },
+  {
+    "type": "field",
+    "value": "total_pages"
+  },
+  {
+    "type": "field start value",
+    "value": "(self.total_items + page_size - 1) // page_size"
+  },
+  {
+    "type": "method",
+    "value": "get_page"
+  },
+  {
+    "type": "get_page parameter",
+    "value": "page_number"
+  },
+  {
+    "type": "get_page parameter doc",
+    "value": "int, the page number to fetch"
+  },
+  {
+    "type": "get_page return",
+    "value": "list, the data on the specified page"
+  },
+  {
+    "type": "get_page behaviour",
+    "value": "Retrieve a specific page of data."
+  },
+  {
+    "type": "get_page example",
+    "value": ">>> page_util = PageUtil([1, 2, 3, 4], 1)"
+  },
+  {
+    "type": "get_page example",
+    "value": ">>> page_util.get_page(1)"
+  },
+  {
+    "type": "get_page example",
+    "value": "[1]"
+  },
+  {
+    "type": "method",
+    "value": "get_page_info"
+  },
+  {
+    "type": "get_page_info parameter",
+    "value": "page_number"
+  },
+  {
+    "type": "get_page_info parameter doc",
+    "value": "int, the page number to fetch information about"
+  },
+  {
+    "type": "get_page_info return",
+    "value": "dict, containing page information such as current page number, total pages, etc."
+  },
+  {
+    "type": "get_page_info behaviour",
+    "value": "Retrieve information about a specific page."
+  },
+  {
+    "type": "get_page_info example",
+    "value": ">>> page_util = PageUtil([1, 2, 3, 4], 1)"
+  },
+  {
+    "type": "get_page_info example",
+    "value": ">>> page_util.get_page_info(1)"
+  },
+  {
+    "type": "get_page_info example",
+    "value": ">>> {"
+  },
+  {
+    "type": "get_page_info example",
+    "value": ">>>     \"current_page\": 1,"
+  },
+  {
+    "type": "get_page_info example",
+    "value": ">>>     \"per_page\": 1,"
+  },
+  {
+    "type": "get_page_info example",
+    "value": ">>>     \"total_pages\": 4,"
+  },
+  {
+    "type": "get_page_info example",
+    "value": ">>>     \"total_items\": 4,"
+  },
+  {
+    "type": "get_page_info example",
+    "value": ">>>     \"has_previous\": False,"
+  },
+  {
+    "type": "get_page_info example",
+    "value": ">>>     \"has_next\": True,"
+  },
+  {
+    "type": "get_page_info example",
+    "value": ">>>     \"data\": [1]"
+  },
+  {
+    "type": "get_page_info example",
+    "value": ">>> }"
+  },
+  {
+    "type": "method",
+    "value": "search"
+  },
+  {
+    "type": "search parameter",
+    "value": "keyword"
+  },
+  {
+    "type": "search parameter doc",
+    "value": "str, the keyword to search for"
+  },
+  {
+    "type": "search return",
+    "value": "dict, containing search information such as total results and matching items"
+  },
+  {
+    "type": "search behaviour",
+    "value": "Search for items in the data that contain the given keyword."
+  },
+  {
+    "type": "search example",
+    "value": ">>> page_util = PageUtil([1, 2, 3, 4], 1)"
+  },
+  {
+    "type": "search example",
+    "value": ">>> page_util.search(\"1\")"
+  },
+  {
+    "type": "search example",
+    "value": ">>> search_info = {"
+  },
+  {
+    "type": "search example",
+    "value": ">>>     \"keyword\": \"1\","
+  },
+  {
+    "type": "search example",
+    "value": ">>>     \"total_results\": 1,"
+  },
+  {
+    "type": "search example",
+    "value": ">>>     \"total_pages\": 1,"
+  },
+  {
+    "type": "search example",
+    "value": ">>>     \"results\": [1]"
+  },
+  {
+    "type": "search example",
+    "value": ">>> }"
+  }
+]

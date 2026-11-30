@@ -1,0 +1,50 @@
+Requirements for the Python class `ShoppingCart`
+
+1. Purpose
+This is a class that manages a shopping cart: adding and removing items and computing the total price.
+
+2. Imports the code may use
+- none
+
+3. Creating an object
+The constructor takes no parameters.
+Initialize the items as an empty dictionary.
+When an object is created, it sets up these attributes:
+- `items`, starting value: {}
+
+4. Methods
+
+4.1 Method `add_item`
+Parameters:
+- `item`: string, the name of the item
+- `price`: float, the price of one item
+- `quantity`: int, how many items to add (default value 1)
+Returns: None
+Behaviour: Add an item to the cart. If the item is already in the cart, update its price and quantity.
+Examples:
+    >>> cart = ShoppingCart()
+    >>> cart.add_item("apple", 1.0, 5)
+    >>> cart.items
+    {'apple': {'price': 1.0, 'quantity': 5}}
+
+4.2 Method `remove_item`
+Parameters:
+- `item`: string, the name of the item
+- `quantity`: int, how many items to remove (default value 1)
+Returns: bool, True if the item was in the cart, False otherwise
+Behaviour: Reduce the quantity of an item. Remove the item when its quantity reaches zero or less.
+Examples:
+    >>> cart = ShoppingCart()
+    >>> cart.add_item("apple", 1.0, 5)
+    >>> cart.remove_item("apple", 3)
+    True
+
+4.3 Method `total_price`
+Parameters: none
+Returns: float, the sum of price times quantity, rounded to 2 decimals
+Behaviour: Compute the total price of all items in the cart.
+Examples:
+    >>> cart = ShoppingCart()
+    >>> cart.add_item("apple", 1.5, 2)
+    >>> cart.total_price()
+    3.0

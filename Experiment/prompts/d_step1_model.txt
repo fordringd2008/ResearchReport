@@ -1,0 +1,12 @@
+Turn the requirements below into a UML class model written in PlantUML.
+
+Rules:
+- Show the class with all its attributes (with starting values) and all its methods with their parameters and default values.
+- Add the constructor as "<<create>>" with its parameters.
+- Add a note on top of the class with its purpose, the imports and any constructor details.
+- Add one note for each method ("note right of Class::method") with each parameter's meaning, what it returns, its behaviour and the examples.
+- Keep all information from the requirements. Do not add new information.
+- Answer with one ```plantuml code block that starts with @startuml and ends with @enduml, and nothing else.
+
+Requirements:
+{INPUT}

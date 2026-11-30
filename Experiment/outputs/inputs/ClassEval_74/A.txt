@@ -1,0 +1,66 @@
+Requirements for the Python class `Server`
+
+1. Purpose
+This is a class as a server, which handles a white list, message sending and receiving, and information display.
+
+2. Imports the code may use
+- none
+
+3. Creating an object
+The constructor takes no parameters.
+Initialize the whitelist as an empty list, and initialize the sending and receiving information as an empty dictionary
+When an object is created, it sets up these attributes:
+- `white_list`, starting value: []
+- `send_struct`, starting value: {}
+- `receive_struct`, starting value: {}
+
+4. Methods
+
+4.1 Method `add_white_list`
+Parameters:
+- `addr`: int, address to be added
+Returns: new whitelist, return False if the address already exists
+Behaviour: Add an address to the whitelist and do nothing if it already exists
+Examples:
+    >>> server = Server()
+    >>> server.add_white_list(88)
+    [88]
+
+4.2 Method `del_white_list`
+Parameters:
+- `addr`: int, address to be deleted
+Returns: new whitelist, return False if the address does not exist
+Behaviour: Remove an address from the whitelist and do nothing if it does not exist
+Examples:
+    >>> server.add_white_list(88)
+    >>> server.del_white_list(88)
+    []
+
+4.3 Method `recv`
+Parameters:
+- `info`: dict, information dictionary containing address and content
+Returns: if successfully received, return the content of the infomation; otherwise, return False
+Behaviour: Receive information containing address and content. If the address is on the whitelist, receive the content; otherwise, do not receive it
+Examples:
+    >>> server.recv({"addr":88,"content":"abc"})
+    abc
+
+4.4 Method `send`
+Parameters:
+- `info`: dict, information dictionary containing address and content
+Returns: if successfully sent, return nothing; otherwise, return a string indicating an error message
+Behaviour: Send information containing address and content
+Examples:
+    >>> server.send({"addr":66,"content":"ABC"})
+    self.send_struct = {"addr":66,"content":"ABC"}
+
+4.5 Method `show`
+Parameters:
+- `type`: string, the type of struct to be returned, which can be 'send' or 'receive'
+Returns: if type is equal to 'send' or 'receive', return the corresponding struct; otherwise, return False
+Behaviour: Returns struct of the specified type
+Examples:
+    >>> server.recv({"addr":88,"content":"abc"})
+    >>> server.send({"addr":66,"content":"ABC"})
+    >>> server.show("send")
+    {"addr":66,"content":"ABC"}

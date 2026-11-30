@@ -1,0 +1,86 @@
+[
+  {
+    "type": "class name",
+    "value": "ChandrasekharSieve"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class that uses the Chandrasekhar's Sieve method to find all prime numbers within the range"
+  },
+  {
+    "type": "constructor parameter",
+    "value": "n"
+  },
+  {
+    "type": "constructor parameter doc",
+    "value": "int, the upper limit for generating prime numbers"
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize the ChandrasekharSieve class with the given limit."
+  },
+  {
+    "type": "field",
+    "value": "n"
+  },
+  {
+    "type": "field start value",
+    "value": "n"
+  },
+  {
+    "type": "field",
+    "value": "primes"
+  },
+  {
+    "type": "field start value",
+    "value": "self.generate_primes()"
+  },
+  {
+    "type": "method",
+    "value": "generate_primes"
+  },
+  {
+    "type": "generate_primes return",
+    "value": "list, a list of prime numbers"
+  },
+  {
+    "type": "generate_primes behaviour",
+    "value": "Generate prime numbers up to the specified limit using the Chandrasekhar sieve algorithm."
+  },
+  {
+    "type": "generate_primes example",
+    "value": ">>> cs = ChandrasekharSieve(20)"
+  },
+  {
+    "type": "generate_primes example",
+    "value": ">>> cs.generate_primes()"
+  },
+  {
+    "type": "generate_primes example",
+    "value": "[2, 3, 5, 7, 11, 13, 17, 19]"
+  },
+  {
+    "type": "method",
+    "value": "get_primes"
+  },
+  {
+    "type": "get_primes return",
+    "value": "list, a list of prime numbers"
+  },
+  {
+    "type": "get_primes behaviour",
+    "value": "Get the list of generated prime numbers."
+  },
+  {
+    "type": "get_primes example",
+    "value": ">>> cs = ChandrasekharSieve(20)"
+  },
+  {
+    "type": "get_primes example",
+    "value": ">>> cs.get_primes()"
+  },
+  {
+    "type": "get_primes example",
+    "value": "[2, 3, 5, 7, 11, 13, 17, 19]"
+  }
+]

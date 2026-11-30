@@ -1,0 +1,214 @@
+[
+  {
+    "type": "class name",
+    "value": "NumberWordFormatter"
+  },
+  {
+    "type": "purpose",
+    "value": "This is a class that provides to convert numbers into their corresponding English word representation, including handling the conversion of both the integer and decimal parts, and incorporating appropriate connectors and units."
+  },
+  {
+    "type": "constructor description",
+    "value": "Initialize NumberWordFormatter object."
+  },
+  {
+    "type": "field",
+    "value": "NUMBER"
+  },
+  {
+    "type": "field start value",
+    "value": "['', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE']"
+  },
+  {
+    "type": "field",
+    "value": "NUMBER_TEEN"
+  },
+  {
+    "type": "field start value",
+    "value": "['TEN', 'ELEVEN', 'TWELVE', 'THIRTEEN', 'FOURTEEN', 'FIFTEEN', 'SIXTEEN', 'SEVENTEEN', 'EIGHTEEN', 'NINETEEN']"
+  },
+  {
+    "type": "field",
+    "value": "NUMBER_TEN"
+  },
+  {
+    "type": "field start value",
+    "value": "['TEN', 'TWENTY', 'THIRTY', 'FORTY', 'FIFTY', 'SIXTY', 'SEVENTY', 'EIGHTY', 'NINETY']"
+  },
+  {
+    "type": "field",
+    "value": "NUMBER_MORE"
+  },
+  {
+    "type": "field start value",
+    "value": "['', 'THOUSAND', 'MILLION', 'BILLION']"
+  },
+  {
+    "type": "field",
+    "value": "NUMBER_SUFFIX"
+  },
+  {
+    "type": "field start value",
+    "value": "['k', 'w', '', 'm', '', '', 'b', '', '', 't', '', '', 'p', '', '', 'e']"
+  },
+  {
+    "type": "method",
+    "value": "format"
+  },
+  {
+    "type": "format parameter",
+    "value": "x"
+  },
+  {
+    "type": "format parameter doc",
+    "value": "int or float, the number to be converted into words format"
+  },
+  {
+    "type": "format return",
+    "value": "str, the number in words format"
+  },
+  {
+    "type": "format behaviour",
+    "value": "Converts a number into words format"
+  },
+  {
+    "type": "format example",
+    "value": ">>> formatter = NumberWordFormatter()"
+  },
+  {
+    "type": "format example",
+    "value": ">>> formatter.format(123456)"
+  },
+  {
+    "type": "format example",
+    "value": "\"ONE HUNDRED AND TWENTY THREE THOUSAND FOUR HUNDRED AND FIFTY SIX ONLY\""
+  },
+  {
+    "type": "method",
+    "value": "format_string"
+  },
+  {
+    "type": "format_string parameter",
+    "value": "x"
+  },
+  {
+    "type": "format_string parameter doc",
+    "value": "str, the string representation of a number"
+  },
+  {
+    "type": "format_string return",
+    "value": "str, the number in words format"
+  },
+  {
+    "type": "format_string behaviour",
+    "value": "Converts a string representation of a number into words format"
+  },
+  {
+    "type": "format_string example",
+    "value": ">>> formatter = NumberWordFormatter()"
+  },
+  {
+    "type": "format_string example",
+    "value": ">>> formatter.format_string(\"123456\")"
+  },
+  {
+    "type": "format_string example",
+    "value": "\"ONE HUNDRED AND TWENTY THREE THOUSAND FOUR HUNDRED AND FIFTY SIX ONLY\""
+  },
+  {
+    "type": "method",
+    "value": "trans_two"
+  },
+  {
+    "type": "trans_two parameter",
+    "value": "s"
+  },
+  {
+    "type": "trans_two parameter doc",
+    "value": "str, the two-digit number"
+  },
+  {
+    "type": "trans_two return",
+    "value": "str, the number in words format"
+  },
+  {
+    "type": "trans_two behaviour",
+    "value": "Converts a two-digit number into words format"
+  },
+  {
+    "type": "trans_two example",
+    "value": ">>> formatter = NumberWordFormatter()"
+  },
+  {
+    "type": "trans_two example",
+    "value": ">>> formatter.trans_two(\"23\")"
+  },
+  {
+    "type": "trans_two example",
+    "value": "\"TWENTY THREE\""
+  },
+  {
+    "type": "method",
+    "value": "trans_three"
+  },
+  {
+    "type": "trans_three parameter",
+    "value": "s"
+  },
+  {
+    "type": "trans_three parameter doc",
+    "value": "str, the three-digit number"
+  },
+  {
+    "type": "trans_three return",
+    "value": "str, the number in words format"
+  },
+  {
+    "type": "trans_three behaviour",
+    "value": "Converts a three-digit number into words format"
+  },
+  {
+    "type": "trans_three example",
+    "value": ">>> formatter = NumberWordFormatter()"
+  },
+  {
+    "type": "trans_three example",
+    "value": ">>> formatter.trans_three(\"123\")"
+  },
+  {
+    "type": "trans_three example",
+    "value": "\"ONE HUNDRED AND TWENTY THREE\""
+  },
+  {
+    "type": "method",
+    "value": "parse_more"
+  },
+  {
+    "type": "parse_more parameter",
+    "value": "i"
+  },
+  {
+    "type": "parse_more parameter doc",
+    "value": "int, the index representing the magnitude (thousand, million, billion)"
+  },
+  {
+    "type": "parse_more return",
+    "value": "str, the corresponding suffix for the magnitude"
+  },
+  {
+    "type": "parse_more behaviour",
+    "value": "Parses the thousand/million/billion suffix based on the index"
+  },
+  {
+    "type": "parse_more example",
+    "value": ">>> formatter = NumberWordFormatter()"
+  },
+  {
+    "type": "parse_more example",
+    "value": ">>> formatter.parse_more(1)"
+  },
+  {
+    "type": "parse_more example",
+    "value": "\"THOUSAND\""
+  }
+]

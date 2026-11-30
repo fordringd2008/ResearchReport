@@ -1,0 +1,92 @@
+@startuml
+class StockPortfolioTracker {
+  + portfolio = []
+  + cash_balance = cash_balance
+  --
+  + <<create>> StockPortfolioTracker(cash_balance)
+  + add_stock(stock)
+  + remove_stock(stock)
+  + buy_stock(stock)
+  + sell_stock(stock)
+  + calculate_portfolio_value()
+  + get_portfolio_summary()
+  + get_stock_value(stock)
+}
+note top of StockPortfolioTracker
+  Purpose: This is a class as StockPortfolioTracker that allows to add stocks, remove stocks, buy stocks, sell stocks, calculate the total value of the portfolio, and obtain a summary of the portfolio.
+  Imports: none
+  Constructor: Initialize the StockPortfolioTracker class with a cash balance and an empty portfolio.
+end note
+note right of StockPortfolioTracker::add_stock
+  stock: a dictionary with keys "name", "price", and "quantity"
+  returns: nothing stated
+  behaviour: Add a stock to the portfolio.
+  examples:
+    >>> tracker = StockPortfolioTracker(10000.0)
+    >>> tracker.add_stock({"name": "AAPL", "price": 150.0, "quantity": 10})
+    >>> tracker.portfolio
+    [{'name': 'AAPL', 'price': 150.0, 'quantity': 10}]
+end note
+note right of StockPortfolioTracker::remove_stock
+  stock: a dictionary with keys "name", "price", and "quantity"
+  returns: nothing stated
+  behaviour: Remove a stock from the portfolio.
+  examples:
+    >>> tracker = StockPortfolioTracker(10000.0)
+    >>> tracker.portfolio = [{'name': 'AAPL', 'price': 150.0, 'quantity': 10}]
+    >>> tracker.remove_stock({"name": "AAPL", "price": 150.0, "quantity": 10})
+    True
+    >>> tracker.portfolio
+    []
+end note
+note right of StockPortfolioTracker::buy_stock
+  stock: a dictionary with keys "name", "price", and "quantity"
+  returns: True if the stock was bought successfully, False if the cash balance is not enough.
+  behaviour: Buy a stock and add it to the portfolio.
+  examples:
+    >>> tracker = StockPortfolioTracker(10000.0)
+    >>> tracker.buy_stock({"name": "AAPL", "price": 150.0, "quantity": 10})
+    True
+    >>> tracker.portfolio
+    [{'name': 'AAPL', 'price': 150.0, 'quantity': 10}]
+end note
+note right of StockPortfolioTracker::sell_stock
+  stock: a dictionary with keys "name", "price", and "quantity"
+  returns: True if the stock was sold successfully, False if the quantity of the stock is not enough.
+  behaviour: Sell a stock and remove it from the portfolio and add the cash to the cash balance.
+  examples:
+    >>> tracker = StockPortfolioTracker(10000.0)
+    >>> tracker.portfolio = [{'name': 'AAPL', 'price': 150.0, 'quantity': 10}]
+    >>> tracker.sell_stock({"name": "AAPL", "price": 150.0, "quantity": 10})
+    True
+    >>> tracker.portfolio
+    []
+end note
+note right of StockPortfolioTracker::calculate_portfolio_value
+  returns: the total value of the portfolio, float.
+  behaviour: Calculate the total value of the portfolio.
+  examples:
+    >>> tracker = StockPortfolioTracker(10000.0)
+    >>> tracker.portfolio = [{'name': 'AAPL', 'price': 150.0, 'quantity': 10}]
+    >>> tracker.calculate_portfolio_value()
+    11500.0
+end note
+note right of StockPortfolioTracker::get_portfolio_summary
+  returns: a tuple of the total value of the portfolio and a list of dictionaries with keys "name" and "value"
+  behaviour: Get a summary of the portfolio.
+  examples:
+    >>> tracker = StockPortfolioTracker(10000.0)
+    >>> tracker.portfolio = [{'name': 'AAPL', 'price': 150.0, 'quantity': 10}]
+    >>> tracker.get_portfolio_summary()
+    (11500.0, [{'name': 'AAPL', 'value': 1500.0}])
+end note
+note right of StockPortfolioTracker::get_stock_value
+  stock: a dictionary with keys "name", "price", and "quantity"
+  returns: the value of the stock, float.
+  behaviour: Get the value of a stock.
+  examples:
+    >>> tracker = StockPortfolioTracker(10000.0)
+    >>> tracker.get_stock_value({"name": "AAPL", "price": 150.0, "quantity": 10})
+    1500.0
+end note
+@enduml

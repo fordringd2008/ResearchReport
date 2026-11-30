@@ -1,0 +1,103 @@
+Text description:
+Requirements for the Python class `BigNumCalculator`
+
+1. Purpose
+This is a class that implements big number calculations, including adding, subtracting and multiplying.
+
+2. Imports the code may use
+- none
+
+3. Creating an object
+The constructor takes no parameters.
+
+4. Methods
+
+4.1 Method `add`
+Parameters:
+- `num1`: The first number to add,str.
+- `num2`: The second number to add,str.
+Returns: The sum of the two numbers,str.
+Behaviour: Adds two big numbers.
+Examples:
+    >>> bigNum = BigNumCalculator()
+    >>> bigNum.add("12345678901234567890", "98765432109876543210")
+    '111111111011111111100'
+
+4.2 Method `subtract`
+Parameters: none
+Returns: nothing stated
+Behaviour: @staticmethod
+    def subtract(num1, num2):
+        """
+        Subtracts two big numbers.
+        :param num1: The first number to subtract,str.
+        :param num2: The second number to subtract,str.
+        :return: The difference of the two numbers,str.
+        >>> bigNum = BigNumCalculator()
+        >>> bigNum.subtract("12345678901234567890", "98765432109876543210")
+        '-86419753208641975320'
+
+4.3 Method `multiply`
+Parameters: none
+Returns: nothing stated
+Behaviour: @staticmethod
+    def multiply(num1, num2):
+        """
+        Multiplies two big numbers.
+        :param num1: The first number to multiply,str.
+        :param num2: The second number to multiply,str.
+        :return: The product of the two numbers,str.
+        >>> bigNum = BigNumCalculator()
+        >>> bigNum.multiply("12345678901234567890", "98765432109876543210")
+        '1219326311370217952237463801111263526900'
+
+UML class model (PlantUML):
+@startuml
+class BigNumCalculator {
+  --
+  + <<create>> BigNumCalculator()
+  + add(num1, num2)
+  + subtract()
+  + multiply()
+}
+note top of BigNumCalculator
+  Purpose: This is a class that implements big number calculations, including adding, subtracting and multiplying.
+  Imports: none
+end note
+note right of BigNumCalculator::add
+  num1: The first number to add,str.
+  num2: The second number to add,str.
+  returns: The sum of the two numbers,str.
+  behaviour: Adds two big numbers.
+  examples:
+    >>> bigNum = BigNumCalculator()
+    >>> bigNum.add("12345678901234567890", "98765432109876543210")
+    '111111111011111111100'
+end note
+note right of BigNumCalculator::subtract
+  returns: nothing stated
+  behaviour: @staticmethod
+    def subtract(num1, num2):
+        """
+        Subtracts two big numbers.
+        :param num1: The first number to subtract,str.
+        :param num2: The second number to subtract,str.
+        :return: The difference of the two numbers,str.
+        >>> bigNum = BigNumCalculator()
+        >>> bigNum.subtract("12345678901234567890", "98765432109876543210")
+        '-86419753208641975320'
+end note
+note right of BigNumCalculator::multiply
+  returns: nothing stated
+  behaviour: @staticmethod
+    def multiply(num1, num2):
+        """
+        Multiplies two big numbers.
+        :param num1: The first number to multiply,str.
+        :param num2: The second number to multiply,str.
+        :return: The product of the two numbers,str.
+        >>> bigNum = BigNumCalculator()
+        >>> bigNum.multiply("12345678901234567890", "98765432109876543210")
+        '1219326311370217952237463801111263526900'
+end note
+@enduml

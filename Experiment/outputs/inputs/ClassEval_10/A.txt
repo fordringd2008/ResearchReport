@@ -1,0 +1,53 @@
+Requirements for the Python class `BinaryDataProcessor`
+
+1. Purpose
+This is a class used to process binary data, which includes functions such as clearing non 0 or 1 characters, counting binary string information, and converting to corresponding strings based on different encoding methods.
+
+2. Imports the code may use
+- none
+
+3. Creating an object
+The constructor takes these parameters:
+- `binary_string`
+Initialize the class with a binary string and clean it by removing all non 0 or 1 characters.
+When an object is created, it sets up these attributes:
+- `binary_string`, starting value: binary_string
+
+4. Methods
+
+4.1 Method `clean_non_binary_chars`
+Parameters: none
+Returns: nothing stated
+Behaviour: Clean the binary string by removing all non 0 or 1 characters.
+Examples:
+    >>> bdp = BinaryDataProcessor("01101000daf3e4r01100101011011000110110001101111")
+    >>> bdp.clean_non_binary_chars()
+    >>> bdp.binary_string
+    '0110100001100101011011000110110001101111'
+
+4.2 Method `calculate_binary_info`
+Parameters: none
+Returns: nothing stated
+Behaviour: Calculate the binary string information, including the percentage of 0 and 1, and the total length of the binary string.
+Examples:
+    >>> bdp = BinaryDataProcessor("0110100001100101011011000110110001101111")
+    >>> bdp.calculate_binary_info()
+    {'Zeroes': 0.475, 'Ones': 0.525, 'Bit length': 40}
+
+4.3 Method `convert_to_ascii`
+Parameters: none
+Returns: nothing stated
+Behaviour: Convert the binary string to ascii string.
+Examples:
+    >>> bdp = BinaryDataProcessor("0110100001100101011011000110110001101111")
+    >>> bdp.convert_to_ascii()
+    'hello'
+
+4.4 Method `convert_to_utf8`
+Parameters: none
+Returns: nothing stated
+Behaviour: Convert the binary string to utf-8 string.
+Examples:
+    >>> bdp = BinaryDataProcessor("0110100001100101011011000110110001101111")
+    >>> bdp.convert_to_utf8()
+    'hello'

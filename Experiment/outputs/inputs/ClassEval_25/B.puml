@@ -1,0 +1,44 @@
+@startuml
+class CookiesUtil {
+  + cookies_file = cookies_file
+  + cookies = None
+  --
+  + <<create>> CookiesUtil(cookies_file)
+  + get_cookies(reponse)
+  + load_cookies()
+  + _save_cookies()
+}
+note top of CookiesUtil
+  Purpose: This is a class as utility for managing and manipulating Cookies, including methods for retrieving, saving, and setting Cookies data.
+  Imports: import json
+  Constructor: Initializes the CookiesUtil with the specified cookies file.
+  constructor cookies_file: The cookies file to use, str.
+end note
+note right of CookiesUtil::get_cookies
+  reponse: The response to get cookies from, dict.
+  returns: nothing stated
+  behaviour: Gets the cookies from the specified response,and save it to cookies_file.
+  examples:
+    >>> cookies_util = CookiesUtil('cookies.json')
+    >>> cookies_util.get_cookies({'cookies': {'key1': 'value1', 'key2': 'value2'}})
+    >>> cookies_util.cookies
+    {'key1': 'value1', 'key2': 'value2'}
+end note
+note right of CookiesUtil::load_cookies
+  returns: The cookies data, dict.
+  behaviour: Loads the cookies from the cookies_file to the cookies data.
+  examples:
+    >>> cookies_util = CookiesUtil('cookies.json')
+    >>> cookies_util.load_cookies()
+    {'key1': 'value1', 'key2': 'value2'}
+end note
+note right of CookiesUtil::_save_cookies
+  returns: True if successful, False otherwise.
+  behaviour: Saves the cookies to the cookies_file, and returns True if successful, False otherwise.
+  examples:
+    >>> cookies_util = CookiesUtil('cookies.json')
+    >>> cookies_util.cookies = {'key1': 'value1', 'key2': 'value2'}
+    >>> cookies_util._save_cookies()
+    True
+end note
+@enduml

@@ -1,0 +1,49 @@
+Requirements for the Python class `UrlPath`
+
+1. Purpose
+The class is a utility for encapsulating and manipulating the path component of a URL, including adding nodes, parsing path strings, and building path strings with optional encoding.
+
+2. Imports the code may use
+- import urllib.parse
+
+3. Creating an object
+The constructor takes no parameters.
+Initializes the UrlPath object with an empty list of segments and a flag indicating the presence of an end tag.
+When an object is created, it sets up these attributes:
+- `segments`, starting value: []
+- `with_end_tag`, starting value: False
+
+4. Methods
+
+4.1 Method `add`
+Parameters:
+- `segment`: str, the segment to add.
+Returns: nothing stated
+Behaviour: Adds a segment to the list of segments in the UrlPath. url_path.segments = ['foo', 'bar']
+Examples:
+    >>> url_path = UrlPath()
+    >>> url_path.add('foo')
+    >>> url_path.add('bar')
+
+4.2 Method `parse`
+Parameters:
+- `path`: str, the path string to parse.
+- `charset`: str, the character encoding of the path string.
+Returns: nothing stated
+Behaviour: Parses a given path string and populates the list of segments in the UrlPath. url_path.segments = ['foo', 'bar']
+Examples:
+    >>> url_path = UrlPath()
+    >>> url_path.parse('/foo/bar/', 'utf-8')
+
+4.3 Method `fix_path`
+Parameters: none
+Returns: nothing stated
+Behaviour: @staticmethod
+    def fix_path(path):
+        """
+        Fixes the given path string by removing leading and trailing slashes.
+        :param path: str, the path string to fix.
+        :return: str, the fixed path string.
+        >>> url_path = UrlPath()
+        >>> url_path.fix_path('/foo/bar/')
+        'foo/bar'
